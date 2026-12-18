@@ -1,0 +1,5 @@
+sudo grep -iE 'openai|chatgpt|claude|anthropic|deepseek|perplexity|gemini' /var/log/squid/access.log | grep -v -i 'DENIED' | awk '{user = ($8 == "-") ? "anonymous" : $8; split($7, d, ":"); key = sprintf("%-16s %-15s %-30s %-16s", $3, user, d[1], $4); count[key]++;} END {printf "\033[1;36m%-16s %-15s %-30s %-16s %s\033[0m\n", "CLIENT_IP", "USERNAME", "DOMAIN", "STATUS", "REQUESTS"; for (k in count) printf "%s %d\n", k, count[k];}' | sort -k5 -nr  exexpt  entry nishu user 
+
+sudo grep -iE 'twimg|twitter|x\.com|instagram|facebook|fbcdn|youtube|tiktok|linkedin' /var/log/squid/access.log | grep -v -i 'DENIED' | awk '{user = ($8 == "-") ? "anonymous" : $8; if (user == "nishu") next; split($7, d, ":"); key = sprintf("%-16s %-15s %-30s %-16s", $3, user, d[1], $4); count[key]++;} END {printf "%-16s %-15s %-30s %-16s %s\n", "CLIENT_IP", "USERNAME", "DOMAIN", "STATUS", "REQUESTS"; for (k in count) printf "%s %d\n", k, count[k];}' | sort -k5 -nr > /tmp/social_media_report.txt
+
+

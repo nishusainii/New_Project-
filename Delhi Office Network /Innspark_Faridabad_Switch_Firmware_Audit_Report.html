@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Innspark Solutions - Faridabad Switch Inventory & Firmware Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  @page {
+    size: A4 portrait;
+    margin: 8mm 11mm 8mm 11mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+    line-height: 1.35;
+    font-size: 10.5px;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0369a1;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+
+  .logo-title h1 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.4px;
+    text-transform: uppercase;
+  }
+
+  .logo-title p {
+    font-size: 10.5px;
+    color: #64748b;
+    font-weight: 600;
+    margin-top: 1px;
+  }
+
+  .badge-meta {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 9.5px;
+    text-align: right;
+  }
+
+  .badge-meta strong {
+    color: #0369a1;
+  }
+
+  .section {
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0f172a;
+    border-left: 3.5px solid #0284c7;
+    padding-left: 7px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .section-title span.tag {
+    font-size: 9px;
+    font-weight: 600;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+  }
+
+  p {
+    margin-bottom: 4px;
+    color: #334155;
+  }
+
+  .info-callout {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3.5px solid #0284c7;
+    padding: 6px 9px;
+    border-radius: 4px;
+    margin-bottom: 7px;
+    font-size: 10px;
+  }
+
+  .warning-callout {
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-left: 3.5px solid #f59e0b;
+    padding: 6px 9px;
+    border-radius: 4px;
+    margin-bottom: 7px;
+    font-size: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 6px;
+    font-size: 9.8px;
+  }
+
+  table th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    padding: 3.5px 6px;
+    border: 1px solid #cbd5e1;
+  }
+
+  table td {
+    padding: 3px 6px;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    vertical-align: middle;
+  }
+
+  table tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 6px 8px;
+  }
+
+  .card-header {
+    font-weight: 700;
+    font-size: 10.5px;
+    color: #0f172a;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 2px;
+  }
+
+  ul, ol {
+    margin-left: 17px;
+    margin-bottom: 6px;
+    color: #334155;
+  }
+
+  li {
+    margin-bottom: 2px;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: #94a3b8;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 1.5px 5px;
+    border-radius: 3px;
+    font-size: 8.8px;
+    font-weight: 700;
+  }
+  .status-ready { background: #dcfce7; color: #15803d; }
+  .status-rec { background: #fee2e2; color: #b91c1c; }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-title">
+      <h1>Innspark Solutions | Technical Audit</h1>
+      <p>Faridabad Branch (AIMS FBD) Switch Inventory & Firmware Lifecycle Report</p>
+    </div>
+    <div class="badge-meta">
+      <div><strong>Document ID:</strong> INN-FBD-SW-AUDIT-2026</div>
+      <div><strong>Date:</strong> 12 November 2026</div>
+      <div><strong>Compiled By:</strong> Nishu Saini (IT & Network Support)</div>
+      <div><strong>Requested By:</strong> Akshay Subi | <strong>Shared By:</strong> Abhishek D</div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="section">
+    <div class="section-title">
+      1. Executive Summary & Site Context
+      <span class="tag">Overview</span>
+    </div>
+    <p>
+      As requested by Akshay Subi, an infrastructure audit was conducted for the network switches deployed at the <strong>Faridabad (AIMS FBD)</strong> location based on diagnostic data provided by Abhishek D. Three enterprise switches are deployed on-site: one enterprise L3/Access ArubaOS-CX switch and two smart-managed HPE Instant On 1930 distribution switches.
+    </p>
+    <div class="info-callout">
+      <strong>Key Finding & Firmware Status:</strong> Both Instant On 1930 switches (JL683B and JL682A) are on version <code>3.3.0</code> and can be immediately upgraded to <code>3.4.0.6</code> using the verified firmware package already staged. The core Aruba CX 6200F switch is on the initial base build <code>10.13.0001</code> from late 2023 and is recommended for a maintenance patch upgrade to the 10.13 Long-Support Release (LSR) train.
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="section">
+    <div class="section-title">
+      2. Faridabad Switch Inventory & Firmware Status Matrix
+      <span class="tag">Inventory Table</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Hostname / Role</th>
+          <th>Management IP</th>
+          <th>Model Description & SKU</th>
+          <th>Serial Number</th>
+          <th>Current Firmware</th>
+          <th>Latest Target Version</th>
+          <th>Status / Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>cyber-2F-Access</strong></td>
+          <td><code>10.125.11.229</code></td>
+          <td>ArubaOS-CX 6200F 48G 4SFP+ (JL726B)</td>
+          <td><code>TW41LZ60LV</code></td>
+          <td><code>AOS-CX ML.10.13.0001</code> (Primary)</td>
+          <td><code>AOS-CX 10.13.11xx (LSR)</code></td>
+          <td><span class="status-badge status-rec">Update Recommended (LSR)</span></td>
+        </tr>
+        <tr>
+          <td><strong>TW5BLNV0JT</strong></td>
+          <td><code>10.40.164.100/22</code></td>
+          <td>HPE Instant On 1930 24p PoE+ 195W (JL683B)</td>
+          <td><code>TW5BLNV0JT</code></td>
+          <td><code>InstantOn 3.3.0 (OS 4.4.120)</code></td>
+          <td><code>InstantOn_1930_3.4.0.6</code></td>
+          <td><span class="status-badge status-ready">Ready to Flash (Package Staged)</span></td>
+        </tr>
+        <tr>
+          <td><strong>TW64LNT007</strong></td>
+          <td><code>10.40.164.254/23</code></td>
+          <td>HPE Instant On 1930 24p 4SFP+ (JL682A)</td>
+          <td><code>TW64LNT007</code></td>
+          <td><code>InstantOn 3.3.0 (OS 4.4.120)</code></td>
+          <td><code>InstantOn_1930_3.4.0.6</code></td>
+          <td><span class="status-badge status-ready">Ready to Flash (Package Staged)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DETAILED HARDWARE PROFILES -->
+  <div class="section">
+    <div class="section-title">
+      3. Detailed Hardware Profiles & Technical Parameters
+      <span class="tag">Switch Details</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-header">1. cyber-2F-Access (L3 Core/Access)</div>
+        <p><strong>Management IP:</strong> <code>10.125.11.229</code></p>
+        <p><strong>MAC:</strong> <code>4c:d5:87:85:90:00</code></p>
+        <p><strong>Model:</strong> ArubaOS-CX JL726B 6200F 48G 4SFP+</p>
+        <p><strong>Serial:</strong> <code>TW41LZ60LV</code></p>
+        <p><strong>OS Version:</strong> <code>ML.10.13.0001</code> (Oct 18, 2023)</p>
+        <p><strong>Service OS:</strong> <code>ML.01.14.0002</code> | <strong>BIOS:</strong> <code>ML.01.0002</code></p>
+        <p><strong>Active Boot Partition:</strong> Primary Image</p>
+        <p><strong>Assessment:</strong> Base 10.13 release. Maintenance LSR update resolves CPU watchdog timeouts and SSH hardening.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">2. TW5BLNV0JT (24-Port PoE+)</div>
+        <p><strong>Management IP:</strong> <code>10.40.164.100/22</code> (VLAN 203)</p>
+        <p><strong>Default Gateway:</strong> <code>10.40.164.1</code></p>
+        <p><strong>MAC:</strong> <code>88:22:58:3A:36:06</code></p>
+        <p><strong>Model:</strong> Instant On 1930 24p PoE+ 195W (JL683B)</p>
+        <p><strong>Serial:</strong> <code>TW5BLNV0JT</code></p>
+        <p><strong>Current Version:</strong> <code>3.3.0 (OS 4.4.120)</code></p>
+        <p><strong>Assessment:</strong> Stable on 3.3.0. Version 3.4.0.6 adds bulk PoE power-cycling and ALG controls.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">3. TW64LNT007 (24-Port Non-PoE)</div>
+        <p><strong>Management IP:</strong> <code>10.40.164.254/23</code></p>
+        <p><strong>Default Gateway:</strong> <code>10.40.164.1</code></p>
+        <p><strong>MAC:</strong> <code>A8:52:D4:45:DA:47</code></p>
+        <p><strong>Model:</strong> Instant On 1930 24p 4SFP+ (JL682A)</p>
+        <p><strong>Serial:</strong> <code>TW64LNT007</code></p>
+        <p><strong>Current Version:</strong> <code>3.3.0 (OS 4.4.120)</code></p>
+        <p><strong>Assessment:</strong> Identical firmware baseline to Switch 2. Staged 3.4.0.6 package supports both units simultaneously.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- FIRMWARE UPGRADE ANALYSIS -->
+  <div class="section">
+    <div class="section-title">
+      4. Firmware Upgrade Analysis & Feature Enhancements
+      <span class="tag">Release Analysis</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">A. Aruba Instant On 1930 Switches (v3.4.0.6)</div>
+        <ul>
+          <li><strong>Package Status:</strong> <code>InstantOn_1930_3.4.0.6.swi</code> is already downloaded, verified (SHA-256 validated), and staged for deployment.</li>
+          <li><strong>Bulk PoE Management:</strong> Allows bulk power-cycling of connected PoE devices (IP phones, Access Points) without requiring a full switch reboot.</li>
+          <li><strong>Application Layer Gateway (ALG):</strong> Granular inspection and handling controls for SIP, RTSP, FTP, TFTP, and H.323 traffic.</li>
+          <li><strong>Security CVE Patches:</strong> Security fixes addressing embedded GoAhead web server and Linux kernel modules.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">B. ArubaOS-CX 6200F Switch (10.13 LSR Train)</div>
+        <ul>
+          <li><strong>LSR Stability:</strong> The 10.13 branch is an enterprise Long-Support Release (LSR). Upgrading from base <code>.0001</code> to the latest <code>10.13.11xx</code> patch ensures long-term operational stability.</li>
+          <li><strong>Watchdog & Kernel Fixes:</strong> Resolves rare kernel watchdog panic conditions under burst traffic and high memory utilization corner cases.</li>
+          <li><strong>Service OS & BIOS Alignment:</strong> Aligns underlying Service OS and BIOS components to improve power-on self-test (POST) integrity.</li>
+          <li><strong>Zero Configuration Loss:</strong> Full backward compatibility with existing running-config checkpoints.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPGRADE PROCEDURE & RECOMMENDATIONS -->
+  <div class="section">
+    <div class="section-title">
+      5. Step-by-Step Upgrade Execution & Safety Procedures
+      <span class="tag">Standard Operating Procedure</span>
+    </div>
+    <div class="warning-callout">
+      <strong>Maintenance Window Requirement:</strong> Schedule all switch firmware upgrades during off-business hours. Each switch takes approximately 3 to 5 minutes to write flash and 2 to 3 minutes to reboot. Ensure continuous uninterruptible power during flashing.
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">Procedure for Instant On 1930 (JL683B & JL682A)</div>
+        <ol>
+          <li>Open switch Web GUI (<code>https://10.40.164.100</code> & <code>https://10.40.164.254</code>).</li>
+          <li>Navigate to <strong>Maintenance &rarr; Backup and Update &rarr; Save Configuration to HTTP</strong> to back up current configuration.</li>
+          <li>Go to <strong>Update Code via HTTP</strong> &rarr; Select the staged <code>InstantOn_1930_3.4.0.6.swi</code> file.</li>
+          <li>Click <strong>Apply</strong> and wait for flash write completion.</li>
+          <li>Set the newly flashed image as active and execute reboot during scheduled downtime.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Procedure for ArubaOS-CX 6200F (JL726B)</div>
+        <ol>
+          <li>Establish SSH session to <code>10.125.11.229</code>.</li>
+          <li>Save current state checkpoint: <code>checkpoint pre-upgrade-10.13</code>.</li>
+          <li>Upload target <code>ML.10.13.xxxx.swi</code> image to the secondary partition via TFTP/SFTP:
+            <code>copy sftp://user@host/ML.10.13.xxxx.swi secondary</code></li>
+          <li>Verify image integrity: <code>show images</code>.</li>
+          <li>Set boot image to secondary: <code>boot system secondary</code>.</li>
+          <li>Execute scheduled reload and verify port status post-reboot.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY & NEXT STEPS -->
+  <div class="section" style="margin-top: 6px;">
+    <div class="section-title">
+      6. Recommended Next Actions
+      <span class="tag">Action Plan</span>
+    </div>
+    <ol>
+      <li><strong>Coordinate Maintenance Window:</strong> Confirm with Akshay Subi and Abhishek D a 30-minute off-peak window for the Faridabad location.</li>
+      <li><strong>Immediate Upgrade Readiness:</strong> The firmware for both 1930 switches (PoE and non-PoE) is already verified and ready to be deployed.</li>
+      <li><strong>AOS-CX Image Procurement:</strong> Obtain the targeted 10.13 LSR image from the HPE Networking Support Portal for the 6200F switch before the maintenance window.</li>
+    </ol>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>Innspark Solutions Private Limited | Confidential - Internal Network Infrastructure Audit</div>
+    <div>Document: INN-FBD-SW-AUDIT-2026 | Faridabad Switch Audit Report | Page 2 of 2</div>
+  </div>
+
+</body>
+</html>

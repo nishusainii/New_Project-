@@ -1,0 +1,120 @@
+Name: Nishu Saini
+Date: 01/10/2026
+Login Time: 09:01 AM
+Logout Time: 09:00 PM  
+
+Today's Work Summary
+
+09:01 AM to 09:40 AM
+
+- Audited live diagnostic telemetry on the Cisco SX350X-24F switch following 8 hours of continuous uptime (`07:57`), confirming system thermal equilibrium at `64°C` with overall status `OK`.
+- Evaluated all 6 internal hardware thermal sensors via CLI (`show system sensors`), verifying healthy operating temperatures far below alert thresholds: PCB at `32°C–36°C` (limit 67°C), Packet Processor at `47°C` (limit 100°C), CPU at `65°C` (limit 105°C), and 10G PHY ports at `30°C` (limit 95°C).
+- Monitored cooling telemetry (`show system fans`), confirming that while Fan 1/2 is non-operational (`0 RPM`, Status: `Failure`), the remaining three fans (1/1, 1/3, 1/4) are actively compensating between `6,315` and `6,931 RPM`.
+- Validated hardware compliance against Cisco N+1 cooling redundancy standards, confirming the switch is completely safe for production data center deployment while awaiting the replacement fan.
+- Updated administrative authentication credentials on the switch and permanently committed the active configuration from RAM (`running-config`) to flash memory (`startup-config` via `write memory`) to ensure persistence.
+- Documented Cisco appliance power architecture and the standard procedure for safe system reboot (`reload`) and AC power disconnection without risking flash file system corruption.
+
+09:40 AM to 11:00 AM
+
+- Mastered VyOS configuration lifecycle management: staging candidate changes (`set`), validating diffs (`compare`), activating running state (`commit`), and saving to non-volatile flash (`save`).
+- Configured multi-interface CIDR address schemes (`/24`) across physical interfaces `eth0` through `eth5` on VyOS enterprise routers.
+- Diagnosed why newly added interfaces `eth4` and `eth5` were missing inside the guest OS, identifying that QEMU/KVM cannot hot-plug PCIe `virtio-net` adapters into active running virtual machines.
+- Resolved adapter visibility by power-cycling the router nodes in GNS3, allowing QEMU to re-initialize hardware busses and expose all 6 network cards to the Linux kernel.
+- Identified and compensated for GNS3 GUI template port-labeling discrepancies where duplicate `eth0` indexes shifted GUI port numbers relative to Linux kernel interface names.
+- Diagnosed unresponsive console sessions on Router 3 and Router 4 caused by orphaned Web UI WebSocket connections trapped in `CLOSE-WAIT` states locking the QEMU serial streams.
+- Restored direct console access via native Linux telnet sessions across all 4 routers (ports 5000, 5005, 5009, 5006) and verified authentication.
+- Configured and committed structured IP subnets across Router 2 (Uplink `192.168.2.1/24` to PA `ethernet1/1` in DMZ1, plus subnets `10.20.1.1/24`–`10.20.5.1/24`).
+- Configured and committed structured IP subnets across Router 3 (Uplink `192.168.3.1/24` to PA `ethernet1/2` in OUTSIDE, plus subnets `10.30.1.1/24`–`10.30.5.1/24`).
+- Configured and committed structured IP subnets across Router 4 (Uplink `192.168.4.1/24` to PA `ethernet1/3` in DMZ2, plus subnets `10.40.1.1/24`–`10.40.5.1/24`).
+- Audited live interface states (`show interfaces`), verifying that all 24 interfaces across all 4 VyOS routers are active, correctly addressed, and permanently saved to `config.boot`.
+
+
+11:00 AM to 11:45 AM
+
+Mumbai Site IT Infrastructure Coordination & IoT Hardware Deployment Alignment
+
+- Coordinated with the Mumbai IT team regarding persistent IP surveillance camera connectivity issues, RFID system integration, and associated local IP address scheme configurations.
+- Assessed current on-site troubleshooting progress and reviewed local network segment alignment for camera and RFID device reachability.
+- Confirmed dispatch status and tracked courier transit for the incoming RFID hardware components being sent from the Mumbai facility.
+- Planned hardware provisioning and deployment logistics to configure and dispatch a dedicated Raspberry Pi unit to the Mumbai site to serve as an on-premise IoT/monitoring gateway.
+
+11:45 AM TO 2:00 PM 
+
+- Palo Alto Next-Generation Firewall (PAN-OS) Administration for PCNSA/PCNSE certification level.
+- Out-of-Band (OOB) Management Configuration:** Setting static IP, subnet mask, default gateway, and DNS servers.
+- Management Protocol Security: Enabling, disabling, and hardening SSH, HTTPS, HTTP, and Telnet on Management and Data interfaces.
+- Dual Administrative Control: Executing configuration and operational tasks via both **PAN-OS CLI** and the Web GUI.
+- Virtualization & Emulation in GNS3: Interconnecting PA-VM firewalls with multi-zone routers and bridging into Docker container networks (`172.17.0.0/16`).
+- Disaster Recovery & Backup Management:** Taking XML configuration snapshots, exporting/importing via SCP/TFTP/GUI, and restoring configurations.
+- System Maintenance & Diagnostics: Using Maintenance Mode (`maint`), understanding factory reset internals (like `tune2fs /dev/vda6`), and performing password recoveries.
+- Network Verification & Traffic Troubleshooting: Verifying Layer 2 ARP resolution, Layer 3 routing/FIB tables, bidirectional ping connectivity, and inspecting stateful firewall sessions.
+
+2:00 PM To 2:40 PM 
+
+- Lunch Break
+
+2:41 PM TO 3:30 PM 
+
+Activity: Kolkata Office Vendor Coordination & IP Range Work Plan
+Key Discussion & Action Items:
+
+-IP Range & Subnet Allocation: Coordinated with the Kolkata on-site network vendor regarding the designated IP address pool, subnet masks, gateway, and VLAN segmentation required for site interconnectivity and local infrastructure.
+-Vendor Work Scope & Execution Plan: Briefed the vendor on the required operational steps, including:
+-Physical rack layout, patch cabling, and switch port provisioning.
+-IP assignment and verification against the corporate IPAM policy.
+-Routing and gateway reachability testing back to the primary datacenter.
+-Prerequisites & Deliverables: Outlined vendor deliverables including port-mapping sheets, link ping/iperf verification, and sign-off handover checklist.
+
+3:31 PM To 5:00 PM 
+
+ Proxmox Cluster Zero-Downtime Node Renaming & Runbook
+
+- Pre-Flight DNS Setup: Configured /etc/hosts across all physical nodes (10.31.6.172, 10.31.6.173, 10.31.6.174) for simultaneous old/new hostname resolution.
+- Rolling Node Renaming:
+  - prox23 -> prox023: Live-migrated VM 9003 to prox24, removed old Ceph Mon/Mgr, renamed Ceph CRUSH bucket, bumped Corosync to v5, updated storage.cfg & replication.cfg, regenerated SSL certs, and re-created Ceph daemons under prox023.
+  - prox24 -> prox024: Migrated VM 9003 back to prox023, triggered Ceph active manager failover, updated Corosync to v6, relocated local VM configs (103 & 104) without disk transfer, regenerated SSL certs, and rebuilt Ceph Mon/Mgr under prox024.
+  - prox22 -> prox022: Live-migrated Ceph VMs (9001, 9002, 9004), safely preserved local LVM disks (including 250GB VM 106 and VMs 100 & 102) with 0 seconds downtime, updated Corosync to v7, regenerated SSL certs, recreated Ceph Mon/Mgr, and rebalanced VM 9001 back to prox022.
+- Zero Downtime Verification: All 9 production VMs remained active and running continuously throughout the entire transition.
+- Health & Quorum Audit: Verified Corosync quorum (3/3 votes quorate), Ceph health (HEALTH_OK with 3 Mon quorum & 12/12 OSDs up), and HA cluster manager status.
+- Documentation & Scripts:
+  - Developed and saved Python automation script: cluster_rolling_rename_prox022_prox023_prox024.py.
+  - Compiled professional SOP execution runbook PDF: Change_the_hostname_prox22_to_prox022.pdf.
+
+  5:00 PM TO 5:45 PM 
+  
+-Initiated the Central TV Streaming project, authored end-to-end architecture (ARCHITECTURE.pdf), established the 4-phase roadmap, and designed Android/Fire TV/Smart TV connectivity models.
+
+  5:45 PM TO 6:30 PM
+
+- Investigated cluster CRM leadership behavior following the node rename and successfully transitioned the active HA CRM master role back to prox022.
+- Diagnosed Ceph Exporter (Port 9283) status behavior between active (prox024) and standby manager nodes (prox022, prox023).
+- Updated the cluster exporter health check script across all nodes to display ONLINE (STANDBY) instead of OFFLINE for standby managers.
+- Audited /mnt/ceph_dd_bench (/dev/rbd0) on prox022, confirming it as an inactive leftover mount from a previous benchmark test with no active production dependency.
+- Conducted full live health audit across all three nodes (prox022, prox023, prox024) confirming Corosync quorum (3/3 votes, Config v7) and Ceph Reef HEALTH_OK (3/3 MONs, 12/12 OSDs).
+- Verified ZFS pool zfs-ha health status (ONLINE with zero read/write/checksum errors across all nodes).
+- Verified 10G storage interconnect latency (0.060 ms - 0.080 ms with 0% packet loss) and 1G management network reachability.
+- Confirmed continuous runtime across all 9 production virtual machines with zero downtime.
+- Generated and compiled the formal engineering health audit PDF report for senior management: Proxmox_Cluster_3Node_Comprehensive_Health_Audit_Report.pdf.
+
+6:30 PM TO 9:00 PM 
+
+-Integrated the official CiSAI logo across all web portals (Login, Admin Console, TV Kiosk Player, and Presenter Studio).
+- Removed all emojis from the entire codebase, user interfaces, scripts, and documentation for a strict enterprise presentation standard.
+- Standardized site naming across the system to "All Sites (Headquarters + Remote)", "Headquarters", and "Remote Site".
+- Built a secure login authentication system (`login.html`) with cryptographic session tokens and HTTP-only cookies in `server.js`.
+- Protected the Admin Console and Presenter Studio behind session authentication while keeping the TV player lightweight for public screens.
+- Engineered a 24/7 continuous video playlist looping engine in `player.html` and `player.js` with infinite cycling and automatic error recovery for corrupted videos.
+- Added corporate fallback signage with live digital clock, date, and site badge when no live stream is broadcasting.
+- Implemented real-time media upload and delete APIs with automatic WebSocket broadcast to all connected TV displays.
+- Authored and compiled a 7-page production PDF document (`CiSAI_Central_TV_Streaming_Production_Architecture.pdf`) covering system architecture, deployment steps, and future scope.
+- Documented network connectivity across LAN, Wi-Fi, and Site-to-Site VPN, including firewall port tables and Branch Edge Relay configurations.
+- Created hardware installation guides for Raspberry Pi auto-kiosk, Smart TV web browsers, Fire TV Sticks, and Mini PCs.
+- Outlined the future platform roadmap including Day/Night calendar playlist scheduling, RTSP CCTV camera feeds, remote screenshot previews, and enterprise SSO.
+- Audited the codebase to confirm zero external scripts, zero Google/Gmail API calls, and zero app downloads.
+- Identified that phone setup prompts were triggered by Android Google Play Services detecting the LG TV's default Wi-Fi beacon, and provided instructions to disable it.
+- Developed a remote LG webOS WebSocket controller script (`scripts/lg_connect.js`) operating on port 3001.
+- Remotely paired with the LG Smart TV at `192.168.0.142` over Wi-Fi and saved the permanent client key to `data/lg_tv_key.txt`.
+- Remotely commanded the LG TV to automatically launch its built-in web browser directly to the central player URL without manual typing.
+- Registered the LG TV as "LG Smart TV (Boardroom)" in the central management controller, where it is actively streaming.
+
+

@@ -1,0 +1,44 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 23/11/2026
+Login Time: 9:40 AM
+Logout Time: 06:35 PM 
+Lunch Break: 12:50 PM to 01:10 PM
+
+ Today's Work Summary
+
+- Remote Desktop & XRDP Conflict Resolution On Testing Laptop cordinate with Anandhu:
+  - Diagnosed cause of 4-minute screen freeze and unresponsive display during RDP access to Ubuntu machine.
+  - Identified root cause as a port conflict and session deadlock: XRDP on port 3389 was attempting to spawn an isolated GNOME session while user temp was already logged into the physical local display (seat0 tty2).
+  - Stopped and disabled XRDP daemon (xrdp and xrdp-sesman) to release port 3389.
+  - Reconfigured and enabled native GNOME Remote Desktop (Screen Sharing / mirror primary display) on port 3389.
+  - Deployed tuned Remmina profile (ubuntu_desktop_28_108.remmina) configured with NLA security and TLS error bypass.
+  - Also Confirmed with Anandhu regarding what issue we are facing off the after connecting Wifi-SSID-Innspark Staff.
+
+Inter-Office IT Asset Dispatch & Gate Pass Generation (Faridabad):
+- Prepared Material Outward Dispatch Challan (INN/DL/0222) and Outward Security Gate Pass (INN/DL/0224) for transferring Four enterprise laptops and matching OEM AC power adapters from Delhi Office Stock to the Innspark Faridabad facility.
+- Coordinated allocation requirements with Mrs. Amaritha (HR) and secured technical infrastructure approval via Jaydeep and Akshay (CISAI Infrastructure).
+- Reconciled GLPI inventory records: updated asset lifecycle status from 'In Stock (Delhi Office)' to 'In Transit (Faridabad Office)'.
+
+Handover
+- 4 x 24TB HDDs: Handed over to Abhijith NP via Challan INN/DL/0223 (Status: Assigned / Deployed) and update in GLPI.
+
+- Closing the Ticket 2026110356 for Chat GPT Access.
+
+NetBox DCIM Rack Elevation  (Site: AIMS FBD | Rack ID: 3):
+ - removed two (2) HPE Instant On 1930 24p switches (S/Ns: TW64LNT007, TW5BLNV0JT) from rack elevation, freeing up slots U34 and U35.
+- Provisioned and mounted three (3) new 2U enterprise servers (Dell PowerEdge R7625, Role: Compute Server) in sequential order from top to bottom between U21 and U30:
+- U29 - U30 (Position 29): Proxmox Cluster - Scaleinn-FBD -2 - 13 
+- U27 - U28 (Position 27): Proxmox Cluster - Scaleinn-FBD -2 - 14 
+  U25 - U26 (Position 25): Proxmox Cluster - Scaleinn-FBD -2 - 15 
+- Verified that the NetBox visual rack elevation drawing reflects the 13, 14, 15 top-down layout.
+
+
+
+
+
+
+
+
+

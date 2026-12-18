@@ -1,0 +1,58 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 04/11/2026
+Login Time: 09:34 AM
+Logout Time: 6:20 PM 
+Lunch Break: 01:30 PM to 01:45 PM
+
+
+Today's Work Summary
+
+GLPI Adding Items 
+
+Computers (Laptops) — Softcell Challan D2711IG3
+- Apple MAC Book AIR (13", M5 Chip, 16GB RAM, 512GB SSD, Midnight)
+  Serial No: GQ21M9TH43, SKU: MDHE4HN/A, Status: in Stock
+- Apple MAC Book AIR (13", M5 Chip, 16GB RAM, 512GB SSD, Midnight)
+  Serial No: K7KH9K73H4, SKU: MDHE4HN/A, Status: in Stock
+  Location: Delhi Office - Defence Colony, Recipient: Sushant Rawat
+Peripherals (Server RAID CacheVault & Cables) — Location: Bihar
+- Broadcom CacheVault FBU02 (RAID Flash Backup Unit, 6.4F 13.5V)
+  Serial No: ST63302571, Part No: 49571-15 REV C, Status: Spare
+- Broadcom CacheVault FBU02 (RAID Flash Backup Unit, 6.4F 13.5V)
+  Serial No: ST63301043, Part No: 49571-15 REV C, Status: Spare
+- Tecate PowerBurst / Avago TPL (Supercapacitor CacheVault Module, 13.5V 7.6F)
+  Serial No: STC4524577, Part No: AVAGO 49571-22002, Status: Spare
+- Avago / Broadcom CacheVault Remote Extender Cable (Interconnect Harness)
+  Serial No: 2134 845297328, Part No: 54532-00, Status: Spare
+- Tecate PowerBurst / Avago TPL (Supercapacitor CacheVault Module with Harness, 13.5V 7.6F)
+  Serial No: STC4518212, Part No: AVAGO 49571-22002, Status: Spare
+
+  Wireless Network Operations and Incident Triage:
+
+- SSID Connectivity Resolution: Coordinated with Anandhu to resolve baseline connectivity, authentication handshakes, and DHCP lease acquisition issues on both INNSPARK STAFF and INNSPARK GUEST wireless networks. General access is now restored.
+Inter-Site and Application Routing Status:
+- FBD Route: Traffic routing and gateway reachability to the Faridabad (FBD) site are operational in coordination with the technical team.
+- Amrita Route and Enterprise Portals: Identified an ongoing upstream routing issue affecting the Amrita network path, causing reachability failures to the internal HRMS and ERP portals. Actively tracking with the network team.
+- Client-Specific Authentication Escalation: Flagged an isolated client issue where a specific user remains unable to authenticate to the INNSPARK STAFF SSID. Client-level 802.1X and supplicant triage is in progress.
+- Guest Portal Administration Provisioning: Received administrative access from Anandhu for the Wi-Fi Guest Administration Portal to handle user approvals and guest onboarding.
+
+- Create Delivery Challan for M1 Site for Sending Heat Sink for 1 U server 
+- Create Delivery Challan for BSPTCL for Sending 4-BBU Raid with 4 cable
+
+- Incident and Immediate Action: VM 102 (IP: 10.40.172.100) on dlnode2 experienced approximately 30 minutes of downtime due to memory exhaustion. Coordinated with Anirudh to provision increased vRAM, successfully bringing the system back online.
+- Preventative Action and Configuration Request: Requested Anirudh to enable NUMA and Memory Hotplug on VM 102 with a scheduled one-time  reboot. This will initialize the ACPI virtual DIMM controller, enabling dynamic online memory expansion in the future without service interruption.
+
+Internal Logistics and Compliance Tooling:
+
+- In-House Challan and Gate Pass Platform Development: Developed and deployed a local application for automated generation, tracking, and issuance of Delivery Challans and Inward/Outward Material Gate Passes.
+Key Technical Highlights:
+- Automates hardware itemization with tracking for serial numbers, part numbers, PO references, and consignee details.
+- Generates audit-compliant, print-ready documents with standardized reference numbering, reducing manual overhead and transfer discrepancies.
+- Supports streamlined inter-branch hardware dispatch between Delhi, Bihar, and regional offices.
+
+
+
+
+

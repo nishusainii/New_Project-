@@ -1,0 +1,43 @@
+Name: Nishu Saini
+Date: 07/10/2026
+Login Time: 08:53 AM
+Logout Time: 07:50 PM  
+
+Today's Work Summary
+
+- Peer Edit Functionality & Alignment: Added the peer edit button and modal to allow editing peer details (name, IP, keepalive, tunnel mode) directly from the UI, and fixed configuration alignment issues.
+- Architecture & Deployment Documentation: Created a dedicated `server_deployment/` directory containing complete deployment guides, command-line steps, Docker configurations, and a generated architectural flowchart PDF.
+- Peer & Handshake Troubleshooting: Diagnosed connectivity for peer `172.29.250.26/32`, verified kernel routing, and ensured handshakes are established cleanly.
+- Simultaneous WireGuard & NetBird Analysis: Analyzed route and metric compatibility for running WireGuard and NetBird concurrently without route collisions or tunnel conflicts.
+- Raspberry Pi & SSH Connectivity: Troubleshot Raspberry Pi login and remote SSH access issues over the WireGuard VPN tunnel.
+- Automatic DNS Injection Removal: Completely removed hardcoded default DNS IPs (`1.1.1.1, 8.8.8.8`) across the database schema, backend API routes, client configuration generator, and web templates.
+- Live Server Verification (`10.31.7.48`): Synced and verified the updated codebase on the production WireGuard server, ensuring all newly created peers and QR codes are generated without any `DNS =` line, preventing DNS lockouts on client devices.
+- Coordinated with the Kolkata IT vendor to troubleshoot the camera issue and discussed the matter with them.
+- Coordinated with the Mumbai office IT team member to understand the exact issue and current situation, and provided an update to Mr. OM Nagare over the call.
+- Built and launched an All-In-One PXE boot server in Docker combining Dnsmasq and Nginx in host network mode.
+- Configured dual-mode LAN booting for both Legacy BIOS (undionly.kpxe) and modern UEFI 64-bit (ipxe.efi).
+- Enabled safe ProxyDHCP mode to work peacefully on existing subnets alongside full standalone DHCP mode.
+- Replaced previous branding with the official CiSai logo across the login screen, sidebar, and favicon.
+- Standardized the platform title and system identity to PXE-BOOTING-SERVER.
+- Implemented an authentication engine with a Login Dashboard, session persistence, and quick preset fill (admin / admin).
+- Redesigned the entire web console layout into a modern vertical left-hand sidebar navigation structure.
+- Delivered a 100% GUI-driven management console eliminating all need for command line terminal usage.
+- Built a DHCP settings manager to dynamically adjust IP allocation range, subnet mask, gateway, and DNS.
+- Developed a direct OS import engine featuring both a host storage file browser and a direct web URL downloader.
+- Implemented automated 7zip ISO extraction pulling kernel (vmlinuz) and ramdisk (initrd) straight into the boot path.
+- Created a Host Inventory database mapping client hardware MAC addresses to dedicated automated installation profiles.
+- Added support for targeted profiles including Ubuntu 24.04, Debian 12, Rocky Linux 9, Alpine Live, Windows PE, and Local Disk.
+- Implemented dynamic iPXE boot scripting so mapped client machines automatically install their assigned OS with zero keystrokes.
+- Added 1-click adoption allowing active DHCP leases from the subnet to be converted into managed deployment nodes.
+- Built a remote Wake-on-LAN engine broadcasting UDP magic packets to wake sleeping or powered-off workstations.
+- Added a top-header batch Wake All button to broadcast Wake-on-LAN packets across the entire fleet at once.
+- Built a bare-metal deployment telemetry tracker with a visual 5-stage progress pipeline.
+- Implemented an install telemetry webhook endpoint for cloud-init and preseed scripts to report live progress callbacks.
+- Added a deployment pipeline simulation runner to demonstrate automated multi-node installs live in the UI.
+- Implemented a global Command Palette accessible via Ctrl + K or Cmd + K with instant fuzzy search across tabs and hosts.
+- Provided built-in live code editors for customizing user-data, preseed.cfg, ks.cfg, and boot.ipxe on the fly.
+- Integrated a live system log streaming interface for both Dnsmasq and Nginx services with auto-refresh.
+- Removed the duplicate Import OS button from the sidebar footer to maintain a clean administrator profile card.
+- Fixed the double plus symbol on the OS repository section button.
+- Added Delete buttons on each operating system card with backend API support to purge files and free storage.
+

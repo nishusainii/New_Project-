@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Innspark Knot DNS Server Configuration SOP</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 10mm 12mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+    line-height: 1.45;
+    font-size: 11.5px;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 6px;
+    margin-bottom: 7px;
+  }
+
+  .logo-title h1 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.4px;
+  }
+
+  .logo-title p {
+    font-size: 10.5px;
+    color: #64748b;
+    font-weight: 500;
+  }
+
+  .badge-doc {
+    background: #0284c7;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 11px;
+    text-align: right;
+  }
+
+  .badge-doc span {
+    display: block;
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .spec-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 4px 7px;
+  }
+
+  .spec-item strong {
+    display: block;
+    font-size: 9px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1px;
+  }
+
+  .spec-item span {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .arch-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 5px;
+    padding: 5px 8px;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #166534;
+    line-height: 1.18;
+    white-space: pre;
+    overflow-x: hidden;
+  }
+
+  .section {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 7px;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+
+  .section-header {
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 5px 9px;
+    font-weight: 700;
+    font-size: 11.5px;
+    color: #0f172a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .section-body {
+    padding: 6px 9px;
+  }
+
+  .code-block {
+    background: #0f172a;
+    color: #38bdf8;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.8px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    margin: 3px 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    line-height: 1.32;
+  }
+
+  .code-title {
+    font-size: 9px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 3px;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3px 0;
+    font-size: 10px;
+  }
+
+  table.data-table th, table.data-table td {
+    border: 1px solid #e2e8f0;
+    padding: 3px 5px;
+    text-align: left;
+  }
+
+  table.data-table th {
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+  }
+
+  table.data-table tr:nth-child(even) {
+    background: #fafafa;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .footer {
+    margin-top: 14px;
+    padding-top: 6px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: #94a3b8;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-title">
+      <h1>Innspark Solutions &bull; Delhi Office Network</h1>
+      <p>Knot DNS Production Deployment &amp; Step-by-Step Configuration Manual (Page 1 of 3)</p>
+    </div>
+    <div class="badge-doc">
+      <span>DNS SERVER IP</span>
+      192.168.29.147
+    </div>
+  </div>
+
+  <!-- SPECS GRID -->
+  <div class="spec-grid">
+    <div class="spec-item">
+      <strong>Proxmox Host</strong>
+      <span>survivor (192.168.29.102)</span>
+    </div>
+    <div class="spec-item">
+      <strong>VM ID &amp; OS</strong>
+      <span>VM 126 &bull; Ubuntu 24.04</span>
+    </div>
+    <div class="spec-item">
+      <strong>Resources</strong>
+      <span>2 vCPU &bull; 2GB RAM &bull; 30GB ZFS</span>
+    </div>
+    <div class="spec-item">
+      <strong>DNS Services</strong>
+      <span>knotd (5353) &bull; kresd (53)</span>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE SUMMARY -->
+  <div class="arch-box">                     [ Client Laptop ]
+                            │
+               Queries port 53 on 192.168.29.147
+                            │
+                            ▼
+        ┌───────────────────────────────────────┐
+        │  Knot Resolver (kresd) on Port 53     │
+        │  512 MB LMDB In-Memory RAM Cache      │
+        └───────────────────┬───────────────────┘
+                            │
+            ┌───────────────┴───────────────┐
+            │                               │
+  If *.internal / *.cisai.in         If google.com / public
+            │                               │
+            ▼                               ▼
+┌─────────────────────────┐     ┌────────────────────────┐
+│ Knotd Authoritative     │     │ Upstream DNS Forwarder │
+│ Port 5353 (Loopback)    │     │ 1.1.1.1 & 8.8.8.8      │
+│ defcon.internal.zone    │     └────────────────────────┘
+│ cisai.in.zone           │
+│ reverse PTR zone        │
+└─────────────────────────┘</div>
+
+  <!-- STEP 1 -->
+  <div class="section">
+    <div class="section-header">
+      <span>Step 1: System Packages Installation &amp; Upgrades</span>
+      <span style="font-size:9.5px; color:#64748b;">CLI Command</span>
+    </div>
+    <div class="section-body">
+      <p>Connect to the server via SSH and install the Knot DNS suite and network troubleshooting utilities:</p>
+      <div class="code-block">sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get upgrade -y
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y knot knot-resolver knot-dnsutils dnsutils</div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="section">
+    <div class="section-header">
+      <span>Step 2: Free Port 53 from Ubuntu systemd-resolved</span>
+      <span style="font-size:9.5px; color:#64748b;">/etc/systemd/resolved.conf</span>
+    </div>
+    <div class="section-body">
+      <p>Ubuntu 24.04 binds a stub listener to port 53 by default. Disable it so Knot Resolver can bind to all interfaces on port 53:</p>
+      <div class="code-title">1. Modify /etc/systemd/resolved.conf</div>
+      <div class="code-block">[Resolve]
+DNSStubListener=no</div>
+      <div class="code-title">2. Restart service and point local resolver to loopback</div>
+      <div class="code-block">sudo systemctl restart systemd-resolved
+sudo rm -f /etc/resolv.conf && echo "nameserver 127.0.0.1" | sudo tee /etc/resolv.conf</div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="section">
+    <div class="section-header">
+      <span>Step 3: Knot Authoritative Server Configuration</span>
+      <span style="font-size:9.5px; color:#64748b;">/etc/knot/knot.conf</span>
+    </div>
+    <div class="section-body">
+      <p>Configure <strong>knotd</strong> to listen on internal loopback port <strong>5353</strong>, write logs to <code>/var/log/knot/knot.log</code>, and declare authoritative zones:</p>
+      <div class="code-block">server:
+    listen: 127.0.0.1@5353
+    user: knot:knot
+
+log:
+  - target: syslog
+    any: info
+  - target: /var/log/knot/knot.log
+    any: info
+
+template:
+  - id: default
+    storage: "/var/lib/knot"
+    file: "zones/%s.zone"
+
+zone:
+  - domain: defcon.internal
+    template: default
+
+  - domain: cisai.in
+    template: default
+
+  - domain: 29.168.192.in-addr.arpa
+    template: default</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Innspark Solutions &bull; Systems Operations</span>
+    <span>Server IP: 192.168.29.147</span>
+    <span>Page 1 of 3</span>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page-break"></div>
+
+  <!-- HEADER PAGE 2 -->
+  <div class="header">
+    <div class="logo-title">
+      <h1>Innspark Solutions &bull; Delhi Office Network</h1>
+      <p>Knot DNS Zone Files &amp; Recursive Resolver Implementation (Page 2 of 3)</p>
+    </div>
+    <div class="badge-doc">
+      <span>DOC REF</span>
+      INN-DNS-SOP-V1
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="section">
+    <div class="section-header">
+      <span>Step 4: Authoritative Zone Files Creation</span>
+      <span style="font-size:9px; color:#64748b;">/var/lib/knot/zones/</span>
+    </div>
+    <div class="section-body">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div>
+          <div class="code-title">A. Local Infrastructure: defcon.internal.zone</div>
+          <div class="code-block">$ORIGIN defcon.internal.
+$TTL 3600
+@   IN  SOA ns1.defcon.internal. admin.defcon.internal. ( 2026103101 7200 3600 1209600 3600 )
+@   IN  NS  ns1.defcon.internal.
+ns1          IN  A   192.168.29.147
+dns          IN  A   192.168.29.147
+gateway      IN  A   192.168.29.1
+firewall     IN  A   192.168.29.2
+survivor     IN  A   192.168.29.102
+pve-survivor IN  A   192.168.29.102
+pve-vdi      IN  A   192.168.29.7
+pihole       IN  A   192.168.29.10
+hrms         IN  A   10.31.6.164
+erp          IN  A   10.31.5.59</div>
+        </div>
+        <div>
+          <div class="code-title">B. Enterprise Apps: cisai.in.zone</div>
+          <div class="code-block">$TTL 3600
+@   IN  SOA ns1.defcon.internal. admin.defcon.internal. ( 2026103101 7200 3600 1209600 3600 )
+@   IN  NS  ns1.defcon.internal.
+erp      IN  A   10.31.5.59
+hrms     IN  A   10.31.6.164
+hr       IN  A   10.31.6.164
+survivor IN  A   192.168.29.102</div>
+
+          <div class="code-title" style="margin-top:4px;">C. Reverse PTR: 29.168.192.in-addr.arpa.zone</div>
+          <div class="code-block">$ORIGIN 29.168.192.in-addr.arpa.
+$TTL 3600
+@   IN  SOA ns1.defcon.internal. admin.defcon.internal. ( 2026103101 7200 3600 1209600 3600 )
+@   IN  NS  ns1.defcon.internal.
+1   IN  PTR gateway.defcon.internal.
+2   IN  PTR firewall.defcon.internal.
+7   IN  PTR pve-vdi.defcon.internal.
+10  IN  PTR pihole.defcon.internal.
+102 IN  PTR survivor.defcon.internal.
+147 IN  PTR dns.defcon.internal.</div>
+        </div>
+      </div>
+
+      <div class="code-title" style="margin-top:4px;">D. Set Zone Permissions</div>
+      <div class="code-block">sudo chown -R knot:knot /var/lib/knot/zones && sudo chmod 750 /var/lib/knot/zones && sudo chmod 640 /var/lib/knot/zones/*</div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="section">
+    <div class="section-header">
+      <span>Step 5: Knot Recursive Resolver Configuration</span>
+      <span style="font-size:9px; color:#64748b;">/etc/knot-resolver/kresd.conf</span>
+    </div>
+    <div class="section-body">
+      <div class="code-block">net.listen('0.0.0.0', 53) ; net.listen('::', 53)
+cache.size = 512 * MB
+
+-- Disable DNSSEC for private internal domains
+trust_anchors.set_insecure({'defcon.internal.', '29.168.192.in-addr.arpa.'})
+
+-- Authoritative Delegation (policy.STUB) to knotd on port 5353
+policy.add(policy.suffix(policy.STUB({'127.0.0.1@5353'}), {todname('cisai.in.')}))
+policy.add(policy.suffix(policy.STUB({'127.0.0.1@5353'}), {todname('defcon.internal.')}))
+policy.add(policy.suffix(policy.STUB({'127.0.0.1@5353'}), {todname('29.168.192.in-addr.arpa.')}))
+
+-- Upstream Internet Recursive Forwarding & Tracing
+policy.add(policy.all(policy.FORWARD({'1.1.1.1', '8.8.8.8'})))
+log_level('info') ; verbose(true)</div>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="section">
+    <div class="section-header">
+      <span>Step 6: Service Activation &amp; Live Verification</span>
+      <span style="font-size:9.5px; color:#64748b;">systemctl &amp; dig</span>
+    </div>
+    <div class="section-body">
+      <div class="code-title">1. Enable and restart services</div>
+      <div class="code-block">sudo systemctl restart knot && sudo systemctl enable knot
+sudo systemctl restart kresd@1.service && sudo systemctl enable kresd@1.service</div>
+
+      <div class="code-title">2. Verification Results Table</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Query Type</th>
+            <th>Verification Command</th>
+            <th>Expected Target</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ERP Server</strong></td>
+            <td><code>dig @192.168.29.147 erp.cisai.in +short</code></td>
+            <td><code>10.31.5.59</code></td>
+            <td><strong style="color:#16a34a;">PASS (Verified)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>HRMS Dashboard</strong></td>
+            <td><code>dig @192.168.29.147 hrms.cisai.in +short</code></td>
+            <td><code>10.31.6.164</code></td>
+            <td><strong style="color:#16a34a;">PASS (Verified)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Infrastructure Host</strong></td>
+            <td><code>dig @192.168.29.147 survivor.defcon.internal +short</code></td>
+            <td><code>192.168.29.102</code></td>
+            <td><strong style="color:#16a34a;">PASS (Verified)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Reverse PTR</strong></td>
+            <td><code>dig @192.168.29.147 -x 192.168.29.147 +short</code></td>
+            <td><code>dns.defcon.internal.</code></td>
+            <td><strong style="color:#16a34a;">PASS (Verified)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Public Internet</strong></td>
+            <td><code>dig @192.168.29.147 google.com +short</code></td>
+            <td><code>Public IP (Cached)</code></td>
+            <td><strong style="color:#16a34a;">PASS (Verified)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Innspark Solutions &bull; Systems Operations</span>
+    <span>Server IP: 192.168.29.147</span>
+    <span>Page 2 of 3</span>
+  </div>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page-break"></div>
+
+  <!-- HEADER PAGE 3 -->
+  <div class="header">
+    <div class="logo-title">
+      <h1>Innspark Solutions &bull; Delhi Office Network</h1>
+      <p>DNS Logging, Audit Trails &amp; Automated Maintenance (Page 3 of 3)</p>
+    </div>
+    <div class="badge-doc">
+      <span>LOGS &amp; AUDIT</span>
+      /var/log/knot/
+    </div>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="section">
+    <div class="section-header">
+      <span>Step 7: DNS Query &amp; Audit Logging Configuration (/var/log/)</span>
+      <span style="font-size:9.5px; color:#64748b;">Systemd Redirection &amp; File Storage</span>
+    </div>
+    <div class="section-body">
+      <p>By default, query logging is not written to disk. We configure dedicated logging in <strong><code>/var/log/knot/</code></strong> for both authoritative and resolver daemons:</p>
+
+      <div class="code-title">1. Create log directory and configure permissions</div>
+      <div class="code-block">sudo mkdir -p /var/log/knot
+sudo chmod 755 /var/log/knot
+sudo chown -R knot:knot /var/log/knot</div>
+
+      <div class="code-title">2. Systemd Override for kresd@.service: /etc/systemd/system/kresd@.service.d/logging.conf</div>
+      <p style="margin-top:2px; font-size:10.5px; color:#64748b;">Redirects Knot Resolver stdout and stderr streams directly to disk:</p>
+      <div class="code-block">[Service]
+StandardOutput=append:/var/log/knot/kresd.log
+StandardError=append:/var/log/knot/kresd.log</div>
+
+      <div class="code-title">3. Reload systemd and restart services</div>
+      <div class="code-block">sudo systemctl daemon-reload
+sudo systemctl restart kresd@1.service</div>
+    </div>
+  </div>
+
+  <!-- STEP 8 -->
+  <div class="section">
+    <div class="section-header">
+      <span>Step 8: Automated Daily Log Rotation &amp; Disk Protection</span>
+      <span style="font-size:9.5px; color:#64748b;">/etc/logrotate.d/knot</span>
+    </div>
+    <div class="section-body">
+      <p>To prevent logs from consuming excessive disk space on the 30 GB SSD, automated daily rotation is established with 7-day compressed retention:</p>
+
+      <div class="code-title">Configuration: /etc/logrotate.d/knot</div>
+      <div class="code-block">/var/log/knot/*.log {
+    su root root
+    daily
+    rotate 7
+    missingok
+    notifempty
+    compress
+    delaycompress
+    copytruncate
+}</div>
+
+      <div class="code-title">Test logrotate configuration syntax</div>
+      <div class="code-block">sudo logrotate -d /etc/logrotate.d/knot</div>
+    </div>
+  </div>
+
+  <!-- STEP 9 -->
+  <div class="section">
+    <div class="section-header">
+      <span>Step 9: Useful Log Inspection &amp; Monitoring Commands</span>
+      <span style="font-size:9.5px; color:#64748b;">Live Troubleshooting Commands</span>
+    </div>
+    <div class="section-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:30%;">Task</th>
+            <th>Terminal Command</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tail Live Queries</strong></td>
+            <td><code>tail -f /var/log/knot/kresd.log</code></td>
+          </tr>
+          <tr>
+            <td><strong>Filter for Specific Domain</strong></td>
+            <td><code>grep 'erp.cisai.in' /var/log/knot/kresd.log | tail -n 20</code></td>
+          </tr>
+          <tr>
+            <td><strong>Filter by Client IP</strong></td>
+            <td><code>grep '192.168.29.' /var/log/knot/kresd.log</code></td>
+          </tr>
+          <tr>
+            <td><strong>Authoritative Zone Log</strong></td>
+            <td><code>cat /var/log/knot/knot.log</code></td>
+          </tr>
+          <tr>
+            <td><strong>Systemd Live Journal</strong></td>
+            <td><code>sudo journalctl -u knot -u kresd@1 -f</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Innspark Solutions &bull; Systems &amp; Network Operations</span>
+    <span>Production Server: 192.168.29.147 (Knot DNS Suite)</span>
+    <span>Page 3 of 3 &bull; Approved Technical SOP</span>
+  </div>
+
+</body>
+</html>

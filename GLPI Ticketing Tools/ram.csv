@@ -1,0 +1,5 @@
+name,ram_size,ram_type,speed,number_of_modules,manufacturer,serial_number,status,comments
+RAM-DDR4-32GB-01,32GB,DDR4 ECC,3200 MHz,1,Samsung,M393A4K40DB3-CWE,In use,Installed in DEL-SRV-01 (Server Room Rack 1)
+RAM-DDR4-32GB-02,32GB,DDR4 ECC,3200 MHz,1,Samsung,M393A4K40DB3-CWE,In use,Installed in DEL-SRV-01 (Server Room Rack 1)
+RAM-DDR4-16GB-01,16GB,DDR4 Non-ECC,2666 MHz,2,Crucial,CT16G4DFD8266,In use,Installed in DEL-PC-01 Desktop
+RAM-DDR5-16GB-01,16GB,DDR5 SODIMM,4800 MHz,1,Kingston,KVR48S40BS8-16,Spare,Backup spare for IT inventory

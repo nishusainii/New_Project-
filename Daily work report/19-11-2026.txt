@@ -1,0 +1,52 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 19/11/2026
+Login Time: 8:53AM
+Logout Time: 07:00 PM 
+Lunch Break: 1:00 PM to 01:20 PM
+
+ Today's Work Summary
+
+ 1. Configured and standardized hostnames (dlnode7, dlnode8, dlnode9) and unified the hosts file across all nodes to resolve node names to non-loopback IPs and prevent cluster crash loops.
+
+2. Restructured Proxmox Management Network on 1G copper (eno2 to vmbr0) with static IPs 10.40.172.13, 10.40.172.14, 10.40.172.15 /23 and default gateway 10.40.172.1.
+
+3. Restructured High-Speed Fabric on 10G SFP+ optical interfaces (vmbr1) with static IPs 10.40.176.13, 10.40.176.14, 10.40.176.15 /23.
+
+4. Unlocked Intel X520 SFP+ driver lockout on Node 9 (enabled unsupported SFP module support) and updated initramfs.
+
+5. Cleared old partition tables and software RAID metadata, then created local ZFS RAIDZ2 storage pools (zfsraid2 with ashift 12 and compression enabled):
+   - dlnode7: 10x 20TB WDC HC560 HDDs (~148 TB usable)
+   - dlnode8: 10x 16TB Seagate Exos HDDs (~119 TB usable)
+   - dlnode9: 8x 20TB WDC HC570 HDDs (~122 TB usable)
+
+6. Applied ZFS ARC RAM memory limits to prevent VM Out-Of-Memory crashes: locked to 64 GB on dlnode7, 16 GB on dlnode8, and 64 GB on dlnode9.
+
+7. Formed the 3-node unified Proxmox VE cluster named scaleinn-fbd with 100% active quorum (3/3 votes).
+
+8. Resolved cluster join SSL verification errors by regenerating master SSL certificates.
+
+9. Registered the zfsraid2 storage pool in Proxmox Datacenter configuration across all three nodes.
+
+10. Enforced the 10G SFP+ optical fabric for live VM migrations and storage synchronization.
+
+11. Configured Corosync Dual-Link High Availability: Link 0 (1G copper) + Link 1 (10G SFP+) across all nodes.
+
+12. Tested live 10G link failure simulation: verified cluster quorum and inter-node communication remained 100% active over 1G with zero downtime.
+
+13. Audited and assigned static BMC / IPMI Out-of-Band management IPs:
+    - dlnode7: 10.40.178.13/23 (corrected default gateway to 10.40.178.1)
+    - dlnode8: 10.40.178.14/23 (Gateway: 10.40.178.1)
+    - dlnode9: 10.40.178.15/23 (Gateway: 10.40.178.1)
+
+14. Reset and synchronized BMC administrative credentials across all three nodes: username admin and password Admin@123 with full Administrator privileges.
+
+15. Documented physical and logical interface diagnostic commands to check link up or down status.
+
+16. Compiled the complete 4-page engineering documentation PDF.
+
+17. Create the Delivery Challen for take item form defcon to Faridab item like 3-Cat6 cable 3-10G SPF 2 PC of Vipin Venu and Arjun V and coming to Faridabad by cab.  
+
+
+ 

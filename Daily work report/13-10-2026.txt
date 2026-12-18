@@ -1,0 +1,31 @@
+Name: Nishu Saini
+ Date: 11/09/2026
+ Login: 8:40 AM
+ Logout: 06:30PM
+
+ Today's Work Summary
+ 
+1. Office IT Infrastructure & Operations (Delhi Office)
+Network & Security Architecture: Studied the Delhi office network topology, firewall configuration, traffic access policies, and 
+enterprise Wi-Fi management.
+
+Server & Datacenter Setup: Inspected the physical server rack layout, cabling standards, power distribution, and active server health monitoring protocols.
+
+Asset & Documentation Management: Learned NetBox workflows for IP address management (IPAM), datacenter asset tracking, and device documentation.
+
+Team Workflow & Culture: Understood internal IT operations, standard operating procedures (SOPs), and escalation paths.
+
+2. Client Operations & Site Deployment Workflow
+
+Client Relationship Management: Reviewed client handling procedures, service ticket workflows, and SLA requirements.
+On-Site & Remote Deployments: Studied best practices for executing system deployments at client locations, including pre-deployment checklists and handover protocols.
+
+3. PXE Server Development & Feature Enhancements
+
+-Direct ISO Upload Feature:
+-Implemented an "Upload from PC / USB" drag-and-drop file picker in the web console.
+-Developed a chunked streaming upload backend endpoint (/api/os/upload, 1 MB buffer) capable of transferring multi-gigabyte ISOs with low memory consumption.
+-Added a live progress bar tracking percentage, transferred data, and upload speed ($\text{MB/s}$).
+-Connected successful uploads directly to automated kernel/initramfs extraction.
+-Interface Optimization: Removed the redundant host directory browser to streamline the import modal into two clear options: local upload and direct web URL download.
+-Credential Verification: Located and documented default administrative credentials for web console access and automated zero-touch Ubuntu installations.

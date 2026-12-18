@@ -1,0 +1,57 @@
+Name: Nishu Saini
+Date: 08/10/2026
+Login: 9:22 AM
+Logout: 7:50 PM
+
+ Today's Work Summary
+ 
+CiSAI Central TV Console
+
+ - eth0 Network Configuration Fixed:
+  - Gateway updated to 10.31.93.2 (metric 100).
+  - Subnet mask configured to /23 (255.255.254.0 on 10.31.93.5/23).
+  - Old DNS entries removed and replaced with 8.8.8.8.
+  - Outbound internet access and DNS resolution verified with 0% packet loss.
+
+- WebRTC Live Streaming Fixed:
+  - Fixed MediaMTX reverse proxy session routing for WebRTC WHEP PATCH requests.
+  - Re-enabled native WebRTC playback in player.js.
+  - Bumped Service Worker cache to v4 (central-tv-media-v4) to force all connected TVs to reload and pick up the new player code.
+
+- New streamer User Role & RBAC Implemented:
+  - Created dedicated streamer role (streamer / streamer123) alongside admin (admin / admin123).
+  - Streamers can upload videos, manage playlist loop, stream screen/camera, switch TVs to live broadcast, and sync playback.
+  - Streamers are restricted from fleet settings, subnet discovery, deleting TVs, and emergency alerts (403 Forbidden enforced).
+  - Auto-routing added: streamers logging in are directed straight to Presenter Studio (/presenter.html).
+
+- Media Upload Studio Added to Presenter Console:
+  - Added direct in-browser video upload (.mp4, .webm, .mkv) inside presenter.html so streamers do not need Admin Console access.
+  - Added one-click Sync All to Video 1 and Force Signage Loop buttons.
+  - Added dynamic role badges and role-based navigation hiding.
+
+- Live Deployment to Raspberry Pi (10.31.1.190):
+  - Deployed updated server.js, public assets, and data/users.json to /opt/central-tv-streaming/.
+  - Restarted Docker container central-tv-manager and verified live with API tests.
+
+- PDF Documentation Updated & Recompiled:
+  - Updated and recompiled User_GUI_Operations_Guide.pdf with the RBAC role matrix, credentials, and Presenter media upload guide.
+  - Updated and recompiled Raspberry_Pi_Server_Installation_Guide.pdf with dual-NIC Netplan settings and streamer credentials.
+  - Synced updated PDFs to the live server.
+
+- Fresh Handover Zip Archives Rebuilt:
+  - Full Deployment Zip (Code, Docs, Media Videos, ~160 MB): cisai-central-tv-deploy.zip
+  - Lightweight Code-Only Zip (Code and Docs, ~8.0 MB): cisai-central-tv-code-only.zip
+
+PXE-BOOTING-SERVER
+
+- Fixed Hardcoded Host Paths: Replaced the hardcoded user directory mount with an environment-driven path (HOST_FS_PATH) and added an iso_staging/ folder for clean ISO importing on any server.
+- Secured API Authentication: Removed hardcoded backdoor passwords from the backend and client-side bypasses, enforcing strict authentication against credentials in .env.
+- Added Token Protection: Implemented Bearer token validation (ACTIVE_TOKENS) so all state-changing endpoints (saving settings, deleting OS images, importing ISOs, reloading services, managing hosts) require authentication and reject unauthorized requests with HTTP 401.
+- Upgraded Backend Concurrency: Converted the REST API server to a multi-threaded architecture (ThreadedTCPServer) so heavy tasks like ISO extraction and log streaming do not block client bootloader or dashboard requests.
+- Patched Path Traversal & Injection Risks: Confined host file browsing strictly to /host_fs and added regex input validation to prevent arbitrary directory traversal during OS deletion and imports.
+- Removed Hardcoded IP Addresses: Replaced static IP addresses in the frontend and boot menu templates with dynamic host discovery (window.location.hostname), allowing the server to work automatically on any subnet.
+- Created Production Config Template: Added .env.example with full documentation on ProxyDHCP vs Full DHCP modes, network parameters, and security settings.
+- Generated Architecture & User Manual PDF: Created PXE_Boot_Server_Enterprise_Architecture_and_User_Manual.pdf (263 KB) containing network topology diagrams, component mappings, command references, OS setup guides, and production audit findings.
+- Built Production Release Archive: Packaged the complete deployment into pxe-boot-server-production.zip (37 MB) with all scripts, bootloader binaries (ipxe.efi, undionly.kpxe, syslinux), config templates, and documentation.
+- Rebuilt & Validated System: Rebuilt and restarted the Docker container, verified that unauthorized requests are blocked, confirmed valid logins work, and verified all HTTP and TFTP tests pass.
+

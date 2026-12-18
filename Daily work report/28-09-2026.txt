@@ -59,7 +59,7 @@ Squid Proxy Upstream Connectivity Diagnostics, ACL Group Path Migration & UI Har
 
 Lunch Break
 
-02:10 PM to 06:30 PM
+02:10 PM to 06:40 PM
 
 Palo Alto NGFW Architecture Training, Core Engine Operations & Security Zone Design
 
@@ -70,3 +70,7 @@ Palo Alto NGFW Architecture Training, Core Engine Operations & Security Zone Des
   * Studied PAN-OS configuration lifecycle: Candidate Configuration vs. Running Configuration validation and Commit engine mechanics.
   * Analyzed Zero-Trust Security Zone policy defaults (Inter-zone Deny vs. Intra-zone Allow) and interface deployment modes (Layer 3 Routed, Layer 2 Bridged, Virtual Wire / V-Wire transparent inline, TAP mode, and High Availability clustering).
 - Synthesized training concepts with physical PA-500 hardware operations and GNS3 virtual topology (`PA-VM-1`).
+
+
+
+

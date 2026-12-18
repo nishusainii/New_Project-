@@ -1,0 +1,36 @@
+================================================================================
+INNSPARK SOLUTIONS - DELHI OFFICE ASSET SPECIFICATIONS
+CONFERENCE ROOM DISPLAY / SMART BOARD SPECIFICATIONS
+================================================================================
+
+Asset Type: Conference Room Interactive Display / Smart Board
+Brand / Manufacturer: BenQ
+Product Series: BenQ Board Essential (RE04 Series)
+Device Name: RE7504
+Model: RE04_series
+Device Serial Number: LA0104B1X0000044402
+
+OPERATING SYSTEM & SOFTWARE DETAILS
+--------------------------------------------------------------------------------
+Operating System: Android
+Android Version: 14
+Build Number: UQ1A.240205.004.B1.20250929 release-keys
+Build Version: BENQ_005_XMA311D2Y_A311D2_8192M_RE04_20250929231153
+Profile / Account Status: Owner
+
+TOUCH & CONTROLLER FIRMWARE
+--------------------------------------------------------------------------------
+Touch Firmware Version: 1.1.5
+Touch KO Version: V3.0.0.6_250225
+
+NETWORK & HARDWARE IDENTIFIERS
+--------------------------------------------------------------------------------
+MAC Address: 80:65:e9:a3:16:94
+Up Time (Observed): 02:25
+
+LOCATION & PLACEMENT
+--------------------------------------------------------------------------------
+Location: Delhi Office - Conference Room
+Stand / Mount: Mobile Floor Stand Cart
+Connected Peripherals: Mini PC / Streaming Media Box on lower rack
+================================================================================

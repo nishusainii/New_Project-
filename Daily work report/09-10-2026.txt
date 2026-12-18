@@ -1,0 +1,18 @@
+Name: Nishu Saini
+Date: 09/10/2026
+Login: 8:48 AM
+Logout: : 10:45 AM 
+
+ Today's Work Summary
+
+8:48 AM to 10:00 AM
+
+- Configured IPAM Start Offset: Configured client VPN IP auto-assignment to strictly start after 172.29.250.10/32 (from .11 onwards), reserving the lower IP range (.1 through .10) for gateway and infrastructure.
+- Updated IP Allocation Logic: Modified IPAM.get_next_available_ip across app/core/ipam.py, app/core/config.py, and app/routes/web.py to automatically skip addresses up to .10 and find the first available free IP.
+- Added Next-IP API Endpoint: Created GET /api/peers/next-ip to allow the frontend to dynamically query the next free IP address in real-time.
+- Updated Add Peer Modal: Enhanced app/templates/peers.html and app/static/js/app.js so clicking Add Client Peer automatically populates the input field with the next free address (currently 172.29.250.21/32) instead of 172.29.250.2/32.
+- Resolved Chrome Insecure Download Blocked Warning: Replaced standard HTTP navigation links with in-memory JavaScript Blob downloads across the QR modal and peer list download buttons, preventing Chrome mixed-content download flags.
+- Enhanced Backend Download Security Headers: Added text/plain; charset=utf-8 and X-Content-Type-Options: nosniff headers to the .conf download endpoint in app/routes/api.py.
+- Deployed and Verified on Production Server (10.31.7.48): Synced all modified backend and frontend files to /opt/wireguard-enterprise/app/, restarted the wireguard-manager Docker container, and confirmed live functionality via API tests.
+
+• On Duty Leave today and left the office at 10:45 AM.

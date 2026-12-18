@@ -1,0 +1,36 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 12/11/2026
+Login Time: 09:25 AM
+Logout Time: 06:11 PM 
+Lunch Break: 01:40 PM to 02:00 PM
+
+Today's Work Summary
+
+1. Cross-Branch Switch Audit & Lifecycle Assessment (Faridabad - AIMS FBD Site):
+- Processed and audited hardware and firmware diagnostic data received from Abhishek D for the Faridabad office switches (requested by Akshay Subi).
+- Evaluated 3 enterprise network switches deployed at the Faridabad location:
+  - Switch 1 (L3 Core/Access): cyber-2F-Access on 10.125.11.229 (ArubaOS-CX 6200F 48G 4SFP+, SKU: JL726B, Serial: TW41LZ60LV). Currently running base build AOS-CX ML.10.13.0001 (Oct 2023). Recommended upgrade to the latest 10.13 Long-Support Release (LSR) maintenance train to resolve CPU watchdog exceptions and SSH security vulnerabilities.
+  - Switch 2 (Distribution PoE): TW5BLNV0JT on 10.40.164.100/22 (HPE Instant On 1930 24p PoE+ 195W, SKU: JL683B, Serial: TW5BLNV0JT). Currently running firmware 3.3.0. Update available to version 3.4.0.6.
+  - Switch 3 (Distribution Non-PoE): TW64LNT007 on 10.40.164.254/23 (HPE Instant On 1930 24p, SKU: JL682A, Serial: TW64LNT007). Currently running firmware 3.3.0. Update available to version 3.4.0.6.
+- Confirmed that the previously downloaded and verified InstantOn_1930_3.4.0.6.swi firmware package is directly compatible with both Faridabad 1930 switches, making them immediately ready to flash during the next maintenance window.
+- Drafted a concise technical update message for Akshay Subi outlining the Faridabad switch status and upgrade readiness.
+
+2. Storage Hardware Diagnostics:
+- Performed physical and diagnostic health checks on 4 hard drives to determine operational status.
+- Tested disk detection, S.M.A.R.T. health metrics, and bad sectors to separate faulty units from working inventory.
+- Documented drive health results for asset tagging and hardware replacement.
+
+3. Faulty Hardware Dispatch (AUK Bangalore):
+- Prepared and processed the faulty hardware component for courier dispatch to AUK Bangalore today with help of Sushant Rawat.
+- Generated the outward Delivery Challan (DC) and Security Gate Pass for vendor/courier handoff.
+- Recorded consignment tracking details and marked the unit's status in inventory.
+
+4. GLPI Asset Management & Inventory Updates:
+- Updated the status of dispatched equipment in GLPI from In Stock to Returned to AUK.
+- Added audit notes/comments on the asset record .
+
+
+
+

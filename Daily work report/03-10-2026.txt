@@ -1,0 +1,110 @@
+Name: Nishu Saini
+Date: 03/10/2026
+Login: 9:22 AM
+Logout: 7:15 PM
+
+ Today's Work Summary
+
+9:22 AM TO 10:00 AM
+
+- Investigated and diagnosed overnight streaming disconnections caused by TV power-down, LG webOS Eco Standby, missing WakeLock, and WebSocket race conditions.
+- Implemented Screen WakeLock API in the TV player to prevent displays from entering energy-saving sleep mode.
+- Added visibility-change listeners and a 15-second playback stall watchdog to auto-resume paused or frozen video streams.
+- Fixed a WebSocket race condition on socket closure in server.js to eliminate false offline status indicators.
+- Created and deployed a 30-second background self-healing watchdog in server.js that auto-relaunches player.html via SSAP when TVs power on.
+- Successfully verified automatic reconnection and continuous streaming on both physical LG Smart TVs (192.168.0.142 and 192.168.0.169).
+- Developed automated packaging script scripts/build_installation_packages.py to streamline production builds.
+- Rebuilt all three production deployment zip packages (Docker, Bare-Metal VM, and Raspberry Pi Kiosk) containing the latest code, credentials, and documentation PDFs.
+
+10:00 AM To 12:00 PM 
+
+- Fixed Multi-WAN Timeouts (10.31.1.159): Restored missing kernel policy routing tables (ip rule tables 101–108) and created a persistent systemd service (proxy-policy-routing.service) so multi-WAN routing survives reboots.
+- Added Per-Port Bandwidth Tracking: Implemented live per-port bandwidth analytics using Linux kernel vnstat --json on all WAN/VLAN interfaces (kv1–kv8 and vlan13–vlan19).
+- Fixed Data Reporting Bugs: Resolved vnstat chronological day-offset indexing (preventing yesterday's traffic from appearing as today's) and fixed socket connection counting in the portal.
+- Added Real-Time Port Probing: Built an active per-port health probe feature displaying live HTTP status codes, latency, and ISP connectivity.
+- Fixed Port 3128 LAN Inflation (Option A): Bound port 3128 strictly to 127.0.0.1:3128 name=main, filtered out squid-exporter (9301), removed 946 GB LAN traffic inflation, and corrected active port count to 7.
+- Resolved SARG vs. Port Bandwidth Discrepa Diagnosed why Node 1 has a ~237 GB gap (Squid disk/RAM cache hits and 109k local auth failures on LAN) while Node 3 had only ~8.5 GB gap (no caching, pure wire traffic with ~7.8% TCP/IP overhead).
+- Implemented Caching on Node 3 (10.31.1.24): Added 1 GB RAM cache (cache_mem 1024 MB) and 3 GB disk cache (cache_dir ufs 3000 MB), initialized swap trees (00–0F), and verified all 3 ports (8855, 8848, 8894).
+- Scaled Auth Helpers (10.31.1.159): Increased basic auth workers from 5 static to 25 (startup=5 idle=5) to eliminate request bottlenecks for 4.12M daily hits.
+- Upgraded Caching Engine (10.31.1.159): Switched from blocking synchronous ufs to async multi-threaded aufs, expanded disk cache from 10 GB to 30 GB, expanded RAM cache to 2 GB with LFUDA replacement, and capped in-memory objects to 512 KB.
+- Fast Service Restarts: Reduced shutdown_lifetime from 30 seconds to 3 seconds for instant Squid reloads and restarts.
+- Enhanced Security & Privacy: Added httpd_suppress_version_string on, via off, and forwarded_for delete to hide proxy version and internal client LAN IPs from public websites.
+- Added Bandwidth Savings on Aborted Downloads: Configured quick_abort_min 0 KB, quick_abort_max 0 KB, and quick_abort_pct 95 to stop wasting ISP data when users close tabs or cancel streams.
+- Fixed Log Warnings & Stalls: Converted all 6 kv*.log files to non-blocking asynchronous logging (daemon:/var/log/squid/kvX.log), clearing all syntax warnings in cache.log.
+- Optimized DNS & Timeouts: Added negative_dns_ttl 10s, connect_timeout 15s, client_idle_pconn_timeout 2m, and server_idle_pconn_timeout 30s (dropped port 8888 response time from 31s to 0.39s).
+- Fixed Pre-Existing Path Typo: Corrected broken path /var/log./squid/kv2.log to /var/log/squid/kv2.log that was causing service restart crashes.
+- Cleaned Configuration Redundancies: Removed dead main_port ACL rules, removed unused logformat flow, eliminated 6 duplicate client ACL declarations into localnet, and removed duplicated timeout blocks.
+- Final Cluster Verification: Confirmed 100% healthy status with HTTP 200 OK across all 7 ports on Node 1 (10.31.1.159) and all 3 ports on Node 3 (10.31.1.24).
+
+12:00 PM T0 12:40 PM
+
+- Added real-time video telemetry and remote reload controls in [player.js](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/public/js/player.js) and [server.js](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/server.js) to monitor active video titles and trigger remote browser reloads.
+- Upgraded the admin console in [admin.html](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/public/admin.html) and [style.css](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/public/css/style.css) with an enterprise dark design system, live telemetry KPI bar, and broadcast command center.
+- Redesigned TV display cards in [admin.js](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/public/js/admin.js) to resolve title text wrapping and prevent button clipping in Compact Grid mode.
+- Validated LG TV hardware anti-sleep settings, confirmed synchronized streaming on both physical displays, and regenerated all packages in [production-installation-packages/](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/production-installation-packages/).
+
+1:00 PM TO 1:30 
+
+- Lunch break.
+
+1:31 PM TO 5:00 PM 
+
+-Palo Alto, Fortinet, Check Point, and Cisco FTD all support modern Layer 7 App-ID, IPS, SSL decryption, and sandboxing, but Fortinet uniquely includes free built-in SD-WAN via hardware ASICs, Palo Alto inspects everything in a single pass, Check Point adds document sanitization, and FTD lacks native single-pass speed.
+-Cisco ASA supports only legacy Layer 3 and Layer 4 stateful filtering, NAT, and AnyConnect VPN, completely lacking native modern Layer 7 application identification, built-in intrusion prevention, automated cloud sandboxing, and integrated SD-WAN.
+
+- Password Reset Learning Summary:
+  - Maintenance Mode recovery is used when completely locked out: connect via serial console cable at 9600 baud, reboot the device, interrupt autoboot by typing maint, and navigate the recovery tool to set a fresh admin password.
+  - Zero-data-loss recovery ensures policies, NAT rules, and VPN tunnels are preserved from backup configuration while overwriting only the administrator credentials.
+  - CLI password reset when logged in: enter configuration mode and run set mgt-config users admin password followed by commit.
+  - Web GUI password reset when logged in: navigate to Device, select Administrators, click admin, change the password, click OK, and commit.
+
+- PAN-OS Upgrade Learning Summary:
+  - Sequential Hopping rule: never skip a major release; upgrades must progress step by step (for example, 9.1 to 10.0, then 10.1, then 10.2).
+  - Base Image rule: always download the base .0 release first (such as 10.1.0) before installing the desired maintenance patch (such as 10.1.10).
+  - Prerequisites: update Dynamic Updates (Applications and Threats) to latest versions and export a running-config.xml backup before starting.
+  - GUI Upgrade procedure: Device -> Software -> Check Now -> Download base .0 -> Download target patch -> Install -> Reboot.
+  - CLI Upgrade procedure: request system software check, then download version, then install version, then request restart system.
+  - High Availability zero-downtime procedure: suspend and upgrade the passive firewall first, make it active, then upgrade the secondary firewall.
+  - Emergency Rollback: run request system software revert followed by a reboot to restore the previous operating system partition instantly.
+
+- Cisco Switch Hardware and Damaged Fan Identified:
+  - Identified the target switch as the Cisco SX350X-24F 24-Port 10G SFP+ Stackable Managed Switch.
+  - Decoded the damaged fan label from your photo: Delta Electronics FFB0412VN-00 (40x40x28mm, 12V DC, 0.83A, ~15,000 to 18,000 RPM, 4-wire PWM).
+  - Identified that high static pressure and a working Tachometer RPM sensor wire are mandatory to cool 10G optical SFP+ transceivers and clear Cisco Amber fault LEDs.
+
+- Sourcing and Supplier Lead-Time Analysis:
+  - Confirmed Delta Corporate does not sell single retail units directly from factory (requires B2B volume purchase).
+  - Identified that DigiKey showed factory backorders to Feb 2027 and Mouser had region and stock issues.
+  - Analyzed your eBay screenshot ($119.95): Identified it as an expensive 4-pack of Quiet low-RPM fans and warned that installing 1 quiet fan alongside 3 high-speed fans causes airflow imbalance and speed fault alarms.
+
+- Indian Component Sourcing and Compatibility Check:
+  - Checked ElectronicsComp.com and Robodo.in: Both carry 4028 fans, but only in 2-wire versions (unusable for Cisco switches).
+  - Located the correct 4-wire PWM model on REES52 India: AVC DB04028B12U (40x40x28mm, 12V, 0.66A, 10,000 RPM, 21.88 CFM, Dual Ball Bearing).
+
+- Wire Pattern and Pinout Solution:
+  - Identified the color difference on the AVC fan: Red, Yellow, Black, White (instead of Delta's Red, Black, Yellow, Blue).
+  - Provided the 30-second pin swap mapping to match the Cisco motherboard header:
+    - Pin 1: Black (Ground / GND)
+    - Pin 2: Red (+12V Power)
+    - Pin 3: White (Tachometer / Speed Sensor)
+    - Pin 4: Yellow (PWM Speed Control)
+
+5:00 PM TO 7:10 PM 
+
+- Security policies evaluate traffic top-to-bottom on a first-match basis, where intrazone traffic is allowed by default and interzone traffic is denied by default.
+- Using application-default under the Service tab ensures applications only run on standard IANA ports, blocking port-evasion attacks.
+- NAT policies and Security policies are completely decoupled: NAT modifies IP packet headers, while Security policies enforce access control and threat inspection.
+- Source NAT (SNAT) handles outbound Internet traffic using three modes: Dynamic IP and Port (DIPP/PAT for up to 64,000 sessions per IP), Dynamic IP (1-to-1 pool without port translation), and Static IP (fixed 1-to-1 mapping).
+- Static 1-to-1 NAT supports bi-directional translation, which automatically creates the reverse mapping for inbound traffic without writing a separate rule.
+- Destination NAT (DNAT) translates external public IPs and ports to internal private IPs and ports to publish DMZ and web servers.
+- The Golden Rule of Palo Alto NAT states that Security Policies for Destination NAT must use the Post-NAT Destination Zone combined with the Pre-NAT Destination IP address.
+- U-Turn NAT (Hairpinning) solves asymmetric routing when internal clients access internal servers via public IP by simultaneously applying Destination NAT to the server and Source NAT to the client.
+- NAT rule evaluation occurs before security policy inspection, but route lookup for the translated destination determines the final egress security zone.
+
+- Diagnosed the Smart TV bottom-screen glitch (vertical test patterns and color bars) as hardware VRAM buffer exhaustion inside the LG webOS browser caused by continuous decoding of raw 4K UHD (3840x2160) video streams.
+- Backed up all 5 original 4K corporate video files into media_4k_backup/ to prevent any loss of source material.
+- Developed and executed scripts/optimize_videos_1080p.sh to transcode all videos down to broadcast-standard 1080p (1920x1080, H.264, yuv420p, CRF 21, +faststart Web container), reducing memory overhead by ~75% while maintaining visual sharpness.
+- Preserved exact filenames in media/ and set proper file permissions (0664) so existing playlists, channels, and database records remained fully intact.
+- Executed authenticated remote reload command (POST /api/devices/reload-all) in server.js, broadcasting WebSocket RELOAD_PLAYER instructions to all connected displays.
+- Verified telemetry across both physical screens (LG TV-1 at 192.168.0.142 and LG-TV-2 at 192.168.0.169), confirming automatic reconnection and seamless full-screen 1080p playback with zero physical remote intervention.
+- Rebuilt and updated all distribution archives in production-installation-packages/ (docker, baremetal-vm, and raspberry-pi).

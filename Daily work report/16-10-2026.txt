@@ -1,0 +1,31 @@
+Name: Nishu Saini  
+Date: 16/10/2026  
+Login Time: 09:22 AM  
+Logout Time: 6:20 PM  
+
+Today's Work Summary
+
+
+1. Palo Alto PA-440 Firewall Security and Log Analysis
+- Studied and analyzed Palo Alto PA-440 firewall log monitoring modules.
+- Traffic Logs: Reviewed session states, source/destination NAT, and policy rule hits.
+- Threat Logs: Analyzed threat signatures, spyware, and security events.
+- URL Filtering: Monitored web traffic categories, blocked sites, and outbound user requests.
+
+2. Network Discovery and Asset Inventory (Scavenger Platform)
+- Explored and operated the Scavenger platform for network device discovery across the Delhi office infrastructure.
+- Scanned subnets to map active IP addresses, live network hosts, and connected endpoints.
+
+3. Proxmox Server Infrastructure Audit (192.168.29.20)
+- Inspected virtualization host 192.168.29.20 in Proxmox VE.
+- Mapped and documented active Virtual Machines (VMs), LXC Containers (CTs), network bridge interfaces, and running internal services.
+
+4. Wi-Fi and Inter-Site Network Routing
+- Wi-Fi Routing Coordination: Coordinated with Anandhu to resolve office Wi-Fi routing issues. Routes are restored and active; shared current diagnostics and traces for a few edge-case users still facing intermittent connectivity.
+- Inter-Site Subnet Mapping: Analyzed and documented network IP subnet ranges and routing paths connecting Delhi, Faridabad, and Amritapuri branches.
+
+5. Technical Support and End-User Assistance
+- Odoo Platform Connectivity: Resolved application access issues for users unable to reach the Odoo ERP server.
+- Route Configuration: Manually added and verified persistent network routes on user laptops to restore proper communication with internal server subnets.
+
+

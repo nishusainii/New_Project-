@@ -1,0 +1,46 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini  
+Date: 27/10/2026  
+Login Time: 09:16 AM  
+Logout Time: 06:35 PM  
+Lunch Break: 01:35 PM to 01:55 PM  
+
+Today's Work Summary
+
+Proxmox Cluster Remote Diagnostics & Incident Root Cause Analysis (Node dlnode6)
+
+- Documented recurring unexpected downtime incidents on hypervisor node `dlnode6` (outage on October 24 at 12:22 PM IST and second outage on October 26 at 10:29 PM IST)
+- Monitored cluster telemetry remotely from active node `dlnode4` and traced an ungraceful crash and lockup of node `dlnode6`
+- Tracked cluster quorum health during the outage period, noting quorum vulnerability at 2 of 3 votes with transient link flapping on `dlnode5`
+- Verified recovery of node `dlnode6` as it booted online on October 27 at 10:00 AM IST, confirming temporary resynchronization to 3 of 3 votes
+- Audited post-boot system resources remotely, confirming healthy memory headroom with 474 GB free RAM and zero swap usage
+- Performed deep forensic root cause analysis (RCA) on the running node and identified an active Layer-2 VXLAN broadcast storm
+- Isolated the looping MAC address (`ce:4f:62:a4:be:42`) flapping 4 to 6 times per second across VXLAN tunnels between `10.40.172.7`, `10.40.172.9`, and `10.40.172.11`
+- Traced the loop origin to cloned EWF test agent VMs (`innos-agent` 501–515) sharing an identical internal virtual bridge MAC across `ctvxlan` and `dtvxlan` zones
+- Confirmed that this broadcast storm pushed system load to 25.13 and was the direct driver of the kernel watchdogs and node lockups
+- Formulated a non-disruptive remediation plan using targeted hypervisor bridge filtering (`ebtables`) to drop rogue broadcast packets with zero impact to production traffic
+- Coordinated with Vishnu (Palo Alto Admin) and submitted the technical remediation plan, currently awaiting final sign-off and approval to implement the fix and stop the broadcast storm
+
+ Delhi Office RFID Monitoring Platform
+ 
+- Developed and deployed Dockerized real-time RFID reader health monitoring platform inside container `rfid-delhi-monitor`
+- Configured active dual probing combining ICMP echo latency measurements and HTTP port 80 card synchronization checks
+- Implemented secure session-based authentication with administrative credentials and brute-force error handling
+- Updated all 4 Delhi office readers with exact physical location mappings (FIRSTFLOOR, BASEMENT, Offsec Room, Conference)
+- Enabled live 3-second auto-refresh dashboard with sub-5ms RTT tracking and instant incident event logging
+
+Datacenter DCIM NetBox Community (Site M1 & Site CERTIN -DC)
+
+- To manage datacenter infrastructure across Site `M1` and Site `CERTIN -DC`
+- Provisioned all 17 physical datacenter devices in Rack `M1-DC` (U40 down to U2) matching engineering architecture specifications
+- Customized Rack `M1-DC` perimeter units U40 through U35 with interface descriptions, port comments, and role colors (Orange `#ff9800` for HPE OOB switches and Red `#f44336` for Palo Alto firewalls)
+- Configured 42U rack `Certin -DC Rack -01` with 12 active infrastructure devices from U42 down to U27 (FortiGate 80F, Cisco 48P Active/Passive, Web App Cluster, Jump, Proxies, SMS, and Staging)
+- Configured 42U rack `Certin -DC Rack -02` with 14 active devices encompassing FortiGate 80F, Cisco 24XS Active/Passive, 8 Data Storage nodes, PDNS 1 & 2, and AI Engine
+- Modeled new hardware device types for Cisco Business 350-48P (52 ports: 48x 1GE PoE+ with 4x 10G SFP+ uplinks) and Cisco Business 350-24XS (28 ports: 24x 10G SFP+ with 4x 10G combo)
+- Created new hardware manufacturer `Tyrone Systems` and modeled `Tyrone 4U GPU Server` with multi-GPU acceleration and InfiniBand HDR interfaces
+- Upgraded perimeter firewall profiles to `FortiGate 80F Series` with complete 15-port physical interfaces (`wan1/2`, `dmz`, `port1-8`, `sfp1-2`, `mgmt`, `ha`)
+- Assigned functional device roles and color coding across OOB Access Switches, Firewalls, TOR Switches, Compute Servers, and Storage Controllers
+- Provisioned 8 consecutive 2U Data Storage nodes in Rack 02 with unified labeling while preserving hardware chassis serial numbers in NetBox metadata
+- Mounted 4U Tyrone GPU SuperServer at U18–U21 to support accelerated AI inference and analytics workloads
+- Streamlined device display names across Web Application Cluster and service nodes to eliminate text clipping in NetBox rack elevations

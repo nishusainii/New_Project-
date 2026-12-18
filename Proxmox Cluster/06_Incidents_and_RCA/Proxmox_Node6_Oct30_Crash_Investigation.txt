@@ -1,0 +1,102 @@
+================================================================================
+PROXMOX VE CLUSTER FORENSIC INVESTIGATION: DLNODE6 OUTAGE ON OCT 30, 2026
+================================================================================
+Target Node        : dlnode6 (Node ID: 2, IP: 10.40.172.10)
+Cluster Name       : scaleinn-fbd (Surviving Nodes: dlnode4, dlnode5)
+Investigated From  : dlnode4 (10.40.172.11) & dlnode5 (10.40.172.9)
+Report Date        : October 30, 2026 - 09:35 AM IST
+Prepared By        : Nishu Saini
+Severity           : CRITICAL (Repeated Ungraceful Node Failure / VXLAN Storm)
+Status             : CONFIRMED VIA COROSYNC & KERNEL LOGS
+================================================================================
+
+1. EXECUTIVE SUMMARY & EXACT TIMELINE
+--------------------------------------------------------------------------------
+Forensic analysis of the live system journal on surviving cluster master dlnode4
+confirms that node dlnode6 (10.40.172.10) suffered an ungraceful crash early this 
+morning on Friday, October 30, 2026 at 01:07:34 AM IST.
+
+Timeline of the Oct 29–30 Operating Session:
+- Node Boot / Cluster Join : October 29, 2026 at 21:26:54 IST (09:26:54 PM)
+- Continuous Flapping Peak  : October 30, 2026 from 01:05:00 AM to 01:07:31 AM IST
+- Link Loss & Node Freeze   : October 30, 2026 at 01:07:34 AM IST
+- Cluster Leave Timeout     : October 30, 2026 at 01:07:40 AM IST
+- Total Uptime Duration     : 3 hours, 40 minutes, 40 seconds
+
+
+2. TECHNICAL EVIDENCE & IRREFUTABLE FORENSIC LOGS
+--------------------------------------------------------------------------------
+A. Corosync Heartbeat Failure at 01:07:34 AM IST:
+   Oct 30 01:07:34 dlnode4.pve corosync[9821]: [KNET  ] link: host: 2 link: 0 is down
+   Oct 30 01:07:34 dlnode4.pve corosync[9821]: [KNET  ] host: host: 2 (passive) best link: 0 (pri: 1)
+   Oct 30 01:07:34 dlnode4.pve corosync[9821]: [KNET  ] host: host: 2 has no active links
+   Oct 30 01:07:35 dlnode4.pve corosync[9821]: [TOTEM ] Token has not been received in 2737 ms
+   Oct 30 01:07:36 dlnode4.pve corosync[9821]: [TOTEM ] A processor failed, forming new configuration: token timed out (3650ms), waiting 4380ms for consensus.
+   Oct 30 01:07:40 dlnode4.pve corosync[9821]: [QUORUM] Sync members[2]: 1 3
+   Oct 30 01:07:40 dlnode4.pve corosync[9821]: [QUORUM] Sync left[1]: 2
+   Oct 30 01:07:40 dlnode4.pve corosync[9821]: [TOTEM ] A new membership (1.a1) was formed. Members left: 2
+   Oct 30 01:07:40 dlnode4.pve corosync[9821]: [TOTEM ] Failed to receive the leave message. failed: 2
+
+   Forensic Assessment:
+   The log "Failed to receive the leave message. failed: 2" indicates that dlnode6 
+   did not shut down cleanly. The kernel halted or locked abruptly without 
+   broadcasting a standard shutdown farewell packet.
+
+B. Pre-Crash Packet Flooding (Up to 01:07:31 AM IST):
+   Oct 30 01:07:30 dlnode4.pve kernel: vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.10 to 10.40.172.7
+   Oct 30 01:07:30 dlnode4.pve kernel: vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.7 to 10.40.172.10
+   Oct 30 01:07:30 dlnode4.pve kernel: vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.10 to 10.40.172.7
+   Oct 30 01:07:31 dlnode4.pve kernel: vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.7 to 10.40.172.10
+   Oct 30 01:07:31 dlnode4.pve kernel: vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.10 to 10.40.172.7
+
+C. Immediate Post-Crash Behavior (After 01:07:34 AM IST):
+   Immediately following 01:07:34 AM, IP 10.40.172.10 completely vanished from the 
+   kernel log stream. The duplicate MAC continued to flap solely between surviving 
+   nodes:
+   Oct 30 01:07:35 dlnode4.pve kernel: vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.9 to 10.40.172.7
+   Oct 30 01:07:36 dlnode4.pve kernel: vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.7 to 10.40.172.9
+
+
+3. ROOT CAUSE ANALYSIS (RCA)
+--------------------------------------------------------------------------------
+1. Layer-2 Loop & MAC Flapping Storm:
+   - Multiple cloned VMs share the identical MAC address: ce:4f:62:a4:be:42.
+   - These VMs span bridges on vxlan_ctvxlan and vxlan_dtvxlan.
+   - Packets migrated back and forth dozens of times per second across hypervisors.
+   - The Linux kernel rate limiter choked (suppressing 50-60 callbacks per second).
+
+2. Resource & Process Starvation:
+   - Proxmox daemon 'pvestatd' update cycle degraded to 23-28 seconds (normal is 1-2s):
+     "Oct 30 01:08:04 dlnode4.pve pvestatd[9846]: status update time (27.775 seconds)"
+   - High network interrupt load (softirq) exhausted the kernel buffers, causing the 
+     Linux kernel softdog/watchdog timer on dlnode6 to trigger a hard reset/lockup.
+
+
+4. CURRENT CLUSTER STATUS
+--------------------------------------------------------------------------------
+- Cluster Name        : scaleinn-fbd
+- Quorum Status       : QUORATE (2 of 3 votes)
+- Node 1 (dlnode4)    : ONLINE (1 Vote) - 10.40.172.11
+- Node 3 (dlnode5)    : ONLINE (1 Vote) - 10.40.172.9
+- Node 2 (dlnode6)    : OFFLINE (0 Votes) - 10.40.172.10 (Down since 01:07:34 AM IST)
+- Proxmox Web GUI     : Active and operational on surviving nodes (port 8006).
+
+
+5. ACTION PLAN & MITIGATION STEPS
+--------------------------------------------------------------------------------
+Step 1: Terminate the Rogue Packet Storm on Surviving Nodes
+   Execute in the shell on dlnode4 and dlnode5:
+   ebtables -A FORWARD -s ce:4f:62:a4:be:42 -j DROP
+   ebtables -A INPUT -s ce:4f:62:a4:be:42 -j DROP
+
+Step 2: Disable Heavy VM Boot Sequences on dlnode6
+   Execute on dlnode4 (cluster filesystem /etc/pve):
+   sed -i 's/onboot: 1/onboot: 0/' /etc/pve/nodes/dlnode6/qemu-server/511.conf
+   sed -i 's/onboot: 1/onboot: 0/' /etc/pve/nodes/dlnode6/qemu-server/512.conf
+   sed -i 's/onboot: 1/onboot: 0/' /etc/pve/nodes/dlnode6/qemu-server/513.conf
+   sed -i 's/onboot: 1/onboot: 0/' /etc/pve/nodes/dlnode6/qemu-server/514.conf
+
+Step 3: Power On dlnode6 Safely
+   Power on dlnode6 via IPMI/BMC remote console or physical button.
+   Once booted, dlnode6 will rejoin corosync cleanly with full 3/3 quorum.
+================================================================================

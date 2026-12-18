@@ -1,0 +1,144 @@
+To create a **Read-Only Auditor API Key** (`PVEAuditor`) in your Proxmox VE cluster, you can use either the **CLI (Fastest)** or the **Web GUI**.
+
+---
+
+### Option 1: Via Proxmox CLI (Recommended - 3 Commands)
+
+SSH into any node (`prox22`, `prox23`, or `prox24`) and run:
+
+```bash
+# 1. Create the dedicated audit user
+pveum user add auditor@pve --comment "Read-Only Cluster Auditor Account"
+
+# 2. Grant cluster-wide read-only access (PVEAuditor role)
+pveum acl modify / -user auditor@pve -role PVEAuditor
+
+# 3. Generate the API Token
+pveum user token add auditor@pve audit-token --privsep 0
+```
+
+> [!IMPORTANT]
+> Proxmox will output the `Token ID` and `Secret Key` (value) **only once**. Copy and save the secret key immediately.
+> 
+> Example output:
+> ```text
+> ┌──────────────┬──────────────────────────────────────┐
+> │ key          │ value                                │
+> ├──────────────┼──────────────────────────────────────┤
+> │ full-tokenid │ auditor@pve!audit-token              │
+> │ value        │ xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx │
+> └──────────────┴──────────────────────────────────────┘
+> ```
+
+---
+
+### Option 2: Via Proxmox Web GUI
+
+1. Open Proxmox Web GUI (`https://10.31.6.172:8006`).
+2. Navigate to **Datacenter** ➔ **Permissions** ➔ **Users**:
+   * Click **Add**.
+   * Set **User name:** `auditor`
+   * Set **Realm:** `Proxmox VE authentication server (pve)`
+   * Click **Add**.
+3. Navigate to **Datacenter** ➔ **Permissions** ➔ **API Tokens**:
+   * Click **Add**.
+   * **User:** `auditor@pve`
+   * **Token ID:** `audit-token`
+   * Uncheck **Privilege Separation** (so it inherits user permissions).
+   * Click **Add** and copy the displayed Secret Token.
+4. Navigate to **Datacenter** ➔ **Permissions**:
+   * Click **Add** ➔ **User Permission** (or API Token Permission).
+   * **Path:** `/` (entire cluster)
+   * **User:** `auditor@pve`
+   * **Role:** `PVEAuditor` (Read-only access to all cluster metrics, VMs, storage, and nodes).
+   * Click **Add**.
+
+---
+
+### 🧪 How to Test Your New Auditor API Key
+
+You can test the token using `curl`:
+
+```bash
+curl -k -H 1'uthorization: PVEAPIToken=auditor@pve!audit-token=<YOUR_SECRET_KEY>' \
+     https://10.31.6.172:8006/api2/json/cluster/status
+```
+
+If successful, it will return the full JSON status of the cluster nodes, quorum, and health.
+
+
+Ran command: `curl -s -k -H 'Authorization: PVEAPIToken=auditor@pve!audit-token=7390540e-a859-437e-824a-bcbd443578f2' https://10.31.6.172:8006/api2/json/cluster/status`
+
+The error happened because in **Bash**, the exclamation mark `!` inside double quotes `""` triggers Bash history expansion (`!audit`).
+
+To fix it, wrap the header in **single quotes `'...'`** instead of double quotes:
+
+### ✅ Working Command:
+
+```bash
+curl -k -H 'Authorization: PVEAPIToken=auditor@pve!audit-token=7390540e-a859-437e-824a-bcbd443578f2' https://10.31.6.172:8006/api2/json/cluster/status
+```
+
+---
+
+### 🧪 Live Output Verified:
+
+Your API token is **100% working and authenticated**:
+
+```json
+{
+  "data": [
+    {
+      "id": "cluster",
+      "name": "cisai-pve",
+      "nodes": 3,
+      "quorate": 1,
+      "type": "cluster",
+      "version": 4
+    },
+    {
+      "id": "node/prox22",
+      "ip": "10.31.6.172",
+      "name": "prox22",
+      "nodeid": 2,
+      "online": 1,
+      "type": "node"
+    },
+    {
+      "id": "node/prox23",
+      "ip": "10.31.6.173",
+      "name": "prox23",
+      "nodeid": 3,
+      "online": 1,
+      "type": "node"
+    },
+    {
+      "id": "node/prox24",
+      "ip": "10.31.6.174",
+      "name": "prox24",
+      "nodeid": 1,
+      "online": 1,
+      "type": "node"
+    }
+  ]
+}
+```
+
+---
+
+### 💡 Useful Auditor Endpoints to Query:
+
+1. **Cluster Resources (VMs, Storage, Nodes):**
+   ```bash
+   curl -k -s -H 'Authorization: PVEAPIToken=auditor@pve!audit-token=7390540e-a859-437e-824a-bcbd443578f2' https://10.31.6.172:8006/api2/json/cluster/resources | jq
+   ```
+
+2. **Ceph Storage Status:**
+   ```bash
+   curl -k -s -H 'Authorization: PVEAPIToken=auditor@pve!audit-token=7390540e-a859-437e-824a-bcbd443578f2' https://10.31.6.172:8006/api2/json/nodes/prox22/ceph/status | jq
+   ```
+
+3. **Node Hardware Stats (Memory, CPU load):**
+   ```bash
+   curl -k -s -H 'Authorization: PVEAPIToken=auditor@pve!audit-token=7390540e-a859-437e-824a-bcbd443578f2' https://10.31.6.172:8006/api2/json/nodes/prox22/status | jq
+   ```

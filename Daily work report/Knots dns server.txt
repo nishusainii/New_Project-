@@ -1,0 +1,271 @@
+Ip - 192.168.29.147
+username - dns 
+password- B38!0KeS@q4mF4b 
+
+
+To install Knot DNS (authoritative DNS server) on Ubuntu, you can use the package available in the Ubuntu repositories. Knot DNS is designed for authoritative DNS hosting and is not a recursive resolver.
+
+1. Update the system
+sudo apt update
+sudo apt upgrade -y
+
+2. Install Knot DNS
+sudo apt install -y knot knot-dnsutils
+
+
+Ubuntu repositories provide Knot DNS packages that can be installed directly with apt.
+
+3. Verify installation
+knotd -V
+
+
+Check service status:
+
+sudo systemctl status knot
+
+4. Enable and start the service
+sudo systemctl enable knot
+sudo systemctl start knot
+
+5. Check configuration
+sudo knotc conf-check
+
+
+Display running configuration:
+
+sudo knotc conf-show
+
+6. Verify DNS is listening on port 53
+sudo ss -tulnp | grep :53
+
+
+## Step 1: Configure Knot Authoritative Server (`/etc/knot/knot.conf`)
+
+Edit `/etc/knot/knot.conf` to declare the zones and bind `knotd` to `127.0.0.1:5353`:
+
+```yaml
+server:
+    listen: 127.0.0.1@5353
+    user: knot:knot
+
+log:
+  - target: syslog
+    any: info
+  - target: /var/log/knot/knot.log
+    any: info
+
+template:
+  - id: default
+    storage: "/var/lib/knot"
+    file: "zones/%s.zone"
+
+zone:
+  - domain: defcon.internal
+    template: default
+
+  - domain: cisai.in
+    template: default
+
+  - domain: 29.168.192.in-addr.arpa
+    template: default
+```
+
+Set file permissions:
+```bash
+sudo chown root:knot /etc/knot/knot.conf
+sudo chmod 640 /etc/knot/knot.conf
+```
+
+---
+
+### Step 2: Create the Local Infrastructure Zone (`/var/lib/knot/zones/defcon.internal.zone`)
+
+Create `/var/lib/knot/zones/defcon.internal.zone` with standard RFC DNS syntax (no shell commands inside the file):
+
+```dns
+$ORIGIN defcon.internal.
+$TTL 3600
+
+@   IN  SOA ns1.defcon.internal. admin.defcon.internal. (
+        2026103101 ; Serial (YYYYMMDDNN)
+        7200       ; Refresh (2 hours)
+        3600       ; Retry (1 hour)
+        1209600    ; Expire (2 weeks)
+        3600       ; Minimum TTL (1 hour)
+)
+
+; Nameservers
+@           IN  NS  ns1.defcon.internal.
+ns1         IN  A   192.168.29.147
+
+; Core Infrastructure Records
+dns         IN  A   192.168.29.147
+gateway     IN  A   192.168.29.1
+survivor    IN  A   192.168.29.102
+pve-survivor IN A   192.168.29.102
+pve-vdi     IN  A   192.168.29.7
+pihole      IN  A   192.168.29.10
+
+; Application Forwarders
+hrms        IN  A   10.31.6.164
+erp         IN  A   10.31.5.59
+```
+
+---
+
+### Step 3: Create Enterprise Applications Zone (`/var/lib/knot/zones/cisai.in.zone`)
+
+Create `/var/lib/knot/zones/cisai.in.zone`:
+
+```dns
+$TTL 3600
+
+@   IN  SOA ns1.defcon.internal. admin.defcon.internal. (
+        2026103101 ; Serial
+        7200       ; Refresh
+        3600       ; Retry
+        1209600    ; Expire
+        3600       ; Minimum
+)
+
+@           IN  NS  ns1.defcon.internal.
+
+; Enterprise Applications
+erp         IN  A   10.31.5.59       ; Odoo ERP Server
+hrms        IN  A   10.31.6.164      ; Horilla HRMS Dashboard
+hr          IN  A   10.31.6.164      ; Horilla HRMS Alias
+survivor    IN  A   192.168.29.102   ; Proxmox Survivor Alias
+```
+
+---
+
+### Step 4: Create Reverse PTR Zone (`/var/lib/knot/zones/29.168.192.in-addr.arpa.zone`)
+
+Create `/var/lib/knot/zones/29.168.192.in-addr.arpa.zone`:
+
+```dns
+$ORIGIN 29.168.192.in-addr.arpa.
+$TTL 3600
+
+@   IN  SOA ns1.defcon.internal. admin.defcon.internal. (
+        2026103101 ; Serial
+        7200       ; Refresh
+        3600       ; Retry
+        1209600    ; Expire
+        3600       ; Minimum
+)
+
+@           IN  NS  ns1.defcon.internal.
+
+; Reverse PTR mappings
+1           IN  PTR gateway.defcon.internal.
+7           IN  PTR pve-vdi.defcon.internal.
+10          IN  PTR pihole.defcon.internal.
+102         IN  PTR survivor.defcon.internal.
+147         IN  PTR dns.defcon.internal.
+```
+
+---
+
+### Step 5: Set Zone Directory Permissions
+
+Run the ownership and permissions command in your terminal:
+
+```bash
+sudo chown -R knot:knot /var/lib/knot/zones
+sudo chmod 750 /var/lib/knot/zones
+sudo chmod 640 /var/lib/knot/zones/*
+```
+
+---
+
+### Step 6: Configure Knot Recursive Resolver (`/etc/knot-resolver/kresd.conf`)
+
+Edit `/etc/knot-resolver/kresd.conf` to handle client queries on port 53, forward local zones to `127.0.0.1:5353`, and disable DNSSEC for private domains:
+
+```lua
+-- Knot Resolver listening interfaces
+net.listen('0.0.0.0', 53)
+net.listen('::', 53)
+
+-- 512MB In-Memory Cache
+cache.size = 512 * MB
+
+-- Disable DNSSEC validation for private internal domains
+trust_anchors.set_insecure({'defcon.internal.', '29.168.192.in-addr.arpa.'})
+
+-- Authoritative delegation (STUB) for internal zones to knotd
+policy.add(policy.suffix(policy.STUB({'127.0.0.1@5353'}), {todname('cisai.in.')}))
+policy.add(policy.suffix(policy.STUB({'127.0.0.1@5353'}), {todname('defcon.internal.')}))
+policy.add(policy.suffix(policy.STUB({'127.0.0.1@5353'}), {todname('29.168.192.in-addr.arpa.')}))
+
+-- Upstream Internet Recursive Forwarding
+policy.add(policy.all(policy.FORWARD({'1.1.1.1', '8.8.8.8'})))
+
+-- Query Logging
+log_level('info')
+verbose(true)
+```
+
+Set permissions:
+```bash
+sudo chown -R knot-resolver:knot-resolver /etc/knot-resolver
+```
+
+---
+
+### Step 7: Restart and Reload Services
+
+```bash
+# Check configuration syntax and reload knotd
+
+Check Config Syntax	  sudo knotc conf-check	        Validates /etc/knot/knot.conf for syntax errors.
+Check Zone Files	  sudo knotc zone-check	        Validates all zone files in /var/lib/knot/zones/.
+Reload Server	      sudo knotc reload	                 Applies configuration and zone changes with zero downtime.
+Server Status	      sudo knotc status	                 Confirms whether knotd is currently running.
+View Active Zones	  sudo knotc zone-status	          Displays serial numbers, timers, and active status for each zone.
+
+
+
+
+# Restart recursive resolver daemon
+sudo systemctl restart kresd@1.service
+
+# Verify both services are active
+sudo systemctl status knot --no-pager
+sudo systemctl status kresd@1.service --no-pager
+```
+
+### Step 8: Complete Verification Commands
+
+Run these tests from any client machine or the DNS server:
+
+```bash
+# 1. Test Proxmox survivor internal resolution
+dig @192.168.29.147 survivor.defcon.internal +short
+# Expected output: 192.168.29.102
+
+# 2. Test Enterprise HRMS resolution
+dig @192.168.29.147 hrms.cisai.in +short
+# Expected output: 10.31.6.164
+
+# 3. Test Reverse PTR resolution
+dig @192.168.29.147 -x 192.168.29.102 +short
+# Expected output: survivor.defcon.internal.
+
+# 4. Test Public Internet resolution (Caching forwarder)
+dig @192.168.29.147 google.com +short
+# Expected output: Public Google IP address
+```
+
+Firewall (if required)
+sudo ufw allow 53/tcp
+sudo ufw allow 53/udp
+
+Testing
+dig @127.0.0.1 example.com SOA
+
+
+or with Knot's DNS client:
+
+kdig @127.0.0.1 example.com SOA

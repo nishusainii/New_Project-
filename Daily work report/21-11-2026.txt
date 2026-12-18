@@ -1,0 +1,47 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 21/11/2026
+Login Time: 9:26 AM
+Logout Time: 06:10 PM 
+Lunch Break: 12:50 PM to 01:10 PM
+
+ Today's Work Summary
+
+
+1. REMOTE DESKTOP (XRDP / REMMINA) TROUBLESHOOTING ON 192.168.28.108 
+
+Cordinate With Anandhu for Wifi Testing  Laptop Acess 
+- Resolved Remmina Keyboard Lockup:
+  Root Cause: Ubuntu 22.04 default Wayland display server (mutter) security policy was blocking remote keyboard input injection.
+  Fix: Disabled Wayland in /etc/gdm3/custom.conf (WaylandEnable=false), switching the system to native Xorg.
+
+- Resolved Black Screen and Auto-Disconnect Issues:
+  Root Cause 1: Local user session on seat0 tty2 was preventing GNOME from launching a second concurrent graphical session. Terminated stale local sessions to let GDM manage clean remote logins.
+  Root Cause 2: /etc/xrdp/startwm.sh was missing execute permissions (errno 13: Permission denied). Corrected permissions to chmod 755 and owned by root:root.
+  Root Cause 3: D-Bus session bus collision. Added unset DBUS_SESSION_BUS_ADDRESS, unset XDG_RUNTIME_DIR, and export GNOME_SHELL_SESSION_MODE=ubuntu to /etc/xrdp/startwm.sh and created /home/temp/.xsessionrc.
+
+- Eliminated Polkit Authentication Required Popups:
+  Root Cause: Polkit default security policy marks remote sessions as inactive and rejects network/color profile control.
+  Fix: Deployed persistent Polkit rules in /etc/polkit-1/localauthority/50-local.d/02-allow-all-xrdp.pkla granting full authorization for NetworkManager, Color Manager, PackageKit, and Login1.
+
+- Prevented Laptop Sleep / Disconnection:
+  Masked systemd suspend targets (sleep.target, suspend.target, hibernate.target, hybrid-sleep.target) on 192.168.28.108 so the remote machine remains continuously online.
+
+2. NOMACHINE INVESTIGATION AND DECOMMISSIONING
+
+- Installed and Diagnosed NoMachine v10:
+  Deployed NoMachine on 192.168.28.108 and verified port 4000.
+  Analyzed client connection logs (No subscription found on this server) and confirmed that NoMachine v10 restructured the server into a commercial subscription model requiring a paid license or trial key (server.lic).
+
+- Uninstalled and Cleaned NoMachine from 192.168.28.108:
+  Completely purged nomachine-personal-edition package.
+  Removed all runtime directories (/usr/NX, /etc/NX, /var/NX, ~/.nx, /tmp/nomachine.deb).
+  Closed and deleted UFW firewall rules for port 4000.
+  Provided the 1-line command to purge NoMachine from your local laptop.
+- Ten (10) enterprise laptop systems (3 Brand-New, 7 Refurbished/Tested Working) have been allocated, physically inspected, imaged, and prepared for logistics dispatch from Delhi Office to Faridabad Office. 
+
+
+  
+
+  

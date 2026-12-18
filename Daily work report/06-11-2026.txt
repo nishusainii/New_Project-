@@ -1,0 +1,67 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 06/11/2026
+Login Time: 09:27 AM
+Logout Time: 6:12 PM 
+Lunch Break: 01:40 PM to 02:00 PM
+
+Today's Work Summary
+
+1. Email Service Connectivity Troubleshooting (mail.innspark.in):
+- Investigated the reported outage where mail.innspark.in failed to open within the office LAN while accessible from external networks.
+- Executed DNS diagnostics across internal Knot DNS (192.168.29.147), system resolvers, and public upstreams (8.8.8.8, 1.1.1.1), verifying resolution to 103.10.24.98.
+- Conducted multi-port socket and HTTP/HTTPS curl probes against 103.10.24.98 on ports 80, 443, 25, 465, 587, and 993, confirming immediate connection refusal (TCP RST).
+- Verified current office public egress WAN IP (49.36.179.35) and traced upstream routing hops.
+- Inspected live Palo Alto Next-Gen Firewall traffic monitor logs for outbound sessions from Trust zone client endpoints (192.168.28.43, .75, .85) to 103.10.24.98:443.
+- Confirmed that internal security rules successfully permit the traffic towards the Jio-Untrust WAN interface.
+- Diagnosed session termination logs showing session end reason as "incomplete", proving that TCP SYN packets are forwarded by the firewall but the 3-way TCP handshake was failing remotely.
+- Identified potential root causes: remote server-side IP access-list blocking of office WAN IP (49.36.179.35), upstream Jio ISP asymmetric routing, or traffic requiring an internal site-to-site VPN tunnel route.
+- Coordinated findings with technical escalation logs and diagnostic evidence for the network team (Girish R / Vishnu PA).
+- Issue was resolved and users were confirmed able to access the mail.innspark.in portal normally.
+
+2. Network Outage & Incident Management (Amritapuri Inter-Site Route):
+- Monitored and managed two inter-site network outages affecting connectivity to the Amritapuri datacenter:
+  - First Outage: 12:55 PM to 01:22 PM (27 minutes)
+  - Second Outage: 01:35 PM to 02:14 PM (39 minutes)
+  - Impact: Odoo ERP (10.31.5.59), HRMS (10.31.6.164), VDI, and internal VM portals.
+- Diagnosed dropouts via traceroute beyond hop 10.40.4.1 towards Amritapuri core.
+- Escalated and coordinated with Network Lead Girish R and the Amritapuri infrastructure team.
+- Monitored route convergence, gateway reachability, and service port availability.
+- Kept Delhi office users updated during the downtime and sent resolution announcements once connectivity was restored and verified.
+
+3. NetBox IPAM Audit & Inventory Cleanup (192.168.28.0/23 Subnet):
+- Audited the full 510-host IP address space of the Delhi office network.
+- Cross-referenced all 330 NetBox IPAM records against live network scans (conducted without using Nmap).
+- Filtered active endpoints: identified 93 online devices (26 physical user endpoints + 67 virtual machines, hypervisors, and infrastructure appliances).
+- Identified 237 stale/offline IP records in NetBox that are currently marked as Active but unused on the physical network.
+- Generated and organized 4 master CSV reports:
+  - Innspark_NetBox_IPAM_192.168.28.0_23_Network.csv (Master database)
+  - Innspark_Network_Active_Clients_Scan_Report.csv (All live devices with MACs)
+  - Innspark_Active_Office_Users_Scan_Report.csv (Physical staff endpoints only)
+  - Innspark_IPAM_Offline_Unused_IPs_Report.csv (237 unused IPs to reclaim)
+- Prepared an IP reclamation proposal for manager Vishnu PA to deprecate stale records and free up the pool.
+
+4. Corporate Network Migration Planning (192.168 to 10.40 Network):
+- Collaborated with senior manager Vishnu PA on the plan to take down the legacy 192.168.28.0/23 subnet and migrate user endpoints to the 10.40 network under central NetBox management.
+- Structured departmental static IP blocks in NetBox under 10.40.168.0/23:
+  - Business & Admin Team: 10.40.168.10 - 10.40.168.40 (31 IPs)
+  - OffSec Team: 10.40.168.41 - 10.40.168.70 (30 IPs)
+  - SOC Analysts & Trainees: 10.40.168.71 - 10.40.168.110 (40 IPs)
+  - Developers & Engineering: 10.40.168.111 - 10.40.168.160 (50 IPs)
+  - Office Printer: 10.40.168.205
+  - Expansion Pool: 10.40.168.221 - 10.40.169.254 (Reserved for onboarding)
+- Formulated a phased rollout schedule with isolated 20-30 minute downtime windows per department.
+- Designed key safeguards: dual-gateway concurrency on Palo Alto for zero disruption between subnets, and a 2-minute rollback plan.
+- Generated the official technical migration plan PDF (Innspark_Delhi_Office_Network_Migration_Plan.pdf) and synced it across project directories.
+- Shared the rollout plan with Vishnu PA to schedule the NetBox range configuration.
+
+User & Workstation Support:
+
+- Diagnosed and resolved captive portal redirection and authentication timeout issues on the innspark-guest Wi-Fi SSID for mobile endpoints.
+- Configured persistent static host routing (10.31.7.89/32 via 192.168.29.178) on client workstations to restore network reachability to enterprise service ports.
+- Updated IT asset lifecycle records in GLPI for 4 newly provisioned hardware peripherals and system accessories issued to staff.
+- Generated and processed an official Delivery Challan for hardware dispatch and tracked courier shipment of IT assets from Delhi Branch to Bangalore Office.
+- Facilitated end-to-end IT exit clearance and asset handovers for 2 employees on their last working day, including physical hardware inspection, peripheral collection, and account deprovisioning.
+
+

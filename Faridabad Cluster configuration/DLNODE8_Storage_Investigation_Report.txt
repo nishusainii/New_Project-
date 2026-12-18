@@ -1,0 +1,88 @@
+
+
+--------------------------------------------------------------------------------
+1. PROBLEM DESCRIPTION
+--------------------------------------------------------------------------------
+On server dlnode8, the secondary 3.5-inch data hard drives installed in the front
+drive bays are not visible in the Proxmox Web GUI (under Node -> Disks) or in
+the Linux terminal (via lsblk, fdisk, or smartctl). 
+
+As a result, the cluster ZFS storage pool "OS_POOL" fails to import and displays 
+the following error:
+"zfs error: cannot open 'OS_POOL': no such pool available"
+
+Only a single 447 GB operating system drive (/dev/sda) is detected by Linux.
+
+--------------------------------------------------------------------------------
+2. ROOT CAUSE SUMMARY
+--------------------------------------------------------------------------------
+1. Controller Architecture Difference:
+   - Cluster nodes dlnode7 and dlnode9 use Broadcom MegaRAID 9560-16i controllers.
+   - Server dlnode8 is fitted with an Adaptec SmartRAID 3254-16i /e controller.
+
+2. Hardware Controller Isolation (Strict RAID Mode):
+   - Adaptec SmartRAID 3200-series controllers do not expose raw physical drives 
+     to the Linux kernel by default.
+   - Physical drives remain completely hidden from the OS unless they are either:
+     a) Created into a RAID Logical Volume, OR
+     b) Explicitly converted to "HBA / Raw Mode" (Pass-Through) in the controller.
+
+3. Current Controller State on dlnode8:
+   - Only the 480 GB RAID-1 mirror boot volume was created during initial setup.
+   - The secondary 3.5-inch hard drives were left in an "Unconfigured" state inside 
+     the Adaptec controller firmware, preventing the kernel driver (smartpqi) 
+     from presenting them to Linux.
+
+--------------------------------------------------------------------------------
+3. COMPARISON ACROSS CLUSTER NODES
+--------------------------------------------------------------------------------
+- dlnode7 (10.40.172.13):
+  * Controller: Broadcom MegaRAID 9560-16i (megaraid_sas)
+  * Visible Disks: 10x 18.2 TB WDC HDDs (sda-sdj) in JBOD + 1x OS Drive (sdk)
+  * Status: OS_POOL and STORAGE_POOL are active and healthy.
+
+- dlnode9 (10.40.172.15):
+  * Controller: Broadcom MegaRAID 9560-16i (megaraid_sas)
+  * Visible Disks: 8x 20.0 TB WDC HDDs (sda-sdh) in JBOD + 1x OS Drive (sdi)
+  * Status: Disks properly exposed and visible to Proxmox.
+
+- dlnode8 (10.40.172.14) - CURRENT:
+  * Controller: Adaptec SmartRAID 3254-16i /e (smartpqi)
+  * Visible Disks: ONLY 1x 447 GB Volume (/dev/sda)
+  * Status: Secondary data drives hidden by the Adaptec controller firmware.
+
+--------------------------------------------------------------------------------
+4. STEP-BY-STEP TECHNICAL BREAKDOWN
+--------------------------------------------------------------------------------
+Step 1: The Adaptec SmartRAID 3254-16i controller handles all 12 drive bays.
+Step 2: The controller firmware is set to strict RAID mode, hiding raw drives.
+Step 3: During staging, only the OS RAID-1 volume was registered.
+Step 4: At boot, the Linux driver (smartpqi) queried the controller. The controller 
+        only reported Logical Volume 1 (480 GB).
+Step 5: The Linux kernel created only /dev/sda.
+Step 6: The Proxmox Web GUI (reading /sys/block/) shows only /dev/sda.
+Step 7: Proxmox cluster configuration attempts to mount "OS_POOL", but fails 
+        because member disks are not visible to the OS.
+
+--------------------------------------------------------------------------------
+5. RECOMMENDED ACTION PLAN TO RESOLVE
+--------------------------------------------------------------------------------
+Action 1: Enable HBA / Pass-Through Mode in Adaptec Controller Setup
+1. Schedule a brief maintenance window and reboot dlnode8.
+2. During POST, press [F2] or [DEL] to enter the Gigabyte UEFI BIOS Setup.
+3. Navigate to:
+   Advanced -> Adaptec SmartRAID 3254-16i Configuration Utility
+4. Open "Disk Configuration" / "Physical Device Management":
+   - Verify that the physical hard drives are detected in the backplane slots.
+   - Change the unconfigured data drives to "HBA / Raw Mode" (or set Controller 
+     Mode to "Mixed Mode" and enable HBA pass-through for data drives).
+5. Save settings and exit the BIOS.
+6. Once booted into Proxmox VE, the secondary hard drives will automatically 
+   appear as /dev/sdb, /dev/sdc, etc., and OS_POOL will import successfully.
+
+Action 2: Physical Hardware Check (Only if drives are not detected in BIOS)
+- If the Adaptec BIOS utility reports 0 physical drives:
+  Inspect the internal SlimSAS/Mini-SAS cables running from the PCIe controller 
+  (Slot c3:00.0) to the front 12-bay drive backplane, and verify backplane power.
+================================================================================
+

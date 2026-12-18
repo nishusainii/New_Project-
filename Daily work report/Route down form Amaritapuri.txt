@@ -1,0 +1,42 @@
+Ran command: `ping -c 2 -W 1 192.168.29.178
+ping -c 2 -W 1 10.31.5.59
+ping -c 2 -W 1 10.31.6.164
+ping -c 2 -W 1 192.168.29.1
+ping -c 2 -W 1 192.168.29.6
+ping -c 2 -W 1 192.168.29.147
+`
+
+I am running live diagnostic ping tests across the Amritapuri gateway (`192.168.29.178`), ERP (`10.31.5.59`), HRMS (`10.31.6.164`), and local core infrastructure to locate the exact drop point.
+
+Ran command: `traceroute -n -m 5 10.31.5.59 2>/dev/null || tracepath -n -m 5 10.31.5.59 2>/dev/null
+curl -Iv --connect-timeout 3 https://erp.cisai.in 2>&1 | head -n 10
+curl -Iv --connect-timeout 3 https://hrms.cisai.in 2>&1 | head -n 10
+`
+
+I am running a traceroute and curl test to check where the tunnel or routing to ERP (`10.31.5.59`) and HRMS (`10.31.6.164`) is dropping.
+
+### Confirmed: Inter-Site Routing to `10.31.x.x` (ERP & HRMS) is Down Again
+
+Diagnostics confirmed the drop point:
+
+* **Hop 1 (`192.168.29.178` - Delhi Amritapuri Gateway):** **UP** (49 ms)
+* **Hop 2 (`10.40.4.1` - Amritapuri Tunnel Endpoint):** **UP** (91 ms)
+* **Hop 3+ (`10.31.x.x` - ERP & HRMS Network):** **DOWN (100% Packet Loss / Timeout)**
+* **ERP (`10.31.5.59:443`):** `Connection timed out`
+* **HRMS (`10.31.6.164:443`):** `Connection timed out`
+
+The tunnel between Delhi and Amritapuri is intact up to `10.40.4.1`, but routing from `10.40.4.1` into the `10.31.x.x` service network has dropped.
+
+---
+
+### Message to Send to Girish / Team Immediately:
+
+> @Girish R The Amritapuri route went down again at **1:35 PM**.  
+> 
+> **Traceroute diagnostics:**
+> - Hop 1 (`192.168.29.178`): Reachable (49ms)
+> - Hop 2 (`10.40.4.1`): Reachable (91ms)
+> - Hop 3+ (`10.31.x.x`): **Timing out after 10.40.4.1**
+> 
+> Both `https://erp.cisai.in` (`10.31.5.59:443`) and `https://hrms.cisai.in` (`10.31.6.164:443`) are returning **Connection timed out**. Looks like downstream route flapping after `10.40.4.1`.
+

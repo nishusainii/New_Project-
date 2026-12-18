@@ -1,0 +1,8 @@
+kokalkata office resbery pie username ubuntu/user1   and password Sp@660w
+
+NetBird CLint 
+step 1:
+curl -fsSL https://pkgs.netbird.io/install.sh | sh
+
+step 2:
+netbird up --management-url https://zerotrust.cisai.in --setup-key 2CACA83B-D36A-4587-A15C-7DC93C909FAF

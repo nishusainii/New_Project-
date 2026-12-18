@@ -1,0 +1,28 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 22/10/2026
+Login Time: 09:09:17 AM
+Logout Time: 06:10 PM 
+Lunch Break: 01:30 PM to 02:00 PM
+
+Today's Work Summary
+
+- Executed WAN failover, routing all office and server internet traffic through the Airtel connection, and validated the NAT-Outbond-Airtel policy for internal and department zones.
+- Connected via SSH to the Proxmox cluster host (192.168.29.102) and conducted an audit across VM network adapters, bridge configurations (vmbr0, vmbr1, vmbr2), and VLAN tagging.
+- Confirmed that Airtel operates untagged directly on the Palo Alto Firewall without requiring Proxmox VLAN tags, verifying that Proxmox connects to the internet via Airtel with 4.4 ms latency.
+- Diagnosed connection timeout failure when attempting to access the OPNsense Web GUI at 10.40.108.7.
+- Inspected the local workstation routing table and removed an obsolete static route (10.40.108.7 via 192.168.29.6) redirecting packets to an unresponsive gateway.
+- Logged into the Proxmox host (192.168.29.102) to inspect OPNsense VM 118, verifying that the lighttpd web server daemon is active and listening on 10.40.108.7:443.
+- Tested network reachability from multiple Proxmox internal containers (CT 103, CT 104, CT 105), confirming that packets to 10.40.108.7 were dropping at the gateway level.
+- Analyzed Palo Alto Firewall traffic logs (Monitor Traffic) filtered by destination IP 10.40.108.7, observing that sessions from the Trust zone were aging out.
+- Audited the virtual router active unicast routing table on the PA-440, verifying that connected route 10.40.108.0/22 exists on sub-interface ethernet1/7.160.
+- Consulted with Gopi to investigate the unresolved GUI connectivity, identifying that internal traffic was hitting a policy deny condition on the firewall.
+- Coordinated with Sushant Rawat and updated Vishnu PA regarding the procurement of a 1G Single-Mode Fiber (1000BASE-LX / 1310nm) SFP   transceiver for the FBD ISP-to-firewall optical uplink.
+- Handed over one 1G SFP module to Vishnu PA for deployment, and procured two new 1G Syrotech SFP modules. Handed over the purchase invoice to Sushant Rawat to update stock records. 
+
+
+
+
+
+

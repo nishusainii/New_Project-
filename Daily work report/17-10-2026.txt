@@ -1,0 +1,37 @@
+Namah Shivaya Team,
+
+ame: Nishu Saini
+Date: 17/10/2026
+Login Time: 09:05 AM
+Logout Time: 06:20 PM 
+
+Today's Work Summary
+
+
+1. KVM VM Log Forwarding Architecture & Automation
+- Designed and documented an outbound log forwarding architecture from a KVM Linux VM (behind standard NAT) to an external remote log server without requiring a network bridge (br0).
+- Created a dedicated project directory: /home/nishusaini/Desktop/Innspark/kvm vm log forwarding toremote server/
+- Developed automated deployment scripts:
+  - setup_guest_vm_forwarding.sh: Configures Rsyslog over TCP port 514, sets up a disk-assisted spool queue to prevent log loss during network drops, forwards systemd-journald logs, and includes interactive IP and port prompts.
+  - setup_remote_log_server.sh: Configures the receiving Rsyslog server, enables TCP reception, opens firewall ports, and dynamically organizes incoming logs into /var/log/remote-nodes/<HOSTNAME>/.
+  - test_log_connection.sh: Diagnostic tool to test ICMP ping, verify TCP port reachability, and dispatch verification syslog events.
+  - README.md: Detailed architecture documentation and operational workflow guide.
+
+2. Network & Office Wi-Fi Innspark-STAFF(SSID) Connectivity Support (Coordinated with Anandhu)
+- Coordinated with Anandhu to troubleshoot and resolve ongoing Wi-Fi connection issues and Odoo CRM access fluctuations over the gateway.
+- Identified the root cause of macOS Wi-Fi drops (Private Wi-Fi Address set to "Fixed" causing DHCP and MAC-filtering conflicts).
+- Provided a step-by-step flowchart and troubleshooting steps to assist affected MacBook users (Palani Kumar and Amrit Govind) in disabling MAC randomization and restoring network connectivity.
+- Followed up on user access tickets and technical communications with the network team.
+
+3. Faridabad Route Outage Coordination & Resolution
+- Monitored and addressed an issue where the Faridabad network route was down/unreachable for approximately 30 minutes today.
+- Informed and coordinated with Vishnu regarding the issue, followed up on the routing fix, and verified that the route is now fully restored and functioning normally.
+
+4. User Access Management & Firewall Policy Coordination
+Coordinated with Vishnu to review and whitelist ChatGPT and WhatsApp Web traffic for Harishankar ji based on the IT service request ticket already raised.
+Verified ticket details and followed up to ensure required firewall policy exceptions are applied.
+
+5.
+
+
+

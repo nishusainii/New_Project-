@@ -1,0 +1,5 @@
+asset_type,name,serial,inventory_number,model,location
+Computer,DEL-PC-01,84738291,INV-1001,Dell OptiPlex 7090,Delhi Office - Floor 1
+Computer,HP-PC-02,99482711,INV-1002,HP ProDesk 400,Delhi Office - Floor 2
+Switch,SW-CORE-01,FCW2210A0,INV-2001,Cisco Catalyst 9300,Server Room Rack A
+Switch,SW-ACCESS-01,FCW2210B1,INV-2002,Cisco Catalyst 2960,Floor 1 Rack

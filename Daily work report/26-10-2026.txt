@@ -1,0 +1,47 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 26/10/2026
+Login Time: 09:40 AM
+Logout Time: 06:10 PM 
+Lunch Break: 01:35 PM to 01:55 PM
+
+Today’s Work Summary
+
+1. Network Incident Resolved — Delhi to FBD Connectivity Restored
+
+- Issue: Users at the Delhi branch were unable to reach internal resources on the Faridabad (FBD) network.
+- Action Taken: collaborated with Vishnu (Palo Alto Firewall Admin) to diagnose and resolve routing and policy  discrepancies on the perimeter firewall.
+- Current Status: The FBD route has been successfully restored. End-to-end ping and application connectivity tests have passed, and users can now access the FBD network normally.
+
+2. Proxmox Cluster , Health Audit & Incident Root Cause Analysis
+
+- Investigated the offline status of Proxmox node dlnode6 (10.40.172.10) in cluster scaleinn-fbd using telemetry and logs from active node dlnode4.
+- Verified the exact time of disconnection in Corosync logs as October 24, 2026 at 12:22:05 PM IST.
+- Confirmed Layer-2 and Layer-3 unresponsiveness with an INCOMPLETE ARP state on bridge vmbr0 and 100% packet loss during the outage period.
+- Assessed cluster quorum health during the outage, noting the cluster was operating on the minimum threshold of 2 out of 3 votes while dlnode5 experienced 9 link drops in 24 hours.]
+- Extracted pre-crash journal logs from dlnode6, identifying that an abrupt kernel freeze occurred at 06:59:06 UTC immediately following an intense Layer-2 VXLAN broadcast storm.
+- Identified the root cause as rapid MAC flapping of ce:4f:62:a4:be:42 across VXLAN tunnel endpoints 10.40.172.7, 10.40.172.9, and 10.40.172.11.
+- Traced the bridge forwarding database (FDB) and located duplicate MAC assignments across virtual interfaces for guest VMs 511, 512, 513, and 514 bridged into ctvxlan and dtvxlan zones.
+- Discovered a contributing network configuration mismatch where SDN VXLAN zone MTU is configured to 1560 while the physical network enforces MTU 1500.
+- Observed that the secondary network interface eno3np2 is in a NO-CARRIER state, indicating no physical cable is connected for hardware link redundancy.
+- Logged and verified that node dlnode6 returned online on October 26 at 17:17 IST, restoring Corosync cluster membership to 3 of 3 votes with 0.08 ms ping latency.
+- Audited storage pool integrity post-boot and confirmed the 163 TB ZFS RAIDZ2 pool is online with zero checksum errors and 117 TB free capacity.
+- Documented all diagnostic findings, log evidence, and technical recommendations in a detailed incident report.
+
+3.- Configured user-side persistent static routes on 5 designated laptops to steer traffic for erp.cisai.in strictly through the authorized enterprise Wi-Fi SSID interface and gateway.
+- Updated the local /etc/hosts resolution table across all 5 user systems to establish direct, deterministic DNS name resolution for erp.cisai.in, bypassing external DNS lookups and eliminating lookup latency.
+- Executed network validation tests, including ICMP echo checks, traceroute hop inspection, and TLS handshake verification, to confirm traffic paths adhered to the designated Wi-Fi gateway.
+
+4. GLPI ITSM Platform & Asset Management Study
+- Researched and studied the GLPI IT service management platform to understand its IT Asset Management (ITAM) and Configuration Management Database (CMDB) structure
+- Explored the Assets module to understand how hardware inventory, computers, network devices, and peripherals are tracked, categorized, and cataloged
+- Reviewed automated inventory collection methods, including how the GLPI Agent and network SNMP scans discover and ingest hardware and software data
+- Studied Software Asset Management (SAM) concepts within the portal, focusing on license tracking, installation audits, and operating system version control
+- Examined how assets link directly to helpdesk tickets, incident reports, and user assignments to enable asset lifecycle tracking and issue history mapping
+- Understood multi-entity structures, user role permissions, and administrative workflows used to organize enterprise IT assets across departments.
+
+
+
+
+

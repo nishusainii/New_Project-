@@ -1,0 +1,31 @@
+
+Name: Nishu Saini
+Date: 02/10/2026
+Login: 9:53 AM
+Logout: 11:45 AM
+
+Today's Work Summary
+
+9:53 AM to 11:45 AM
+
+- Attended call with Aakash P regarding video streaming playback issues on other TVs on the network.
+- Received request from Aakash P to visit in person to troubleshoot and resolve the TV streaming playback issue on-site.
+- Added Comfortable (260px) vs Compact Grid (210px) toggle to [admin.html](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/public/admin.html) so 5 to 8 TVs fit in a single row without horizontal overflow.
+- Added an individual Delete TV button on every card and a Clear Offline TVs toolbar button with backend endpoints in [server.js](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/server.js).
+- Created automated TV detector script [tv-detect.sh](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/tv-detect.sh) and [management-tools/tv-network-detector.js](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/management-tools/tv-network-detector.js) to scan /24 subnets on port 3001 in under 1 second.
+- Automated LG webOS prompt pairing, saved keys to data/lg_tv_key_IP.txt, and automated remote launch into [player.html](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/public/player.html).
+- Added Scan & Auto-Connect Network TVs button to the Admin Console via /api/tools/detect-tvs.
+- Created [production-installation-packages/](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/production-installation-packages) containing three production zip archives: cisai-central-tv-baremetal-vm.zip, cisai-central-tv-docker.zip, and cisai-central-tv-raspberry-pi.zip.
+- Injected DEFAULT_CREDENTIALS.txt (admin / admin123) and implementation guide PDFs inside all three production zip packages.
+- Created dedicated [management-tools/](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/management-tools) directory for all administrative CLI tools and scripts.
+- Consolidated documentation into a single [documentation-and-pdfs/](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/documentation-and-pdfs) directory and removed the duplicate Documentation-and-PDFs symlink.
+- Cleaned up ~1.3 MB of unused temporary build HTML files and outdated scripts.
+- Reconciled architecture documentation with actual code (Node.js 20, MediaMTX WebRTC, in-process WebSocket server, Vanilla CSS Grid, atomic JSON storage).
+- Documented the end-to-end operational trace (Dashboard to TV Screen) with sequence diagrams in [ARCHITECTURE.md](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/ARCHITECTURE.md).
+- Generated enterprise visual architecture blueprint diagram [central_tv_architecture_diagram.jpg](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/documentation-and-pdfs/central_tv_architecture_diagram.jpg).
+- Added comprehensive TV capacity and sizing analysis across Wi-Fi (15-25 TVs/AP), Gigabit LAN (200-250 TVs/Gbps NIC), and WAN (1,000+ TVs with Branch Relays).
+- Recompiled executive PDF [CiSAI_Central_TV_Streaming_Production_Architecture.pdf](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/documentation-and-pdfs/CiSAI_Central_TV_Streaming_Production_Architecture.pdf) (955 KB) with embedded architecture diagram and capacity tables.
+- Diagnosed root cause of TV screens turning off when pressing Windows + L (Ubuntu Wi-Fi power saver put the wireless card to sleep upon lock).
+- Permanently disabled Wi-Fi power saving (nmcli connection modify C-cube-5G 802-11-wireless.powersave 2) and confirmed Power Management: off.
+- Updated [server.js](file:///home/nishusaini/Desktop/Innspark/central-tv-streaming/server.js) so each physical TV loops independently without being interrupted by inactive laptop browser tabs.
+- Verified continuous zero-downtime streaming on active LG Smart TVs (192.168.0.142 and 192.168.0.169).

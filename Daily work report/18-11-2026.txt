@@ -1,0 +1,54 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 18/11/2026
+Login Time: 9:18 AM
+Logout Time: 07:15 PM 
+Lunch Break: 1:00 PM to 01:20 PM
+
+ Today's Work Summary
+
+Windows VDI Offline Rust Upgrade (192.168.28.202 Ticket id- 2026110262
+
+- Deployed Rust 1.100.0 MSVC Toolchain:
+  Transferred and installed the standalone offline package (rust-1.100.0-x86_64-pc-windows-msvc.msi) on the air-gapped VDI. Reprioritized the System PATH environment variable so version 1.100.0 takes precedence machine-wide over the previous 1.90.0 installation.
+- Packaged Portable MSVC C++ & Windows 11 SDK:
+  Configured the C++ Desktop Development workload on the internet-connected staging PC (192.168.254.2). Compressed the installed MSVC tools (version 14.52.37025) and Windows 11 SDK (version 10.0.26100.0) into tar.gz archives to bypass installer certificate revocation errors (0x80131509) caused by lack of WAN access.
+- Staged & Deployed to Air-Gapped VDI:
+  Transferred archives across the direct LAN cable link to the Linux workstation and ingested them into the VDI via Remmina RDP shared folders. Extracted directories directly into official 64-bit paths under Microsoft Visual Studio 2022 and Windows Kits.
+- Configured Environment Variables:
+  Configured permanent system-wide variables (PATH, LIB, INCLUDE) to link MSVC link.exe and cl.exe directly to the Windows SDK user-mode libraries (kernel32.lib, ucrt.lib) without requiring Windows registry keys or Visual Studio background services.
+- End-to-End Build & Execution Verification:
+  Tested Rust compilation in C:\test_rust. Executed cargo clean, cargo build, and cargo run. The project successfully linked with link.exe and compiled cleanly in 1.54 seconds with zero errors.
+
+- Created and provisioned a new Ubuntu Server 24.04 LTS Virtual Machine on Proxmox VE as requested by Mr. Gopi Krishnan, with 8 vCPUs (1 Socket × 8 Cores), 8 GB RAM, and 250 GB storage, and completed the initial operating system and network configuration and share Crednitials.
+
+- Contacted Evolis Card Printer India Pvt. Ltd. for software activation code assistance; support ticket #623325 was raised and assigned to a technician, and the case is currently pending vendor follow-up.
+
+Palo Alto Firewall Dual-ISP Failover Audit (192.168.29.2)
+
+- Device: Palo Alto PA-440 (PAN-OS 11.2.4-h1).
+- Problem Reported: Outbound internet does not automatically fail over from Jio (ethernet1/1) to Airtel (ethernet1/4) when Jio quota finishes or connection drops.
+Root Cause Discovered:
+- In the default virtual router, static route WAN-Jio (Metric 10) had Path Monitoring enabled, but no monitored destination IPs were defined (targets: []).
+- The firewall only checked the local RJ45 link to the Jio router (172.16.0.1). Because the local modem remains powered on, the link remained UP.
+- Consequently, the Metric 10 route was never withdrawn, black-holing traffic instead of failing over to WAN-Airtel (Metric 15).
+Secondary Deficiencies Identified:
+- Policy-Based Forwarding rule Forward-failover-Airtel was disabled and had been used as a manual workaround.
+- NAT policy NAT-Outbond-Airtel was missing Guest-Zone and OSINT-Zone.
+Remediation Plan Delivered:
+- Configured Path Monitoring destinations (8.8.8.8 & 1.1.1.1) with failure condition All and a 2-minute hold time.
+- Updated Airtel NAT translation to encompass all internal LAN zones.
+
+On-Site Field Action Plan: Faridabad Deployment
+
+-Mission: Setup 3-Node Proxmox VE Cluster (dlnode7, dlnode8, dlnode9) with 1G SFP+ Unified Management & 10-Disk ZFS RAIDZ2 Data Pools.
+-Lead Engineer: Nishu Saini
+-Site Coordinator: Vipin Venu
+- Target Datacenter: Faridabad Server Room
+
+
+
+
+
+

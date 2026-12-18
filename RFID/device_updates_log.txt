@@ -1,0 +1,49 @@
+================================================================================
+RFID DEVICE USER NAME UPDATES LOG
+Date: 2026-12-01 (IST)
+================================================================================
+
+DEVICES COVERED:
+1. 192.168.29.18 - Delhi FF (DEOFF)
+2. 192.168.29.22 - Delhi Basement (DEOBM)
+3. 192.168.29.26 - Delhi Conf Room (DEOCR)
+
+--------------------------------------------------------------------------------
+1. 192.168.29.18 (Delhi FF / DEOFF) - 7 Updates
+--------------------------------------------------------------------------------
+- User ID 116 | Card UID: 4224b0f0 | Ramu               -> Ramu Namdev
+- User ID 44  | Card UID: 72a9a3f0 | Temp-Hareesh-S     -> Temp-Hareesh S
+- User ID 404 | Card UID: b35ac429 | Manish rathor      -> Manish Rathor
+- User ID 625 | Card UID: 32a2a3f0 | Deepak gupta       -> Deepak Gupta
+- User ID 3   | Card UID: 27124eca | JishnuA            -> Jishnu A
+- User ID 509 | Card UID: c34217e0 | Swayam             -> Swayam Diktiya
+- User ID 758 | Card UID: f3923a3a | Noyal              -> Noyal Davis
+
+--------------------------------------------------------------------------------
+2. 192.168.29.22 (Delhi Basement / DEOBM) - 10 Updates
+--------------------------------------------------------------------------------
+- User ID 479 | Card UID: c3de4046 | Jasleen kaur        -> Jasleen Kaur
+- User ID 534 | Card UID: 832ec215 | Navjith             -> Navjith S Nambiar
+- User ID 745 | Card UID: 54bb93ef | Siddhant SIngh      -> Siddhant Singh
+- User ID 44  | Card UID: 72a9a3f0 | Temp-Hareesh-S      -> Temp-Hareesh S
+- User ID 404 | Card UID: b35ac429 | Manish rathor       -> Manish Rathor
+- User ID 625 | Card UID: 32a2a3f0 | Deepak gupta        -> Deepak Gupta
+- User ID 890 | Card UID: 1204b2f0 | Unnamatala Jassygif -> Unnamatla Jassy Gif
+- User ID 3   | Card UID: 27124eca | JishnuA             -> Jishnu A
+- User ID 509 | Card UID: c34217e0 | Swayam              -> Swayam Diktiya
+- User ID 758 | Card UID: f3923a3a | Noyal               -> Noyal Davis
+
+--------------------------------------------------------------------------------
+3. 192.168.29.26 (Delhi Conf Room / DEOCR) - 3 Updates
+--------------------------------------------------------------------------------
+- User ID 44  | Card UID: 72a9a3f0 | Temp-Hareesh-S      -> Temp-Hareesh S
+- User ID 649 | Card UID: 772a1231 | Amritha Ajithkumar  -> Amritha AjithKumar
+- User ID 3   | Card UID: 27124eca | JishnuA             -> Jishnu A
+
+--------------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------------
+Total updates applied & verified: 20 (7 on .18, 10 on .22, 3 on .26)
+Excel report synced: duplicate_user_ids.xlsx
+================================================================================
+

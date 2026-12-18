@@ -1,0 +1,30 @@
+Delhi Office Network Infrastructure Audit & VLAN Remediation
+Knowledge Transfer & Core Switch Verification:
+
+Participated in a technical knowledge-transfer session with Yash to understand the Delhi office network topology.
+Identified and validated the Aruba switch as the primary Core Switch (IP: 192.168.29.5).
+PoE Switches & Infrastructure Audit:
+
+Audited the operational status and active port allocations of the two Power-over-Ethernet (PoE) switches:
+PoE Switch Basement (BA): 10.40.108.11
+PoE Switch 2nd Floor (F2): 10.40.108.12
+Connected Endpoints & IP Subnet Inventory:
+
+IP Surveillance Cameras: Documented 24 active IP cameras operating across the dedicated surveillance subnet range (10.40.100.1 to 10.40.100.33).
+
+Wireless Access Points (APs): Audited 3 active APs deployed across multiple floors:
+Basement (BA) Access Point: 192.168.29.103
+1st Floor Access Point: 192.168.29.104
+2nd Floor Access Point: 192.168.29.105
+VLAN Architecture & Port Configuration Corrections:
+
+Reviewed VLAN segmentation across the Aruba Core Switch and access PoE switches under Yash's guidance.
+Corrected misconfigured VLAN port assignments and 802.1Q trunk links to ensure proper traffic isolation between surveillance, wireless management, and corporate networks.
+
+2 Proxmox Server running 
+192.168.29.102:8000 - Survivor 
+192.168.29.7:8000 - Vdi Server  -pve3
+
+FBD Proxmox cluster Ip 
+
+https://10.40.172.11:8006

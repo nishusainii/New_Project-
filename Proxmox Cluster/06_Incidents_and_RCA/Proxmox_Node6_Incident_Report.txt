@@ -1,0 +1,116 @@
+================================================================================
+PROXMOX VE CLUSTER INCIDENT REPORT: RECURRENT NODE DLNODE6 CRASHES & ROOT CAUSE
+================================================================================
+Target Node        : dlnode6 (Node ID: 2, IP: 10.40.172.10)
+Cluster Name       : scaleinn-fbd (Nodes: dlnode4, dlnode5, dlnode6)
+Investigated Node  : dlnode4 (10.40.172.11)
+Report Prepared By : Nishu Saini
+Timestamp          : October 27, 2026 - 11:45 AM IST
+Severity           : HIGH (Recurring Kernel Lockup / Cluster Quorum Vulnerability)
+================================================================================
+
+1. EXECUTIVE SUMMARY & TIMELINE OF OUTAGES
+--------------------------------------------------------------------------------
+Node dlnode6 (10.40.172.10) has experienced three consecutive ungraceful crashes 
+within 72 hours. In all three instances, the node stopped answering ARP on bridge 
+vmbr0 (INCOMPLETE state), dropped out of Corosync membership, and halted abruptly:
+
+  • Incident 1: October 24, 2026 at 12:22:05 PM IST (06:52:05 UTC)
+  • Incident 2: October 26, 2026 at 10:29:01 PM IST (22:29:01 IST)
+  • Incident 3: October 27, 2026 at 11:32:35 AM IST (11:32:35 IST)
+  • Incident 4: October 30, 2026 at 01:07:34 AM IST (01:07:34 IST)
+
+Following power-on on October 29 at 09:26:54 PM IST, dlnode6 operated for 3 hours 
+and 40 minutes before crashing again at 01:07:34 AM IST on October 30 due to 
+the recurring VXLAN storm (MAC ce:4f:62:a4:be:42).
+
+
+2. TECHNICAL EVIDENCE & FORENSIC TELEMETRY
+--------------------------------------------------------------------------------
+A. Corosync Cluster Link Failure Log (dlnode4 Telemetry):
+   Oct 27 11:32:35 dlnode4.pve corosync[9821]: [KNET  ] link: host: 2 link: 0 is down
+   Oct 27 11:32:35 dlnode4.pve corosync[9821]: [KNET  ] host: host: 2 (passive) best link: 0 (pri: 1)
+   Oct 27 11:32:35 dlnode4.pve corosync[9821]: [KNET  ] host: host: 2 has no active links
+   Oct 27 11:32:37 dlnode4.pve corosync[9821]: [TOTEM ] Token has not been received in 2737 ms
+   Oct 27 11:32:38 dlnode4.pve corosync[9821]: [TOTEM ] A processor failed, forming new configuration
+   Oct 27 11:32:42 dlnode4.pve corosync[9821]: [TOTEM ] Failed to receive the leave message. failed: 2
+   Oct 27 11:32:42 dlnode4.pve corosync[9821]: [QUORUM] Sync members[2]: 1 3 (Quorum: 2/3)
+
+B. Layer-2 Network Unreachability:
+   # ping -c 2 10.40.172.10
+   From 10.40.172.11 icmp_seq=1 Destination Host Unreachable (100% packet loss)
+   # ip neigh show | grep 10.40.172.10
+   10.40.172.10 dev vmbr0 FAILED / INCOMPLETE
+
+C. Live VXLAN MAC Broadcast Flapping (Observed Immediately Prior to Crash):
+   [Tue Oct 27 11:36:26 2026] vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.7 to 10.40.172.9
+   [Tue Oct 27 11:36:26 2026] vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.9 to 10.40.172.7
+   [Tue Oct 27 11:37:08 2026] vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.7 to 10.40.172.9
+   [Tue Oct 27 11:37:08 2026] vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.9 to 10.40.172.7
+   [Tue Oct 27 11:37:13 2026] vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.7 to 10.40.172.9
+   [Tue Oct 27 11:37:13 2026] vxlan_ctvxlan: ce:4f:62:a4:be:42 migrated from 10.40.172.9 to 10.40.172.7
+
+
+3. ROOT CAUSE ANALYSIS (RCA)
+--------------------------------------------------------------------------------
+The repeated failure of dlnode6 is driven by two compounding factors:
+
+1. Active Layer-2 VXLAN Broadcast Storm (Primary Network Cause):
+   • Cloned test agent virtual machines created for the "EWF team" (VMs 501–515) 
+     were deployed from a shared golden disk template (base-500).
+   • These VMs possess an internal virtual bridge/container sharing the identical 
+     MAC address: ce:4f:62:a4:be:42.
+   • Because these VMs are bridged across zones ctvxlan and dtvxlan on multiple 
+     nodes (dlnode3, dlnode4, dlnode5, and dlnode6), packets with this duplicate 
+     MAC flap continuously 4 to 6 times per second across VXLAN tunnels.
+   • Prior to the 11:32 AM crash, dlnode6 recorded elevated system load (25.13) 
+     solely handling this broadcast storm until network buffers starved, sockets 
+     collapsed, and the Linux kernel softdog/watchdog triggered a hard lockup.
+
+2. Memory Over-Allocation on Boot (Aggravating Factor):
+   • Total physical RAM on dlnode6: 503 GB.
+   • VMs 511, 512, 513, and 514 are configured with 96 GB RAM each (384 GB total) 
+     and are set to auto-start on boot (onboot: 1).
+   • Combined with 100+ other auto-starting VMs, total onboot RAM demand reached 
+     531 GB, exceeding physical host capacity and starving host kernel memory.
+
+
+4. CURRENT CLUSTER IMPACT & QUORUM VULNERABILITY
+--------------------------------------------------------------------------------
+• Cluster scaleinn-fbd is currently running on the minimum quorum threshold:
+  Total Votes: 2 of 3 (dlnode4 = 1 vote, dlnode5 = 1 vote). Quorum = 2.
+• Surviving node dlnode5 has recorded multiple link drops over the last 48 hours 
+  (including a drop at 08:01 AM today).
+• CRITICAL RISK: If dlnode5 experiences another momentary network drop before 
+  dlnode6 recovers, the cluster will fall to 1 vote and instantly lock /etc/pve 
+  into read-only mode, interrupting administrative operations datacenter-wide.
+
+
+5. ACTIONABLE REMEDIATION PLAN (ZERO PRODUCTION DOWNTIME)
+--------------------------------------------------------------------------------
+Step 1: Disable Auto-Boot on Heavy EWF VMs (511–514)
+   Execute immediately from active node dlnode4 (shared cluster filesystem):
+   sed -i 's/onboot: 1/onboot: 0/' /etc/pve/nodes/dlnode6/qemu-server/511.conf
+   sed -i 's/onboot: 1/onboot: 0/' /etc/pve/nodes/dlnode6/qemu-server/512.conf
+   sed -i 's/onboot: 1/onboot: 0/' /etc/pve/nodes/dlnode6/qemu-server/513.conf
+   sed -i 's/onboot: 1/onboot: 0/' /etc/pve/nodes/dlnode6/qemu-server/514.conf
+   Effect: Reduces onboot memory demand from 531 GB to 147 GB, guaranteeing 
+           abundant headroom for host OS stability upon power-on.
+
+Step 2: Apply Layer-2 Bridge Filter (ebtables) to Stop the VXLAN Loop
+   Apply live kernel filter across hypervisor nodes (dlnode4, dlnode5, dlnode6):
+   ebtables -A FORWARD -s ce:4f:62:a4:be:42 -j DROP
+   ebtables -A INPUT -s ce:4f:62:a4:be:42 -j DROP
+   Effect: Silently drops rogue looping packets at the bridge layer. Stops the 
+           VXLAN storm permanently with zero production impact, zero downtime, 
+           and no VM reboots.
+
+Step 3: Power On dlnode6
+   Power on dlnode6 via IPMI/BMC console or physical power button. The node will 
+   rejoin the cluster safely, restoring full 3/3 quorum without recurring freezes.
+
+Step 4: Emergency Quorum Safeguard (Contingency)
+   If dlnode5 flaps before dlnode6 is online, execute immediately on dlnode4:
+   pvecm expected 1
+   Effect: Unblocks cluster quorum and prevents read-only filesystem lock.
+================================================================================

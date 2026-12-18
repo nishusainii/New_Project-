@@ -1,0 +1,48 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini  
+Date: 05/11/2026  
+Login Time: 09:39 AM  
+Logout Time: 06:20 PM  
+Lunch Break: 01:40 PM to 02:00 PM  
+
+Today's Work Summary:
+
+IT Asset Management & GLPI Reconciliation:
+- Cross-verified physical asset allocation forms against the GLPI ITAM and ticketing platform.
+- Audited and validated hardware custodial records for 40 to 50 assets, ensuring accurate user-to-device mapping.
+- Updated inventory logs and asset tags in GLPI to ensure compliance and data accuracy.
+
+Wireless Network Coordination (INNSPARK STAFF & GUEST):
+- Coordinated with Anandhu to troubleshoot connectivity and authentication issues across both office SSIDs.
+- Analyzed pre-connection symptoms including association delays, authentication timeouts, and DHCP lease latency.
+- Investigated post-connection degradation including captive portal redirection failures, gateway drops, and VLAN routing behavior.
+
+Network Discovery & Client Audit:
+- Conducted an active network sweep across the office subnet (510 host range) using multi-threaded ARP and ICMP probing without triggering port-scan alerts.
+- Discovered and profiled all active devices, classifying them into employee workstations, Proxmox hypervisor VMs, network appliances, and mobile devices.
+- Mapped MAC addresses to hardware vendors (Intel, Foxconn, HP, Dell, AzureWave, Grandstream, Palo Alto Networks, etc.).
+- Verified local workstation hardware identity with its physical Wi-Fi controller and hostname.
+
+NetBox IPAM Integration & Reconciliation:
+- Authenticated into the NetBox IPAM system and extracted all registered subnet allocations and employee workstation records.
+- Reconciled documented records against real-time physical network traffic to separate online devices from offline allocations.
+- Identified 75 active allocations and 243 offline/standby entries (employee workstations powered off/away and reserved infrastructure slots).
+- Generated dedicated reconciliation and offline device reports.
+
+Proxmox Hypervisor Workload Mapping:
+- Cataloged production VMs and LXC containers from the Proxmox cluster host.
+- Identified and linked exact VM IDs and service names to active network nodes (MOD Jump Server, Amritapuri Jump Server, DEFCON P2P Endpoint, WireGuard VPN Server, Knot DNS Master, Pi-hole, Remote Support, and internal services).
+- Mapped employee and server names directly beside each network record.
+
+Automated NetBox IPAM Synchronization:
+- Provisioned API access and automated bidirectional synchronization with NetBox IPAM.
+- Updated 76 existing records with real-time descriptions, DNS names, and hardware audit comments.
+- Cataloged and added 11 previously unrecorded active infrastructure nodes (Firewalls, Core Distribution Switch, VDI Hypervisor, VoIP APs, NTP Server, and Jump Servers).
+- Completed synchronization with zero errors across 330 cataloged objects.
+
+Continuous Network Rescan & Shift Monitoring:
+- Executed a follow-up network sweep to identify users and devices connecting throughout the shift.
+- Successfully identified 6 additional employee workstations and systems coming online.
+- Automatically synced new active devices into NetBox and updated active and offline reports accordingly.
+

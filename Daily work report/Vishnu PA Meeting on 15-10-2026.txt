@@ -1,0 +1,20 @@
+- M1 Site – Air-Gapped Palo Alto Update Strategy:
+  - Daily Updates (Antivirus / WildFire): Download offline and update the firewall every 3 days.
+  - Weekly Updates (Applications & Threats): Download from the portal and deploy within 3 business days of release.
+  - Monthly Updates (PAN-OS / Maintenance): Plan regular monthly maintenance windows for software and security hotfixes.
+- M1 Site – Configuration Audit:
+  - Review the Palo Alto firewall configuration to identify and resolve existing issues.
+
+- Innspark Delhi Wi-Fi Server:
+  - Coordinate with Anandhu to assist in troubleshooting the Wi-Fi server.
+
+- Asset Management:
+  - Connect with Sushant Rawat to understand and align on the asset management workflow.
+
+- Getting  Access:
+  - Proxmox Cluster access.
+  - Scavenger tool access.
+  - Palo Alto Firewall (Delhi Office) — Read-Only access.
+
+google accound audit pass code rameshsaini217@gmail.com
+  mtxe akhb dxny wcwv

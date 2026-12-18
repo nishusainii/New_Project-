@@ -1,0 +1,52 @@
+
+2. What Policies You Currently Have
+A. The Manual Workaround in PBF (Policy Based Forwarding)
+
+Under Policies > Policy Based Forwarding:
+
+There is a rule named Forward-failover-Airtel that forces all traffic from Trust, Device-Zone, Guest-Zone, and Server-zone out of ethernet1/4 (Airtel).
+This rule is currently Disabled (disabled: yes).
+In the past, someone was manually logging in, enabling this rule when Jio stopped working, and disabling it when Jio recovered.
+
+B. The NAT Policy Gap
+
+Under Policies > NAT:
+
+NAT-Outbound-Jio: Translates traffic for Guest-Zone, Inters-Zone, IT_Team-Zone, Non-Tech_team-Zone, OSINT-Zone, Server-zone, Tech_team-Zone, Trust to 172.16.0.2 on ethernet1/1.
+NAT-Outbond-Airtel: Translates traffic out ethernet1/4 to 122.176.40.161.
+⚠️ Notice: Guest-Zone and OSINT-Zone are missing from NAT-Outbond-Airtel. If Airtel takes over, devices on Guest Wi-Fi and OSINT zone will not have internet unless added here.
+C. Security Policies
+
+Under Policies > Security:
+
+Allow-Internet-to-all-new-Zones: Allows outbound internet to both Jio-Untrust and Airtel-Untrust.
+Allow-any-airtel and Allow-any-jio: Allow outbound traffic to both ISPs.
+Security policies are already configured to allow traffic out of Airtel once routing switches.
+
+How to Make Failover 100% Automatic
+
+To make the firewall switch to Airtel automatically as soon as Jio internet goes down or runs out of data, configure Path Monitoring Targets on the Jio static route:
+
+Step 1: Add Monitored Targets to Jio Static Route
+Log into Palo Alto Web GUI (https://192.168.29.2).
+Go to Network > Virtual Routers > click default.
+Go to Static Routes > click WAN-Jio.
+Click the Path Monitor tab:
+Enable: Ensure it is checked.
+Failure Condition: Change to All (so it only fails over if both test IPs fail, preventing false alarms).
+Hold Time: 2 (minutes to wait after recovery before switching back).
+In Monitored Destination, click Add:
+Name: Google-DNS | Destination IP: 8.8.8.8 | Ping Interval: 3 | Ping Count: 5 | Source IP: 172.16.0.2/24
+Click Add again:
+Name: Cloudflare-DNS | Destination IP: 1.1.1.1 | Ping Interval: 3 | Ping Count: 5 | Source IP: 172.16.0.2/24
+Click OK.
+
+
+Step 2: Add Missing Zones to Airtel NAT Rule
+Go to Policies > NAT > click NAT-Outbond-Airtel.
+Under the Original Packet tab > Source Zone, add:
+Guest-Zone
+OSINT-Zone
+Click OK.
+Step 3: Commit
+Click Commit at the top right.

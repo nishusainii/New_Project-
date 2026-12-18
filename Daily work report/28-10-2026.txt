@@ -1,0 +1,61 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini  
+Date: 28/10/2026  
+Login Time: 09:44 AM  
+Logout Time: 06:20 PM  
+Lunch Break: 1:00 PM to 01:20 PM 
+
+Today’s Work Summary
+
+NetBox Community DCIM Portal: http://10.40.172.109:8000
+
+IT_RACK Numbering Reversal and Allocation (Site: Innspark Defcon, Rack ID 2)
+- Inverted rack orientation to descending unit order (desc_units = True) so physical Unit 1 is at the top down to Unit 42 at the bottom
+- Configured U1 at the top for Palo Alto PA-440 (1U) under Firewall role with Security Red color (#f44336)
+- Configured U2 for Aruba 1830 Switch 48x10G (1U) under TOR Switch role with Blue color (#2196f3)
+- Configured U5 for Aruba 1930 Switch 48x10G (1U) under OOB Access Switch role with Orange color (#ff9800)
+- Configured U9-U10 for Proxmox Server (2U) under Compute Server role with Green color (#4caf50)
+- Configured U16-U17 for DSA Server (2U) under Compute Server role with Green color (#4caf50)
+- Configured U34-U35 for VDI Server (2U, Gigabyte R283-Z93-000) under Compute Server role with Green color (#4caf50)
+
+AIMS FBD Color Scheme Standardization (Site: AIMS FBD, Rack ID 3)
+- Aligned device role colors with datacenter standards across all 11 rack units
+- Updated Patch Panel at U41 to Slate Gray (#607d8b)
+- Updated Palo Alto PA-820 at U38 to Security Red (#f44336)
+- Updated Aruba CX6300 M at U37 to TOR Blue (#2196f3)
+- Updated Aruba CX6200 F at U36 to OOB Orange (#ff9800)
+- Assigned all compute hypervisors from U7 to U20 to Compute Server role with Green color (#4caf50)
+
+AIMS FBD Cluster Renaming and Elevation Display Fixes
+- Removed long serial tags from display names to stop text overflowing past rack boundary lines
+- Preserved physical serial numbers and hardware models in NetBox backend asset tracking fields
+- Updated Proxmox Cluster Scaleinn-FBD (Dell PowerEdge R7625) at U17-U18 to node 9
+- Updated Proxmox Cluster Scaleinn-FBD (Dell PowerEdge R7625) at U15-U16 to node 10
+- Updated Proxmox Cluster Scaleinn-FBD (Dell PowerEdge R7625) at U13-U14 to node 11
+- Updated Proxmox Cluster dell-fbd-demo (Intel Server) at U11-U12 to node 5
+- Updated Proxmox Cluster dell-fbd-demo (Intel Server) at U9-U10 to node 6
+- Updated Proxmox Cluster dell-fbd-demo (Dell PowerEdge R760) at U7-U8 to node 7
+
+Global DCIM Maintenance and Verification
+- Updated Distribution Switch role color to Blue (#2196f3) for consistency across all network devices
+- Verified front and rear elevation SVG renderings across all modified racks to ensure full-depth visibility, label centering, and clean aesthetics
+
+Hardware Testing, Peripheral Tagging, and Logistics
+
+- Completed physical asset tagging and inventory checks for 10 keyboards and 5 mice
+- Packed all tagged peripherals into dedicated dispatch boxes for safe transit to the AIMS FBD site
+-Tested and verified 15 Hard Disk Drives (HDDs/SSDs) on server test benches, verifying drive health, spin-up, and read/write functionality with 100% working status
+- Tested and verified 15 server RAM modules (DDR4 ECC RDIMMs), testing memory channel training,
+
+Proxmox Cluster Health and Network Flood Audit (Host: dlnode6)
+
+- Audited live status of Proxmox node dlnode6 (10.40.172.10) via Prometheus Node Exporter, confirming boot time at 04:01:49 PM IST today
+- Conducted deep network flooding diagnostic test using high-rate ICMP bursts (50 packets at 50ms interval) with 0.0% packet loss and 9.27 ms average latency
+- Confirmed zero duplicate packets (DUP!), verifying that the Layer-2 VXLAN broadcast storm and MAC flapping (ce:4f:62:a4:be:42) are completely resolved
+- Evaluated configuration profile for VM IDs 511 through 515, confirming memory limits and auto-boot disablement (onboot: 0) to protect host memory stability
+
+
+
+
+

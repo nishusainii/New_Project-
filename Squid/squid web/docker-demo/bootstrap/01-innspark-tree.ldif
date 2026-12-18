@@ -1,0 +1,78 @@
+# 01-innspark-tree.ldif
+# Initial OpenLDAP bootstrap schema for domain: innspark.in
+# Base DN: dc=innspark,dc=in
+
+# Organizational Units
+dn: ou=people,dc=innspark,dc=in
+objectClass: top
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=innspark,dc=in
+objectClass: top
+objectClass: organizationalUnit
+ou: groups
+
+dn: ou=system,dc=innspark,dc=in
+objectClass: top
+objectClass: organizationalUnit
+ou: system
+
+# Dedicated Squid Bind Service Account
+dn: cn=squidbind,dc=innspark,dc=in
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+cn: squidbind
+sn: Service
+userPassword: SquidBindPassword@2026
+
+# Groups
+dn: cn=proxy_users,ou=groups,dc=innspark,dc=in
+objectClass: top
+objectClass: posixGroup
+cn: proxy_users
+gidNumber: 10001
+memberUid: john.doe
+
+dn: cn=proxy_admins,ou=groups,dc=innspark,dc=in
+objectClass: top
+objectClass: posixGroup
+cn: proxy_admins
+gidNumber: 10002
+memberUid: nishu.admin
+
+# Initial Test Users
+dn: uid=john.doe,ou=people,dc=innspark,dc=in
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: john.doe
+cn: John Doe
+sn: Doe
+givenName: John
+mail: john.doe@innspark.in
+userPassword: UserSecret@2026
+loginShell: /bin/bash
+uidNumber: 2001
+gidNumber: 10001
+homeDirectory: /home/john.doe
+
+dn: uid=nishu.admin,ou=people,dc=innspark,dc=in
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: nishu.admin
+cn: Nishu Admin
+sn: Admin
+givenName: Nishu
+mail: nishu.admin@innspark.in
+userPassword: AdminSecret@2026
+loginShell: /bin/bash
+uidNumber: 2002
+gidNumber: 10002
+homeDirectory: /home/nishu.admin

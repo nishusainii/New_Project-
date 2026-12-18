@@ -1,0 +1,66 @@
+Name: Nishu Saini
+ Date: 14/10/2026
+ Login: 09:03 AM
+ Logout: 06:45 PM
+
+ 
+ Today's Work Summary
+
+ 1. Multi-OS Engine and Proxmox VE 8.4 Integration
+- Staged Proxmox VE 8.4-1: Extracted and verified kernel (vmlinuz) and ramdisk (initrd) alongside the ISO (1.46 GB).
+- Universal Multi-OS Architecture: Implemented automatic OS detection and boot menus for Proxmox, Ubuntu (24.04/26.04), Debian, Rocky/RHEL, Alpine, Windows, SUSE, ESXi, and diagnostic utilities.
+- Proxmox Integration Guide: Compiled the enterprise Proxmox PXE integration guide.
+
+2. OS Repository Management and Delete Button Fix
+- Issue Diagnosed: The Memtest card was showing 0 MB / No kernel files detected yet because previous deletion removed payload files but left empty repository directories on disk.
+- Code Updates:
+  - Updated pxe_api.py so that deleting an OS wipes the binaries and removes the repository folder completely.
+  - Updated app.js with instant cache invalidation and UI card removal.
+- Result: The Memtest card was completely removed from the dashboard, and host disk space was reclaimed.
+
+3. PXE Server Network Migration to Wi-Fi Subnet
+- Removed Old IP 10.31.1.59: Replaced all occurrences across .env, pxe_api.py, app.js, index.html, update_dashboard.sh, boot.ipxe, and pxelinux.cfg/default.
+- Switched to Wi-Fi Interface wlp0s20f3:
+  - Server IP: 192.168.28.43
+  - Gateway / Router: 192.168.29.1
+  - Subnet Mask: 255.255.254.0 (/23)
+  - Mode: ProxyDHCP (listens for PXE requests safely alongside existing Wi-Fi router without IP pool conflicts)
+- Live Validation: Verified in docker logs that dnsmasq and Nginx services are actively bound to the 192.168.28.43 subnet.
+
+4. Live Server Troubleshooting and Proxmox VE 8.4 Bare-Metal Installation
+- Remote BMC Access: Connected to the server AMI MegaRAC BMC web interface at 192.168.29.15.
+- Boot Errors Resolved:
+  - Identified the /mnt/siem-store mount timeout that caused the prior system to drop into emergency mode.
+  - Identified the PXE No Media Present message caused by the BIOS checking disconnected physical LAN ports while management traffic ran over the dedicated IPMI port.
+- Booted Installer over Wi-Fi: Successfully mounted and launched the Proxmox VE 8.4 installation wizard using the BMC Virtual Media CD-ROM drive over the network.
+- Configured Target Parameters:
+  - Filesystem: Selected ext4 (recommended for the underlying MegaRAID Hardware RAID 1 setup).
+  - Swap: Set to 16 GB (recommended memory cushion for hypervisor stability).
+  - Management Interface: Selected eno1 (Intel primary onboard gigabit Ethernet controller).
+
+5. M1 Network Architecture
+
+- Ingress Security and WAN Transit:
+  - External network traffic enters from BDC Remote Site into the Innspark Deep Packet Inspection appliance, passes through the Active/Passive Palo Alto firewall pair, and routes safely into the internal fabric.
+
+- Dual Core Switching Fabrics with 100G Interconnects:
+  - Top-of-Rack switches (TOR-1 and TOR-2) handle user production data, while Management switches (MGMT-1 and MGMT-2) handle cluster heartbeats and live VM migrations.
+  - Both switch pairs use dual 100G MLAG trunks to deliver 200 Gbps non-blocking throughput with zero spanning-tree downtime.
+
+- Five-Layer Traffic Isolation:
+  - V10 carries production workloads and client data over 10G/25G fiber.
+  - V20 carries internal cluster sync, Ceph replication, and vMotion.
+  - V30 carries isolated 1G copper hardware management for iDRACs, consoles, and KVM.
+  - V40 carries perimeter WAN transit traffic.
+  - TRK provides high-speed inter-switch peer links.
+
+- Server Dual-Homed Redundancy:
+  - Every server is quad-homed with four 10G uplinks split across both TOR and both MGMT switches.
+  - Active-active LACP bonding ensures seamless failover with zero dropped sessions if any switch, optic, or cable fails.
+
+- Isolated Direct-Attached Storage:
+  - Storage Controllers connect directly to Storage Vault JBOD shelves using dedicated 12 Gbps Mini-SAS HD cables.
+  - Heavy disk input/output runs on its own bus and never congests the ethernet switches.
+
+- Independent Out-of-Band Management:
+  - Dedicated HPE 1930 switches provide remote power control and virtual console access even during full operating system or core switch outages.

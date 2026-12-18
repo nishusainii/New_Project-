@@ -1,0 +1,71 @@
+Name: Nishu Saini
+Date: 22/09/2026
+Login Time: 09:20 AM
+Logout Time: 07:20 PM
+
+Today’s Work Summary
+
+1. Juniper EX2300-C Switch Diagnostics & Recovery Attempt
+
+- Investigated issue with Juniper EX2300-C switch stuck at `loader>` bootloader prompt.
+- Inspected internal storage partitions using `lsdev` (`disk0p1`, `disk0p2`).
+- Attempted bootloader recovery paths including Previous Packages, Single-User Mode, and Recovery Snapshots.
+- Booted switch into OAM (Operations, Administration & Maintenance) rescue shell.
+- Inspected hardware and memory status: verified ARM Cortex-A9 CPU, 2048 MB RAM, and 1.9 GB internal flash storage.
+- Executed UFS filesystem consistency check and repair (`fsck_ufs`) on corrupted Junos OS partition (`/dev/da0p2`), resolving disk errors until filesystem was clean.
+- Performed root-cause diagnosis: identified that the `/boot` directory was missing on the primary storage partition.
+- Registered an official Juniper support account for obtaining JTAC-recommended ARM 32-bit Junos installation media (`junos-arm-32-*.tgz`).
+- Formulated final USB installation and recovery procedure (`install --format usb:/junos.tgz`) pending account approval.
+
+
+
+2. Squid Proxy UI & Remote Deployment Management
+
+- Packaged and staged the Squid Portal deployment bundle (`cisai-squid-portal-deploy.zip`).
+- Connected via SSH and transferred deployment packages to the Squid proxy server (`10.31.1.159`).
+- Checked server connectivity and host status between target nodes (`10.31.1.159` and `10.31.1.24`).
+- Executed automated server deployment and updates using `deploy_to_any_server.py --update --ip 10.31.1.159`.
+- Verified service deployment, systemd status, and portal API responsiveness on port 5000.
+
+
+
+3. Obsidian Daily Reporting Environment Troubleshooting & Fixes
+
+- Configured daily reporting workspace structure under `Documents/Obsidian Vault/Innspark/Daily work report/`.
+- Created a quick-access shell alias (`newreport`) in `~/.bashrc` to automate daily report creation based on current date.
+- Debugged and resolved Obsidian **Data Files Editor** plugin startup crash (`Attempting to register an existing file extension 'txt'`).
+- Patched plugin source code (`createFile`) to implement auto-incrementing filenames (`Unknown 1.txt`, `Unknown 2.txt`), eliminating filename collisions.
+- Identified and resolved a conflict with **Local Office Preview** plugin that was intercepting `.txt` files into an uneditable read-only preview mode.
+- Hidden preview toolbar and restored native interactive editing and pasting capabilities for all `.txt` daily reports.
+
+
+
+4. Squid Proxy Access Control & AI Domain Policy Implementation (10.31.1.159)
+
+- Formulated and implemented enterprise AI domain access policy on Squid proxy (`10.31.1.159`).
+- Configured domain list (`/etc/squid/acl/domains/ai_domains.txt`) covering Claude, Anthropic, ChatGPT, OpenAI, and other major AI tools.
+- Restructured `http_access` rules in `squid.conf`:
+  - Granted prioritized access to authorized identities (`nishu`, `ai_users`) for all AI domains.
+  - Enforced enterprise-wide block (`http_access deny ai_domains`) for all other standard proxy users.
+  - Preserved standard full internet browsing for authorized users without restrictive catch-all locks.
+- Reconfigured and validated live proxy traffic rules without connection disruption (`squid -k reconfigure`).
+- Verified successful access to `claude.ai` through proxy for user `nishu`.
+
+
+
+5. Server Health Optimization & Zombie Process Termination
+
+- Investigated sudden burst of `NONE_NONE/500` errors in logs: diagnosed cause as in-flight HTTPS tunnels dropped during config reload at 18:50:07, with immediate recovery to `TCP_TUNNEL/200`.
+- Identified a rogue orphaned Squid process (`PID 1658953`, `squid -N -d1`, running since Aug 19) consuming 98.7% CPU.
+- Successfully killed the rogue process, immediately reducing server load average from 1.34+ down to 0.57.
+
+
+
+6. Squid Traffic Analytics & Social Media Audit
+
+- Formulated and optimized advanced log parsing commands to analyze AI and Social Media consumption across all network clients.
+- Built deduplicated query filters displaying `CLIENT_IP`, `USERNAME`, `DOMAIN`, `STATUS`, and `REQUESTS`.
+- Filtered out denied attempts and internal test traffic to audit actual user usage patterns.
+- Generated and exported comprehensive social media access audit into `Documents/Obsidian Vault/Innspark/Daily work report/Social_Media_Access_Report_22-09-2026.txt`.
+
+

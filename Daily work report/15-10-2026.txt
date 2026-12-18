@@ -1,0 +1,53 @@
+Name: Nishu Saini
+Date: 15/10/2026
+Login Time: 08:59 AM
+Logout Time: 6:20 PM  
+
+Today's Work Summary
+
+
+1. Discussion & Action Plan Alignment (with Vishnu PA)
+- Formulated and structured the meeting notes and action items covering:
+  - M1 Air-gapped Palo Alto update strategy.
+  - M1 configuration audit.
+  - Delhi Wi-Fi server troubleshooting with Anandhu.
+  - Asset management alignment with Sushant Rawat.
+  - Formal access requests (Proxmox cluster, Scavenger tool, Palo Alto Delhi read-only).
+
+2. Proxmox Server (survivor) Hardware & Storage Recovery
+- Hardware Inventory:
+  - Analyzed server specs: AMD EPYC 7543 (32-core / 64-thread), 256 GB DDR4 RAM, 480 GB SSD OS boot drive, and 3x 22 TB WD Ultrastar HDDs.
+  - Confirmed the server runs native SATA in AHCI mode with ZFS software RAID (ideal best practice).
+- Critical ZFS Pool Recovery (vmstore):
+  - Discovered the pool was DEGRADED with /dev/sdb FAULTED (leaving 0 redundancy).
+  - Identified the drive serial number (2GG4316D) and checked SMART health (0 bad/reallocated sectors).
+  - Safely executed zpool clear vmstore, successfully restoring the pool and all 3 drives back to ONLINE with background resilvering.
+
+3. Proxmox VE 8.4 Installation & Post-Installation Standards
+- Installation Architecture & Setup:
+  - Documented prerequisites (BIOS virtualization Intel VT-x/AMD-V, IOMMU, UEFI mode).
+  - Outlined step-by-step installation: target disk layout (ext4 vs. ZFS RAID1 mirror), FQDN, static IP addressing, gateway, and DNS configuration.
+- Essential Post-Installation Tasks:
+  - Repositories: Disabled the commercial enterprise repo and enabled the community pve-no-subscription repository.
+  - Upgrades: System update via apt update && apt dist-upgrade -y.
+  - UI Optimization: Removed the No Valid Subscription nag dialog for the Web GUI.
+  - Storage & Templates: Configured ZFS storage pools and downloaded guest OS ISOs/LXC templates.
+
+4. Delhi Wi-Fi Server (10.40.172.100) Troubleshooting (Coordinated with Anandhu)
+- Traceroute & Port Tests:
+  - Diagnosed connection drops after hop 2 (172.16.0.1), where ICMP, port 80, and port 443 timed out.
+- Palo Alto Log Investigation:
+  - Analyzed firewall traffic logs and identified the root cause:
+    - Traffic is allowed, but being routed to TO ZONE: Jio-Untrust (public internet) instead of the internal subnet or VPN tunnel.
+- Current Status:
+  - Solution is pending: Still waiting to add the required route and security rule on the Palo Alto firewall.
+
+ 5. M1 Site Air-Gapped Palo Alto Strategy & Automation
+- Update Policy & Schedule:
+  - Recommended Every 15 Days (Bi-weekly) for dynamic content updates (Applications & Threats, Antivirus) and Monthly Review / Quarterly Maintenance for PAN-OS firmware.
+  - Designed a Zero-Downtime HA Upgrade Sequence (Passive node update -> Failover -> Primary node update).
+- Python API Automation Script (palo_updater.py):
+  - Built an automated Python script using Palo Alto XML/REST APIs to upload, install, and monitor jobs.
+  - Added smart auto-detection logic to distinguish between Applications & Threats (contents), Antivirus (virus), and WildFire (wildfire).
+- Executive Proposal Document:
+  - Compiled and finalized the formal executive PDF proposal ready to share with Vishnu PA and senior management.

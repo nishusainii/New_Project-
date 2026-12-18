@@ -1,0 +1,4 @@
+#,Hostname,Management IP,Model Description,Product SKU,Hardware Serial Number,MAC Address,Current Installed Firmware,Target Firmware Version,Upgrade Recommendation,Site Location,Role
+1,cyber-2F-Access,10.125.11.229,ArubaOS-CX 6200F 48G 4SFP+ Switch,JL726B,TW41LZ60LV,4c:d5:87:85:90:00,AOS-CX ML.10.13.0001 (Primary),AOS-CX 10.13.11xx (LSR),Update Recommended (LSR Watchdog/Security patches),Faridabad (AIMS FBD),Core / Access Switch
+2,TW5BLNV0JT,10.40.164.100/22,HPE Networking Instant On 1930 24p Gigabit CL4 PoE 4p SFP+ 195W,JL683B,TW5BLNV0JT,88:22:58:3A:36:06,InstantOn 3.3.0 (OS 4.4.120),InstantOn_1930_3.4.0.6,Ready to Flash (Firmware Staged),Faridabad (AIMS FBD),Distribution PoE Switch (VLAN 203)
+3,TW64LNT007,10.40.164.254/23,HPE Networking Instant On 1930 24p Gigabit 4p SFP+ Switch,JL682A,TW64LNT007,A8:52:D4:45:DA:47,InstantOn 3.3.0 (OS 4.4.120),InstantOn_1930_3.4.0.6,Ready to Flash (Firmware Staged),Faridabad (AIMS FBD),Distribution Switch

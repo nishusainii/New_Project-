@@ -1,0 +1,254 @@
+Name: Nishu Saini
+Date: 05/10/2026
+Login Time: 09:04 AM
+Logout Time: 07:30 PM
+
+Today's Work Summary
+
+09:04 AM To 10:15 AM
+
+- Investigated the TV display status discrepancy where physically powered-off televisions continued displaying as online on the administrative dashboard for several polling cycles.
+- Diagnosed the underlying networking cause as a TCP half-open connection state: when an LG Smart TV powers down via remote or power switch, it terminates abruptly without transmitting a standard TCP FIN packet, leaving the server-side socket open in the Linux kernel.
+- Identified that the devices API endpoint in server.js was previously calculating online status solely by checking socket map presence rather than validating heartbeat timestamp freshness.
+- Implemented real-time heartbeat freshness validation in server.js, ensuring a television display is marked online only if an active WebSocket connection exists and a heartbeat timestamp was received within the preceding 25 seconds.
+- Integrated an automated server-side ghost connection reaper watchdog in server.js that runs every 10 seconds, actively purges disconnected sockets, terminates zombie connections, and issues ping frames to healthy displays.
+- Restarted the central TV manager container and verified that television status changes now reflect accurately on the administrative console within 20 to 25 seconds of power-off.
+- Regenerated all release deployment archives including Docker, Bare-Metal VM, and Raspberry Pi bundles.
+- Updated the comprehensive repository workspace archive central-tv-streaming-latest.zip containing all source code, architecture specifications, and media streaming components.
+- Prepared an executive-grade technical and operational briefing covering platform architecture, sub-second WebRTC streaming, 24/7 seamless signage looping, fleet management, and corporate deployment use cases for team discussions.
+
+10:15 AM TO 11:15 AM 
+
+Physical Link Investigation (nic2 and nic0):
+- nic2 Diagnosis: Verified nic2 is DOWN because it is an empty SFP28 slot with no optical transceiver inserted, while nic3 is active at 10 Gbps for Ceph storage.
+- nic0 Outage Timeline: Identified in kernel and journalctl logs that nic0 lost link carrier on all 3 nodes simultaneously from 09:59:09 AM to 10:20:42 AM (21-minute duration).
+- Cause of Outage: Confirmed the physical upstream 1G LAN switch experienced a power outage or reboot during that time.
+
+Forensic RCA of Server and VM Restarts:
+- Reason for prox022 Reboot: Because Corosync ran on only one physical link (nic0), prox022 lost cluster quorum when the 1G switch failed.
+- Watchdog Self-Fencing: To protect Ceph shared storage from split-brain data corruption, the Linux hardware watchdog triggered a protective reboot of prox022 at 10:00:05 AM.
+- VM Recovery: When the 1G switch powered back on at 10:20:42 AM, Proxmox HA automatically restarted the HA-protected virtual machines (VM 100, 22001, 22002) at 10:20:51 AM.
+
+Network Role Mapping:
+- nic0 (1G): Dedicated to internal LAN management and vmbr0 (10.31.6.x).
+- nic1 (1G): Dedicated to external WAN and public internet traffic with VLANs 53 to 57 (pub_br0, 103.10.24.x).
+- nic3 (10G): Dedicated to Ceph storage replication (192.168.10.x).
+- Confirmed nic1 cannot be bonded with nic0 because they connect to completely different networks (WAN vs LAN).
+
+Implementation of Corosync Redundant Dual-Link:
+- Pre-Flight Validation: Tested latency across the 10G Ceph storage network (nic3), confirming 0% packet loss and sub-millisecond response times under 0.1 ms.
+- Cluster Config Update: Backed up and upgraded /etc/pve/corosync.conf to Config Version 8.
+- Link 0 (Primary, Priority 20): Configured on 10.31.6.x using nic0 through the 1G LAN switch.
+- Link 1 (Backup, Priority 15): Configured on 192.168.10.x using nic3 through the 10G Storage switch.
+- Live Reload: Applied configuration live across all 3 nodes using corosync-cfgtool -R with zero node downtime and zero VM interruption.
+- Link Verification: Verified with corosync-cfgtool -s that both Link 0 and Link 1 are actively CONNECTED on prox022, prox023, and prox024.
+
+Current Health and Future Protection:
+- Cluster Quorum: Verified at 3 of 3 votes (Quorate: Yes, Ring ID 1.137).
+- Ceph Storage: Verified in HEALTH_OK state with zero performance impact.
+- Future Outage Immunity: If the 1G switch ever loses power again, Corosync will fail over to the 10G storage switch in less than 200 milliseconds, preventing quorum loss and completely eliminating host reboots.
+
+Documentation Generated:
+- Generated a complete 3-page PDF report with all commands and root cause evidence to share with senior management: Proxmox_Cluster_Switch_Outage_RCA_and_Dual_Link_Corosync_Report.pdf
+
+11:15 AM 1:25 PM 
+
+
+- Resolved rule synchronization between disk and GUI by enabling seamless reloading and editing of `/etc/nftables.conf` and `/etc/nftables/acl.nft`.
+- Cleaned up `chain vpn_acl` in the Firewall UI so it hides individual client IP rules and shows `include "/etc/nftables/acl.nft"` with an Edit button, alongside the default `counter drop` rule.
+- Added live kernel rule editing capabilities with a dedicated Edit Rule modal and backend route `PUT /api/firewall/raw-rule/{family}/{table}/{chain}/{handle}`.
+- Fixed the issue where deleted peers reappeared after docker restarts or code pushes by disabling automatic database re-import on startup, ignoring `.bak` files, archiving legacy backup configs, and syncing the database to keep only the 12 active peers.
+- Enabled permanent client-to-client ping (ICMP) and SSH (port 22) in `/etc/nftables.conf` and enabled systemd `nftables.service` for persistence across system reboots.
+- Removed preserved PostUp and PostDown directives from the database, WireGuard server configuration, and the GUI interface tab.
+- Resolved rule alignment and indentation in `/etc/nftables/acl.nft` by removing leading spaces from edited rules (e.g. Gopikrishnan M) and updating the GUI rule editor to keep all statements and comments flush-left.
+- Added a full Edit Client Peer feature to the Peers page, including Edit buttons in both Card and Table views, an Edit modal, and backend `PUT /api/peers/{peer_id}` with instant WireGuard kernel synchronization.
+- Deployed all updated backend routes, schemas, and HTML templates to the live server and verified container health and API operations.
+
+1:25 PM TO 2:10 PM
+
+- Fixed log streaming on 10.31.212.14 by declaring missing DOM element variables in app.js that were triggering a ReferenceError and blocking log rendering.
+- Updated cache-busting version in index.html to force client browsers to load the fresh JavaScript immediately without manual hard refreshes.
+- Resolved target host extraction in squid_manager.py so IP destinations like 13.235.72.170 are no longer truncated to http and now display as top destination domains.
+- Created a dedicated codebase directory at /home/nishusaini/Desktop/Innspark/Squid/Proxy UI Management App - 10.31.212.14 tailored for the restricted audit proxy environment.
+- Configured dedicated config.py for port 8085, interface ens18, gateway 10.31.212.1, and management of allowed_ips.txt and openfortivpn_clients.txt.
+- Tailored port health probe in squid_manager.py to verify port 8085 listener, local gateway 10.31.212.1, and target 13.235.72.170, reporting ONLINE (AUDIT GATEWAY ACTIVE) without false Google check failures.
+- Added a dedicated one-click deploy script (deploy_to_212_14.py) to bundle, upload, set permissions, and restart the portal service on 10.31.212.14 in one command.
+- Clarified that logs appearing every 5 to 10 seconds on 10.31.212.14 are automated background heartbeats from Burp Suite clients (polling.oastify.com and perfdata.portswigger.net) correctly blocked by Squid policy as TCP_DENIED/403.
+- Verified that the log pause after 13:55:44 occurred because client machines temporarily stopped sending requests, and confirmed Squid logs new requests immediately upon arrival.
+- Analyzed the bandwidth difference between SARG (986 GB) and Port Bandwidth (1153 GB) on 10.31.1.159, explaining Layer 7 HTTP payload versus Layer 2/3 physical wire traffic.
+- Identified that 10.31.1.159 includes 51 GB of outbound upload (TX) traffic and 60 to 70 GB of TCP/IP packet headers and TLS handshake overhead across 4.35 million connections that SARG does not count.
+- Noted that SARG on 10.31.1.159 was a static snapshot taken at 13:40, while Port Bandwidth is a live counter that caught up to 1003 GB by 14:00.
+- Confirmed why 10.31.1.24 matches almost 1:1 (110.06 GB vs 110.90 GB), as it handles low-churn bulk download traffic (706K requests, 21 users) with only 5.5 GB of uploads where payload makes up over 99% of wire data.
+
+2:10 PM TO 2:45 PM
+
+- Lunch Break
+
+2:45 PM TO 7:30 PM 
+
+1. Raspberry Pi Hardware Server Deployment (10.31.0.208)
+-Deployed and configured Ubuntu Linux environment on Raspberry Pi 10.31.0.208.
+-Installed required system dependencies including Node.js v18.19.1, npm 9.2.0, FFmpeg 6.1.1, and native ARM64 MediaMTX v1.9.0.
+-Transferred and organized project directories in /opt/central-tv-streaming/ including full 152 MB 1080p media library.
+-Created and enabled systemd background services central-tv-server.service and mediamtx.service with automatic failure recovery.
+
+2. Diagnosis and Resolution of Live Stream Connection Issue
+- Root Cause Identified: Browser mDNS privacy obfuscation hides client IP addresses behind randomized hostnames ending in .local, causing MediaMTX WebRTC handshakes to time out after 10 seconds.
+- Implemented Reverse Proxy mDNS Translation in server.js: Intercepts SDP offers and Trickle ICE PATCH fragments, dynamically substituting .local hostnames with the client TCP socket IP address.
+- Disabled Conflicting TCP ICE Binding in mediamtx.yml: Set webrtcLocalTCPAddress to empty string to avoid browser handshake stalls, enforcing high-speed UDP connectivity on port 8189.
+- Added Early Candidate Buffering in presenter.js and player.js: Prevents dropping ICE candidates generated before WHIP/WHEP session URLs are assigned.
+
+3. Laptop Docker Synchronization and Physical TV Verification
+- Rebuilt and restarted central-tv-manager and central-tv-mediamtx containers on the laptop.
+- Added WiFi interface IP 192.168.0.151 to webrtcAdditionalHosts in mediamtx.yml to provide reachable candidates to WiFi-connected screens.
+- Diagnosed that physical TVs (LG TV-1 and LG-TV-2) were displaying standby screens because their active channel was set to ch-live with no active broadcast.
+- Sent channel switch command resetting devices to Corporate Digital Signage (ch-signage); verified physical TVs resumed video playlist playback immediately.
+
+4. Deployment Package Creation and Production Rollout
+- Built full production archive cisai-central-tv-deploy.zip (9.9 MB).
+- Transferred archive to Pi and extracted contents into the production directory.
+- Installed unzip package on Raspberry Pi system.
+- Verified live WHIP publishing endpoint on Pi returning HTTP 201 Created and publishing SDP answers across all subnets.
+
+ 5. Full Code Parity Audit
+- Computed SHA-256 cryptographic hashes for all 64 files across both environments.
+- Confirmed 100 percent code parity (62 identical code/asset files).
+- Verified the only runtime differences were the local devices.json registry and the optional helper utility yt-dlp.
+Name: Nishu Saini
+Date: 05/10/2026
+Login Time: 09:04 AM
+Logout Time: 07:10 PM
+
+Today's Work Summary
+
+09:04 AM To 10:15 AM
+
+- Investigated the TV display status discrepancy where physically powered-off televisions continued displaying as online on the administrative dashboard for several polling cycles.
+- Diagnosed the underlying networking cause as a TCP half-open connection state: when an LG Smart TV powers down via remote or power switch, it terminates abruptly without transmitting a standard TCP FIN packet, leaving the server-side socket open in the Linux kernel.
+- Identified that the devices API endpoint in server.js was previously calculating online status solely by checking socket map presence rather than validating heartbeat timestamp freshness.
+- Implemented real-time heartbeat freshness validation in server.js, ensuring a television display is marked online only if an active WebSocket connection exists and a heartbeat timestamp was received within the preceding 25 seconds.
+- Integrated an automated server-side ghost connection reaper watchdog in server.js that runs every 10 seconds, actively purges disconnected sockets, terminates zombie connections, and issues ping frames to healthy displays.
+- Restarted the central TV manager container and verified that television status changes now reflect accurately on the administrative console within 20 to 25 seconds of power-off.
+- Regenerated all release deployment archives including Docker, Bare-Metal VM, and Raspberry Pi bundles.
+- Updated the comprehensive repository workspace archive central-tv-streaming-latest.zip containing all source code, architecture specifications, and media streaming components.
+- Prepared an executive-grade technical and operational briefing covering platform architecture, sub-second WebRTC streaming, 24/7 seamless signage looping, fleet management, and corporate deployment use cases for team discussions.
+
+10:15 AM TO 11:15 AM 
+
+Physical Link Investigation (nic2 and nic0):
+- nic2 Diagnosis: Verified nic2 is DOWN because it is an empty SFP28 slot with no optical transceiver inserted, while nic3 is active at 10 Gbps for Ceph storage.
+- nic0 Outage Timeline: Identified in kernel and journalctl logs that nic0 lost link carrier on all 3 nodes simultaneously from 09:59:09 AM to 10:20:42 AM (21-minute duration).
+- Cause of Outage: Confirmed the physical upstream 1G LAN switch experienced a power outage or reboot during that time.
+
+Forensic RCA of Server and VM Restarts:
+- Reason for prox022 Reboot: Because Corosync ran on only one physical link (nic0), prox022 lost cluster quorum when the 1G switch failed.
+- Watchdog Self-Fencing: To protect Ceph shared storage from split-brain data corruption, the Linux hardware watchdog triggered a protective reboot of prox022 at 10:00:05 AM.
+- VM Recovery: When the 1G switch powered back on at 10:20:42 AM, Proxmox HA automatically restarted the HA-protected virtual machines (VM 100, 22001, 22002) at 10:20:51 AM.
+
+Network Role Mapping:
+- nic0 (1G): Dedicated to internal LAN management and vmbr0 (10.31.6.x).
+- nic1 (1G): Dedicated to external WAN and public internet traffic with VLANs 53 to 57 (pub_br0, 103.10.24.x).
+- nic3 (10G): Dedicated to Ceph storage replication (192.168.10.x).
+- Confirmed nic1 cannot be bonded with nic0 because they connect to completely different networks (WAN vs LAN).
+
+Implementation of Corosync Redundant Dual-Link:
+- Pre-Flight Validation: Tested latency across the 10G Ceph storage network (nic3), confirming 0% packet loss and sub-millisecond response times under 0.1 ms.
+- Cluster Config Update: Backed up and upgraded /etc/pve/corosync.conf to Config Version 8.
+- Link 0 (Primary, Priority 20): Configured on 10.31.6.x using nic0 through the 1G LAN switch.
+- Link 1 (Backup, Priority 15): Configured on 192.168.10.x using nic3 through the 10G Storage switch.
+- Live Reload: Applied configuration live across all 3 nodes using corosync-cfgtool -R with zero node downtime and zero VM interruption.
+- Link Verification: Verified with corosync-cfgtool -s that both Link 0 and Link 1 are actively CONNECTED on prox022, prox023, and prox024.
+
+Current Health and Future Protection:
+- Cluster Quorum: Verified at 3 of 3 votes (Quorate: Yes, Ring ID 1.137).
+- Ceph Storage: Verified in HEALTH_OK state with zero performance impact.
+- Future Outage Immunity: If the 1G switch ever loses power again, Corosync will fail over to the 10G storage switch in less than 200 milliseconds, preventing quorum loss and completely eliminating host reboots.
+
+Documentation Generated:
+- Generated a complete 3-page PDF report with all commands and root cause evidence to share with senior management: Proxmox_Cluster_Switch_Outage_RCA_and_Dual_Link_Corosync_Report.pdf
+
+11:15 AM 1:25 PM 
+
+
+- Resolved rule synchronization between disk and GUI by enabling seamless reloading and editing of `/etc/nftables.conf` and `/etc/nftables/acl.nft`.
+- Cleaned up `chain vpn_acl` in the Firewall UI so it hides individual client IP rules and shows `include "/etc/nftables/acl.nft"` with an Edit button, alongside the default `counter drop` rule.
+- Added live kernel rule editing capabilities with a dedicated Edit Rule modal and backend route `PUT /api/firewall/raw-rule/{family}/{table}/{chain}/{handle}`.
+- Fixed the issue where deleted peers reappeared after docker restarts or code pushes by disabling automatic database re-import on startup, ignoring `.bak` files, archiving legacy backup configs, and syncing the database to keep only the 12 active peers.
+- Enabled permanent client-to-client ping (ICMP) and SSH (port 22) in `/etc/nftables.conf` and enabled systemd `nftables.service` for persistence across system reboots.
+- Removed preserved PostUp and PostDown directives from the database, WireGuard server configuration, and the GUI interface tab.
+- Resolved rule alignment and indentation in `/etc/nftables/acl.nft` by removing leading spaces from edited rules (e.g. Gopikrishnan M) and updating the GUI rule editor to keep all statements and comments flush-left.
+- Added a full Edit Client Peer feature to the Peers page, including Edit buttons in both Card and Table views, an Edit modal, and backend `PUT /api/peers/{peer_id}` with instant WireGuard kernel synchronization.
+- Deployed all updated backend routes, schemas, and HTML templates to the live server and verified container health and API operations.
+
+1:25 PM TO 2:10 PM
+
+- Fixed log streaming on 10.31.212.14 by declaring missing DOM element variables in app.js that were triggering a ReferenceError and blocking log rendering.
+- Updated cache-busting version in index.html to force client browsers to load the fresh JavaScript immediately without manual hard refreshes.
+- Resolved target host extraction in squid_manager.py so IP destinations like 13.235.72.170 are no longer truncated to http and now display as top destination domains.
+- Created a dedicated codebase directory at /home/nishusaini/Desktop/Innspark/Squid/Proxy UI Management App - 10.31.212.14 tailored for the restricted audit proxy environment.
+- Configured dedicated config.py for port 8085, interface ens18, gateway 10.31.212.1, and management of allowed_ips.txt and openfortivpn_clients.txt.
+- Tailored port health probe in squid_manager.py to verify port 8085 listener, local gateway 10.31.212.1, and target 13.235.72.170, reporting ONLINE (AUDIT GATEWAY ACTIVE) without false Google check failures.
+- Added a dedicated one-click deploy script (deploy_to_212_14.py) to bundle, upload, set permissions, and restart the portal service on 10.31.212.14 in one command.
+- Clarified that logs appearing every 5 to 10 seconds on 10.31.212.14 are automated background heartbeats from Burp Suite clients (polling.oastify.com and perfdata.portswigger.net) correctly blocked by Squid policy as TCP_DENIED/403.
+- Verified that the log pause after 13:55:44 occurred because client machines temporarily stopped sending requests, and confirmed Squid logs new requests immediately upon arrival.
+- Analyzed the bandwidth difference between SARG (986 GB) and Port Bandwidth (1153 GB) on 10.31.1.159, explaining Layer 7 HTTP payload versus Layer 2/3 physical wire traffic.
+- Identified that 10.31.1.159 includes 51 GB of outbound upload (TX) traffic and 60 to 70 GB of TCP/IP packet headers and TLS handshake overhead across 4.35 million connections that SARG does not count.
+- Noted that SARG on 10.31.1.159 was a static snapshot taken at 13:40, while Port Bandwidth is a live counter that caught up to 1003 GB by 14:00.
+- Confirmed why 10.31.1.24 matches almost 1:1 (110.06 GB vs 110.90 GB), as it handles low-churn bulk download traffic (706K requests, 21 users) with only 5.5 GB of uploads where payload makes up over 99% of wire data.
+
+2:10 PM TO 2:45 PM
+
+- Lunch Break
+
+2:45 PM TO 7:30 PM 
+
+1. Raspberry Pi Hardware Server Deployment (10.31.0.208)
+-Deployed and configured Ubuntu Linux environment on Raspberry Pi 10.31.0.208.
+-Installed required system dependencies including Node.js v18.19.1, npm 9.2.0, FFmpeg 6.1.1, and native ARM64 MediaMTX v1.9.0.
+-Transferred and organized project directories in /opt/central-tv-streaming/ including full 152 MB 1080p media library.
+-Created and enabled systemd background services central-tv-server.service and mediamtx.service with automatic failure recovery.
+
+2. Diagnosis and Resolution of Live Stream Connection Issue
+- Root Cause Identified: Browser mDNS privacy obfuscation hides client IP addresses behind randomized hostnames ending in .local, causing MediaMTX WebRTC handshakes to time out after 10 seconds.
+- Implemented Reverse Proxy mDNS Translation in server.js: Intercepts SDP offers and Trickle ICE PATCH fragments, dynamically substituting .local hostnames with the client TCP socket IP address.
+- Disabled Conflicting TCP ICE Binding in mediamtx.yml: Set webrtcLocalTCPAddress to empty string to avoid browser handshake stalls, enforcing high-speed UDP connectivity on port 8189.
+- Added Early Candidate Buffering in presenter.js and player.js: Prevents dropping ICE candidates generated before WHIP/WHEP session URLs are assigned.
+
+3. Laptop Docker Synchronization and Physical TV Verification
+- Rebuilt and restarted central-tv-manager and central-tv-mediamtx containers on the laptop.
+- Added WiFi interface IP 192.168.0.151 to webrtcAdditionalHosts in mediamtx.yml to provide reachable candidates to WiFi-connected screens.
+- Diagnosed that physical TVs (LG TV-1 and LG-TV-2) were displaying standby screens because their active channel was set to ch-live with no active broadcast.
+- Sent channel switch command resetting devices to Corporate Digital Signage (ch-signage); verified physical TVs resumed video playlist playback immediately.
+
+4. Deployment Package Creation and Production Rollout
+- Built full production archive cisai-central-tv-deploy.zip (9.9 MB).
+- Transferred archive to Pi and extracted contents into the production directory.
+- Installed unzip package on Raspberry Pi system.
+- Verified live WHIP publishing endpoint on Pi returning HTTP 201 Created and publishing SDP answers across all subnets.
+
+ 5. Full Code Parity Audit
+- Computed SHA-256 cryptographic hashes for all 64 files across both environments.
+- Confirmed 100 percent code parity (62 identical code/asset files).
+- Verified the only runtime differences were the local devices.json registry and the optional helper utility yt-dlp.
+
+6. Dual-NIC Static IP Configuration and Automation
+- Identified dual physical Ethernet ports on the Pi: onboard eth0 and USB Gigabit Ethernet adapter enx207bd28aa480.
+- Calculated network prefix lengths and routing metrics:
+  - Port 1 (Built-in eth0): IP 10.31.93.5/22, Gateway 10.31.93.1, Metric 100
+  - Port 2 (USB Adapter enx207bd28aa480): IP 10.31.1.190/23, Gateway 10.31.0.1, Metric 200
+  - DNS Servers: 10.31.4.1, 10.31.4.3
+- Created ready-to-run automation script apply-dual-static-ip.sh on the Raspberry Pi with validated Netplan syntax and strict file permissions.
+
+
+
+
+6. Dual-NIC Static IP Configuration and Automation
+- Identified dual physical Ethernet ports on the Pi: onboard eth0 and USB Gigabit Ethernet adapter enx207bd28aa480.
+- Calculated network prefix lengths and routing metrics:
+  - Port 1 (Built-in eth0): IP 10.31.93.5/22, Gateway 10.31.93.1, Metric 100
+  - Port 2 (USB Adapter enx207bd28aa480): IP 10.31.1.190/23, Gateway 10.31.0.1, Metric 200
+  - DNS Servers: 10.31.4.1, 10.31.4.3
+- Created ready-to-run automation script apply-dual-static-ip.sh on the Raspberry Pi with validated Netplan syntax and strict file permissions.
+
+
+

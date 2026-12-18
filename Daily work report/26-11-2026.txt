@@ -1,0 +1,43 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini  
+Date: 26/11/2026  
+Login Time: 10:07 AM
+Logout Time: 6:45 PM
+Lunch Break:12:45 PM To 12:55 PM
+
+Today's Work Summary
+
+1. Faulty Hard Drive Cataloging (HardDrive.csv)
+- Transcribed details from 4 Western Digital 24TB enterprise drive labels (HDD-DEL-08 to 11): Ultrastar DC HC580/HC590, including S/N, model, P/N, firmware, WWN, and mfg date.
+- Cleared old entries in HardDrive.csv (GLPI Ticketing Tools folder), added all 4 new records, and marked all as "Faulty Disk" in Comments.
+- Updated the GLPI ticket with the cataloging details.
+
+2. Testing Laptop Provided to Anandhu
+- Provided the testing laptop to Anandhu for testing purposes.
+- Granted RDP and SSH access to the system.
+
+3. SSID "Innspark-Staff" Connectivity Coordination with Anandhu
+- Coordinated with Anandhu regarding the Innspark-Staff SSID connectivity.
+- Informed him about the issues and challenges we are facing while connecting to the Innspark-Staff SSID.
+
+4. Proxmox VE VM Password Reset (dlnode2, Faridabad)
+- Reset passwords for both VMs on dlnode2: VMID 181 (10.40.172.243) and VMID 182 (10.40.172.246).
+- Confirmed with the user before proceeding with the reset.
+- Used Linux GRUB single-user mode recovery (rw init=/bin/bash), verified the root shell via console screenshot, and applied passwd, sync, exec /sbin/init.
+
+
+5. Proxmox VDI Server VLAN Access Request (Defcon) — Coordination with Vipin Venu
+- Coordinated with Vipin Venu to allow the following IPs in the Proxmox VDI server firewall:
+  - 10.40.96.2 (VLAN 161)
+  - 10.40.118.2 (VLAN 169)
+  - 10.40.114.2 (VLAN 167)
+- Implementation is pending for tomorrow as Vipin is currently away from the office without his laptop.
+
+6. Conducted IT asset management and hardware health checks to verify device functionality and update inventory status.
+
+7.ZFS POOL INCIDENT — survivor (vmstore):
+- Proxmox ZFS Storage Verification (survivor): Checked zpool status for vmstore; confirmed 3.27 TB RAID-Z1 resilvering completed cleanly in 14:40:10 (02:35 today) with all drives (sda, sdb, sdc) ONLINE and 0 read/write/checksum errors.
+
+
+

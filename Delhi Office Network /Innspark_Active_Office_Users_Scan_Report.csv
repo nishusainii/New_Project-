@@ -1,0 +1,41 @@
+#,IP Address,Employee / User Name,Device Type,Hardware Vendor,MAC Address,Subnet Pool,Status
+1,192.168.28.14,Arjun SA,Employee Laptop,Foxconn / Cloud Network Tech,4c:d5:77:76:6f:49,Client Pool (DHCP),Online / Active
+2,192.168.28.22,Navjith S,Desktop / Workstation,AzureWave / Realtek / Intel,28:a0:6b:c8:91:69,Client Pool (DHCP),Online / Active
+3,192.168.28.25,Bishal Ji(Windows Laptop),Desktop / Workstation,Foxconn / Cloud Network Tech,08:f9:7e:2a:05:99,Client Pool (DHCP),Online / Active
+4,192.168.28.29,Gurjot Singh,Desktop / Workstation,Intel Corporate,64:49:7d:8c:a1:2c,Client Pool (DHCP),Online / Active
+5,192.168.28.43,Nishu Saini,Desktop / Workstation,Intel Corporate,d4:ab:61:e9:2a:0a,Client Pool (DHCP),Online / Active
+6,192.168.28.44,Ankit,Desktop / Workstation,HP Inc.,c0:18:03:6b:0a:31,Client Pool (DHCP),Online / Active
+7,192.168.28.50,Aakriti Maurya,Desktop / Workstation,AzureWave / Realtek / Intel,3c:21:9c:69:8c:3c,Client Pool (DHCP),Online / Active
+8,192.168.28.58,Gurjot Singh (Java),Employee Laptop,Foxconn / Cloud Network Tech,08:f9:7e:f8:d7:13,Client Pool (DHCP),Online / Active
+9,192.168.28.66,Abhijith NP,Desktop / Workstation,Intel Corporate,8c:f8:c5:66:8d:7f,Client Pool (DHCP),Online / Active
+10,192.168.28.75,Revathy Ajay,Desktop / Workstation,Intel Corporate,28:6b:35:09:47:c3,Client Pool (DHCP),Online / Active
+11,192.168.28.77,Gopi Krishnan(Windows),Desktop / Workstation,Intel Corporate,cc:15:31:e5:d6:48,Client Pool (DHCP),Online / Active
+12,192.168.28.83,Uditi Mahajan,Employee Laptop,Foxconn / Cloud Network Tech,08:f9:7e:f9:2b:d3,Client Pool (DHCP),Online / Active
+13,192.168.28.85,Swathy S Nair,Employee Laptop,Foxconn / Cloud Network Tech,d8:b3:2f:bc:ca:0b,Client Pool (DHCP),Online / Active
+14,192.168.28.89,Bhairudan Pareek,Desktop / Workstation,Foxconn / Cloud Network Tech,3c:ef:a5:05:ab:8d,Client Pool (DHCP),Online / Active
+15,192.168.28.91,Rohit Singh,Desktop / Workstation,AzureWave / Realtek / Intel,e2:f0:62:b6:7b:79,Client Pool (DHCP),Online / Active
+16,192.168.28.98,Vineeth Kumar,Desktop / Workstation,Intel Corporate,68:3e:26:f1:5b:ee,Client Pool (DHCP),Online / Active
+17,192.168.28.99,Vipin's PC,Desktop / Workstation,Century Xinyang Wi-Fi,90:de:80:2d:db:2b,Client Pool (DHCP),Online / Active
+18,192.168.28.104,Karthik Ravada,Employee Laptop,Foxconn / Cloud Network Tech,08:f9:7e:29:fc:99,Client Pool (DHCP),Online / Active
+19,192.168.28.105,Ayushi Wadhwa,Employee Laptop,Foxconn / Cloud Network Tech,08:f9:7e:2a:05:2b,Client Pool (DHCP),Online / Active
+20,192.168.28.115,Palanikumar,Desktop / Workstation,Intel / AzureWave / Foxconn,0a:2b:6f:c8:04:ac,Client Pool (DHCP),Online / Active
+21,192.168.28.119,Janit Kumar,Desktop / Workstation,Intel Corporate,8c:55:4a:0c:ce:7f,Client Pool (DHCP),Online / Active
+22,192.168.28.137,Abhishek Soni,Desktop / Workstation,AzureWave / Realtek / Intel,28:a0:6b:cd:71:8e,Client Pool (DHCP),Online / Active
+23,192.168.28.155,CanOn Printer,Office Network Printer,AzureWave / Realtek / Intel,14:d4:24:fc:77:e3,Client Pool (DHCP),Online / Active
+24,192.168.28.159,Harishankar B,Employee Laptop,Foxconn / Cloud Network Tech,d8:b3:2f:c8:cc:5d,Client Pool (DHCP),Online / Active
+25,192.168.28.161,Jyoti Singh,Desktop / Workstation,AzureWave / Realtek / Intel,28:a0:6b:c8:40:fb,Client Pool (DHCP),Online / Active
+26,192.168.28.162,Aarav Vashisth,Desktop / Workstation,AzureWave / Realtek / Intel,24:eb:16:d8:19:f4,Client Pool (DHCP),Online / Active
+27,192.168.28.165,Sumit Mishra,Employee Laptop,Foxconn / Cloud Network Tech,d8:b3:2f:bd:5e:75,Client Pool (DHCP),Online / Active
+28,192.168.28.169,Bhavya Pratap Singh,Desktop / Workstation,Intel Corporate,8c:e9:ee:71:54:7b,Client Pool (DHCP),Online / Active
+29,192.168.28.170,Deepak Gupta,Desktop / Workstation,AzureWave / Realtek / Intel,24:eb:16:d7:ec:90,Client Pool (DHCP),Online / Active
+30,192.168.28.172,Jahnvi Sharma,Desktop / Workstation,Intel / AzureWave / Foxconn,46:14:e5:65:65:25,Client Pool (DHCP),Online / Active
+31,192.168.28.173,Deepak L,Smartphone (Mobile User),Intel / AzureWave / Foxconn,1a:31:18:5d:64:f2,Client Pool (DHCP),Online / Active
+32,192.168.28.189,Harsh vardhan Verma,Desktop / Workstation,Foxconn / Cloud Network Tech,3c:ef:a5:05:ab:a5,Client Pool (DHCP),Online / Active
+33,192.168.28.210,Ayushi Rawat,Employee Laptop,Foxconn / Cloud Network Tech,08:f9:7e:f8:d6:f3,Client Pool (DHCP),Online / Active
+34,192.168.28.211,Sudhanshu Singh,Desktop / Workstation,Foxconn / Cloud Network Tech,3c:ef:a5:05:ab:49,Client Pool (DHCP),Online / Active
+35,192.168.28.218,Abhijith NP (Windows common laptop IP),Employee Laptop,Foxconn / Cloud Network Tech,4c:d5:77:76:77:7f,Client Pool (DHCP),Online / Active
+36,192.168.29.56,Sushant(d$@-DR),Desktop / Workstation,Dell Inc.,a8:3c:a5:40:c1:e3,Server / Static Pool,Online / Active
+37,192.168.29.57,Sushant(M1),Desktop / Workstation,Dell Inc.,c8:4b:d6:f1:6e:e4,Server / Static Pool,Online / Active
+38,192.168.29.75,Gurjot Singh ( For Testing ),Desktop / Workstation,Intel Corporate,50:bb:b5:a4:11:ca,Server / Static Pool,Online / Active
+39,192.168.29.135,Sanjay Natekar,Desktop / Workstation,Intel Corporate,4c:5f:70:ac:48:a6,Server / Static Pool,Online / Active
+40,192.168.29.197,Shivam Namdev,Desktop / Workstation,Intel Corporate,8c:f8:c5:68:9c:3c,Server / Static Pool,Online / Active

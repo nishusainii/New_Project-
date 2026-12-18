@@ -1,0 +1,788 @@
+[
+  {
+    "ip": "192.168.28.14",
+    "mac": "4c:d5:77:76:6f:49",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.28.15",
+    "mac": "08:f9:7e:29:fc:57",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.19",
+    "mac": "e0:d0:45:c5:b3:1d",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.22",
+    "mac": "28:a0:6b:c8:91:69",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.25",
+    "mac": "08:f9:7e:2a:05:99",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.28.29",
+    "mac": "64:49:7d:8c:a1:2c",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.43",
+    "mac": "Local-NIC",
+    "hostname": "",
+    "open_ports": [
+      22,
+      8080
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.44",
+    "mac": "c0:18:03:6b:0a:31",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.28.60",
+    "mac": "f0:68:e3:31:8b:06",
+    "hostname": "",
+    "open_ports": [
+      22,
+      80,
+      443,
+      3389,
+      8000
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.66",
+    "mac": "8c:f8:c5:66:8d:7f",
+    "hostname": "",
+    "open_ports": [
+      22,
+      3389
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.67",
+    "mac": "bc:24:11:92:d5:34",
+    "hostname": "",
+    "open_ports": [
+      22,
+      3389,
+      8080
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.73",
+    "mac": "30:05:05:d1:cd:dd",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.28.75",
+    "mac": "28:6b:35:09:47:c3",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.77",
+    "mac": "cc:15:31:e5:d6:48",
+    "hostname": "",
+    "open_ports": [
+      22,
+      445,
+      3389,
+      8080
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.80",
+    "mac": "3e:59:1e:96:23:69",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.83",
+    "mac": "08:f9:7e:f9:2b:d3",
+    "hostname": "",
+    "open_ports": [
+      80
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.85",
+    "mac": "d8:b3:2f:bc:ca:0b",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.99",
+    "mac": "90:de:80:2d:db:2b",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.105",
+    "mac": "08:f9:7e:2a:05:2b",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.115",
+    "mac": "0a:2b:6f:c8:04:ac",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.137",
+    "mac": "28:a0:6b:cd:71:8e",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.155",
+    "mac": "14:d4:24:fc:77:e3",
+    "hostname": "",
+    "open_ports": [
+      80,
+      443,
+      8000
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.159",
+    "mac": "d8:b3:2f:c8:cc:5d",
+    "hostname": "",
+    "open_ports": [
+      3389
+    ],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.28.169",
+    "mac": "8c:e9:ee:71:54:7b",
+    "hostname": "",
+    "open_ports": [
+      22,
+      80
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.170",
+    "mac": "24:eb:16:d7:ec:90",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.172",
+    "mac": "46:14:e5:65:65:25",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.202",
+    "mac": "bc:24:11:ff:25:ec",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.28.204",
+    "mac": "bc:24:11:41:57:f7",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.205",
+    "mac": "bc:24:11:52:29:03",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.28.206",
+    "mac": "bc:24:11:48:03:22",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.28.207",
+    "mac": "bc:24:11:9c:7f:6d",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.28.208",
+    "mac": "bc:24:11:e1:cc:d8",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.28.210",
+    "mac": "08:f9:7e:f8:d6:f3",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.211",
+    "mac": "3c:ef:a5:05:ab:49",
+    "hostname": "",
+    "open_ports": [
+      22,
+      80
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.28.218",
+    "mac": "4c:d5:77:76:77:7f",
+    "hostname": "",
+    "open_ports": [
+      3389
+    ],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.1",
+    "mac": "c8:29:c8:4c:af:11",
+    "hostname": "gateway.defcon.internal",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.2",
+    "mac": "8c:36:7a:02:56:8d",
+    "hostname": "firewall.defcon.internal",
+    "open_ports": [
+      22,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.5",
+    "mac": "a4:0e:75:4a:0d:40",
+    "hostname": "",
+    "open_ports": [
+      80,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.6",
+    "mac": "bc:24:11:05:30:34",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.7",
+    "mac": "74:56:3c:d6:1b:c5",
+    "hostname": "pve-vdi.defcon.internal",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.10",
+    "mac": "bc:24:11:84:ab:62",
+    "hostname": "pihole.defcon.internal",
+    "open_ports": [
+      22,
+      53,
+      80,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.17",
+    "mac": "bc:24:11:2a:83:19",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.18",
+    "mac": "de:ad:be:ef:1d:12",
+    "hostname": "",
+    "open_ports": [
+      80
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.22",
+    "mac": "de:ad:be:ef:1d:16",
+    "hostname": "",
+    "open_ports": [
+      80
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.25",
+    "mac": "de:ad:be:ef:1d:19",
+    "hostname": "",
+    "open_ports": [
+      80
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.26",
+    "mac": "de:ad:be:ef:1d:1a",
+    "hostname": "",
+    "open_ports": [
+      80
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.37",
+    "mac": "bc:24:11:29:57:d8",
+    "hostname": "",
+    "open_ports": [
+      80,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.56",
+    "mac": "a8:3c:a5:40:c1:e3",
+    "hostname": "",
+    "open_ports": [
+      22,
+      80,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.57",
+    "mac": "c8:4b:d6:f1:6e:e4",
+    "hostname": "",
+    "open_ports": [
+      80,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.66",
+    "mac": "bc:24:11:0b:be:89",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.67",
+    "mac": "bc:24:11:ef:e3:3f",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.77",
+    "mac": "bc:24:11:ba:a2:88",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.98",
+    "mac": "bc:24:11:2d:e0:6f",
+    "hostname": "",
+    "open_ports": [
+      22,
+      80
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.102",
+    "mac": "10:ff:e0:a4:e4:ba",
+    "hostname": "survivor.defcon.internal",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.103",
+    "mac": "c0:74:ad:c2:f3:a0",
+    "hostname": "",
+    "open_ports": [
+      22,
+      53,
+      80,
+      443,
+      8080
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.104",
+    "mac": "ec:74:d7:03:1c:74",
+    "hostname": "",
+    "open_ports": [
+      22,
+      80,
+      443,
+      8080
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.105",
+    "mac": "c0:74:ad:bc:92:40",
+    "hostname": "",
+    "open_ports": [
+      22,
+      53,
+      80,
+      443,
+      8080
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.111",
+    "mac": "d8:5e:d3:69:3d:02",
+    "hostname": "",
+    "open_ports": [
+      22,
+      80,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.115",
+    "mac": "bc:24:11:69:33:de",
+    "hostname": "",
+    "open_ports": [
+      3389
+    ],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.116",
+    "mac": "bc:24:11:d2:0e:a0",
+    "hostname": "",
+    "open_ports": [
+      22,
+      80,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.117",
+    "mac": "bc:24:11:4a:bf:40",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.118",
+    "mac": "bc:24:11:94:08:c6",
+    "hostname": "",
+    "open_ports": [
+      22,
+      80,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.124",
+    "mac": "bc:24:11:b4:41:22",
+    "hostname": "",
+    "open_ports": [
+      443
+    ],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.129",
+    "mac": "d8:5e:d3:a6:c8:90",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.137",
+    "mac": "bc:24:11:2a:f7:ba",
+    "hostname": "",
+    "open_ports": [
+      445,
+      3389
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.140",
+    "mac": "bc:24:11:54:f1:c3",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.142",
+    "mac": "bc:24:11:65:b9:41",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.143",
+    "mac": "bc:24:11:99:a1:fa",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.147",
+    "mac": "bc:24:11:85:ab:4d",
+    "hostname": "dns.defcon.internal",
+    "open_ports": [
+      22,
+      53
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.149",
+    "mac": "bc:24:11:dd:1b:aa",
+    "hostname": "",
+    "open_ports": [
+      3389
+    ],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.153",
+    "mac": "bc:24:11:c1:6b:a1",
+    "hostname": "",
+    "open_ports": [
+      22,
+      80
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.154",
+    "mac": "bc:24:11:5e:ea:2a",
+    "hostname": "",
+    "open_ports": [
+      445,
+      3389
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.157",
+    "mac": "bc:24:11:20:23:bf",
+    "hostname": "",
+    "open_ports": [
+      80,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.160",
+    "mac": "d8:5e:d3:69:3d:01",
+    "hostname": "",
+    "open_ports": [
+      80,
+      443,
+      8080
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.169",
+    "mac": "bc:24:11:8c:ac:74",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.176",
+    "mac": "bc:24:11:00:07:ce",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.178",
+    "mac": "bc:24:11:46:2f:7f",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.192",
+    "mac": "bc:24:11:e1:f2:17",
+    "hostname": "",
+    "open_ports": [
+      22,
+      443
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.194",
+    "mac": "bc:24:11:8a:6f:6a",
+    "hostname": "",
+    "open_ports": [
+      22,
+      443,
+      8000
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.197",
+    "mac": "8c:f8:c5:68:9c:3c",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.211",
+    "mac": "bc:24:11:d6:91:11",
+    "hostname": "",
+    "open_ports": [
+      3389
+    ],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.212",
+    "mac": "bc:24:11:f2:9a:13",
+    "hostname": "",
+    "open_ports": [
+      3389
+    ],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.223",
+    "mac": "bc:24:11:ce:6c:30",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.226",
+    "mac": "bc:24:11:9e:63:df",
+    "hostname": "",
+    "open_ports": [
+      22
+    ],
+    "ping_alive": true
+  },
+  {
+    "ip": "192.168.29.229",
+    "mac": "bc:24:11:93:e8:f3",
+    "hostname": "",
+    "open_ports": [],
+    "ping_alive": false
+  },
+  {
+    "ip": "192.168.29.240",
+    "mac": "bc:24:11:92:d5:34",
+    "hostname": "",
+    "open_ports": [
+      22,
+      3389,
+      8080
+    ],
+    "ping_alive": true
+  }
+]

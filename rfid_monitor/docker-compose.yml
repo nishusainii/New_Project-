@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  rfid-monitor:
+    build: .
+    container_name: rfid-delhi-monitor
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./app.py:/app/app.py
+    environment:
+      - PYTHONUNBUFFERED=1

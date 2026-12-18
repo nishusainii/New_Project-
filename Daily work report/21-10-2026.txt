@@ -1,0 +1,43 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 21/10/2026
+Login Time: 09:09 AM
+Logout Time: 06:29 PM 
+Lunch Break: 01:40 PM to 02:10PM
+
+Today's Work Summary
+
+1. Palo Alto firewalls
+
+- Studied license activation workflows on Palo Alto firewalls, evaluating direct retrieval via Palo Alto License Server versus manual license key file uploads via the Customer Support Portal (CSP).
+- Reviewed core subscription models including Threat Prevention, Advanced WildFire, PAN-DB URL Filtering, DNS Security, and GlobalProtect.
+- Inspected license validation, feature entitlement statuses, and support contract tracking within the Device Licenses tab.
+- Configured update policies for Applications and Threats, Antivirus, and WildFire content databases.
+- Analyzed scheduled update routines, differentiating between daily signature releases, weekly App-ID packages, and near real-time WildFire protections.
+- Evaluated threshold hold-time settings and deployment verification steps to avoid production downtime during automated content rollouts.
+- Reviewed PAN-OS software lifecycle management, version compatibility matrices, and upgrade pathways.
+- Documented base image requirements where major baseline releases must be downloaded before applying maintenance or hotfix images.
+- Formulated pre-maintenance operating procedures, including exporting running configuration snapshots and planning controlled system reboots.
+- Analyzed built-in Dynamic Administrative Roles (Superuser, Superuser Read-Only, Device Administrator, and Device Administrator Read-Only).
+- Designed custom Admin Role Profiles under Device Admin Roles to enforce the Principle of Least Privilege across Network, Security Policy, and SOC teams.
+- Configured granular access levels across Web GUI tabs, CLI execution rights, and XML/REST API interfaces.
+- Implemented Password Profiles to enforce password length, complexity standards, lockout thresholds, and expiration intervals for local firewall administrators.
+
+2. Network & Office Wi-Fi Innspark-STAFF(SSID) Connectivity Support (Coordinated with Anandhu)
+- Requested port 3389 route enablement between Delhi Wi-Fi subnet (10.40.96.128) and internal Faridabad (FBD) server host (10.40.172.202).
+- Investigated internal web application access issues for crm.cisai.in (10.31.4.59) and sc2.gateway.cisai.in via the CISAI Gateway.
+- Confirmed issue closure for swathy.s.nair@innspark.in and continued endpoint-level follow-ups for remaining non-technical staff devices.
+- Monitored traffic logs and verified restored route accessibility to FBD and Amritapuri branch resources for user Uditi Mahajan.
+
+3. For the ISP router to Palo Alto firewall link at the Faridabad site, we specifically require a 1G Single-Mode optical transceiver (1000BASE-LX / 1310 nm). This module will not link up over the ISP's single-mode fiber line, so we need I talk to Sushant to arrange a 1G SMF (1310 nm) SFP module to send to Faridabad.
+
+4. NetBox Community platform
+
+ The centralized Infrastructure Source of Truth (SSoT), IP Address Management (IPAM), and Data Center Infrastructure Management (DCIM) solution.
+-Analyzed the IPAM architecture in NetBox, studying how subnets, IP prefixes, IP address assignments, VLANs, and VRFs (Virtual Routing and Forwarding) are structured and maintained.
+-Evaluated Delhi office network asset mapping within NetBox, including physical device tracking (Core Aruba switch, PoE switches, wireless Access Points, and IP surveillance cameras), rack layouts, and port-to-port cable connectivity.
+-Reviewed prefix hierarchies and IP allocation workflows to document and prevent IP address conflicts across office subnets (such -as the 10.40.0.0/22/23, 192.168.40.1/24 and 192.168.28.0/23 scopes).
+Studied device role definitions, interface configurations, and tenancy models used to standardize network inventory documentation and streamline infrastructure audits.
+
+

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Innspark Delhi Office - Network Topology Architecture Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-space: #070a13;
+      --bg-surface: #0e1526;
+      --bg-card: rgba(17, 24, 39, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-focus: rgba(56, 189, 248, 0.4);
+      --accent-cyan: #06b6d4;
+      --accent-blue: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-space);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Executive Top Navigation Bar */
+    header {
+      height: 74px;
+      padding: 0 2rem;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      flex-shrink: 0;
+      gap: 1.5rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      letter-spacing: 0.06em;
+    }
+
+    .brand-text p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    /* Action Buttons in Header */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid var(--border-subtle);
+      background: rgba(24, 34, 53, 0.9);
+      color: var(--text-secondary);
+    }
+
+    .btn:hover {
+      background: rgba(30, 44, 68, 1);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #0369a1;
+      border-color: #7dd3fc;
+    }
+
+    /* Full-Screen Immersive Canvas */
+    .main-canvas {
+      flex: 1;
+      width: 100vw;
+      height: calc(100vh - 74px);
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-space);
+      background-image: 
+        radial-gradient(circle at 50% 30%, rgba(30, 58, 138, 0.18) 0%, transparent 60%),
+        radial-gradient(circle, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+    }
+
+    /* Interactive Viewport */
+    .viewport {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewport.grabbing {
+      cursor: grabbing;
+    }
+
+    .transform-layer {
+      transform-origin: center center;
+      transition: transform 0.04s linear;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 0.5rem;
+    }
+
+    .svg-frame {
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 
+        0 25px 60px -15px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+      padding: 0.5rem;
+      width: 99%;
+      height: 97%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    .svg-frame object,
+    .svg-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Floating Glassmorphic Control Dock */
+    .floating-hud {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(14, 21, 38, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 0.45rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .hud-btn {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 1.15rem;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: scale(1.05);
+    }
+
+    .hud-divider {
+      width: 1px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.14);
+      margin: 0 0.15rem;
+    }
+
+    .zoom-indicator {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #38bdf8;
+      min-width: 65px;
+      text-align: center;
+      padding: 0 0.4rem;
+    }
+
+    .hud-hint {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      padding: 0 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Print media query */
+    @media print {
+      header, .floating-hud { display: none !important; }
+      body, .main-canvas { background: #ffffff !important; height: auto !important; }
+      .svg-frame { box-shadow: none !important; width: 100% !important; padding: 0 !important; }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1200px) {
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Executive Header -->
+  <header>
+    <div class="brand-group">
+      <div class="brand-icon">IN</div>
+      <div class="brand-text">
+        <h1>Innspark Delhi Office <span class="brand-tag">Production Topology</span></h1>
+        <p>192.168.28.0/23 · Dual Active WAN · Palo Alto PA-440 (192.168.29.2) · Aruba 1830/1930</p>
+      </div>
+    </div>
+
+    <!-- Navigation & File Actions -->
+    <div class="nav-actions">
+      <a href="index.html" class="btn" title="View Device Inspector & Inventory">
+        &larr; Host Explorer
+      </a>
+      <a href="delhi_office_innspark_topology.svg" download="delhi_office_innspark_topology.svg" class="btn btn-primary" title="Download Vector SVG File">
+        &darr; Download SVG
+      </a>
+      <button class="btn" onclick="toggleFullscreen()" title="Toggle Fullscreen Mode">
+        ⛶ Fullscreen
+      </button>
+      <button class="btn" onclick="window.print()" title="Print or Save as PDF">
+        🖨 Print / PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Full Viewport Canvas Container -->
+  <div class="main-canvas">
+    
+    <!-- Viewport & Drag Canvas -->
+    <div class="viewport" id="viewport">
+      <div class="transform-layer" id="transformLayer">
+        <div class="svg-frame" id="svgFrame">
+          <object id="svgObject" type="image/svg+xml" data="delhi_office_innspark_topology.svg"></object>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating HUD Dock -->
+    <div class="floating-hud">
+      <button class="hud-btn" onclick="zoomIn()" title="Zoom In (+)">+</button>
+      <div class="zoom-indicator" id="zoomPercent">100%</div>
+      <button class="hud-btn" onclick="zoomOut()" title="Zoom Out (−)">−</button>
+      
+      <div class="hud-divider"></div>
+      
+      <button class="hud-btn" onclick="resetZoom()" title="Fit Screen / Reset (100%)">⟲</button>
+      <button class="hud-btn" onclick="zoomActual()" title="Actual Size (1:1)">1:1</button>
+      
+      <div class="hud-divider"></div>
+
+      <div class="hud-hint">
+        <span>✦</span> Drag to Pan · Mouse Wheel to Zoom · Double-click to Reset
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Pan & Zoom Engine for SVG Viewport
+    const viewport = document.getElementById('viewport');
+    const transformLayer = document.getElementById('transformLayer');
+    const zoomPercentEl = document.getElementById('zoomPercent');
+
+    let scale = 1.0;
+    let translateX = 0;
+    let translateY = 0;
+    let isPanning = false;
+    let startX = 0;
+    let startY = 0;
+
+    function updateTransform() {
+      transformLayer.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+      zoomPercentEl.innerText = `${Math.round(scale * 100)}%`;
+    }
+
+    function zoomIn() {
+      scale = Math.min(scale * 1.2, 4.0);
+      updateTransform();
+    }
+
+    function zoomOut() {
+      scale = Math.max(scale / 1.2, 0.4);
+      updateTransform();
+    }
+
+    function resetZoom() {
+      scale = 1.0;
+      translateX = 0;
+      translateY = 0;
+      updateTransform();
+    }
+
+    function zoomActual() {
+      scale = 1.0;
+      translateX = 0;
+      translateY = 0;
+      updateTransform();
+    }
+
+    // Smooth Mouse Wheel Zoom
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? 0.9 : 1.1;
+      const newScale = scale * delta;
+      if (newScale >= 0.4 && newScale <= 4.0) {
+        scale = newScale;
+        updateTransform();
+      }
+    }, { passive: false });
+
+    // Drag to Pan
+    viewport.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return; // left click only
+      isPanning = true;
+      startX = e.clientX - translateX;
+      startY = e.clientY - translateY;
+      viewport.classList.add('grabbing');
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isPanning) return;
+      translateX = e.clientX - startX;
+      translateY = e.clientY - startY;
+      updateTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isPanning) {
+        isPanning = false;
+        viewport.classList.remove('grabbing');
+      }
+    });
+
+    // Double click to reset
+    viewport.addEventListener('dblclick', () => {
+      resetZoom();
+    });
+
+    // Fullscreen toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.error(err);
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+  </script>
+</body>
+</html>

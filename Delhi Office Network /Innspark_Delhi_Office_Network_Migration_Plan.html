@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Innspark Delhi Office - User End Network Migration Plan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  @page {
+    size: A4 portrait;
+    margin: 8mm 11mm 8mm 11mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+    line-height: 1.35;
+    font-size: 10.5px;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0369a1;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+
+  .logo-title h1 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.4px;
+    text-transform: uppercase;
+  }
+
+  .logo-title p {
+    font-size: 10.5px;
+    color: #64748b;
+    font-weight: 600;
+    margin-top: 1px;
+  }
+
+  .badge-meta {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 9.5px;
+    text-align: right;
+  }
+
+  .badge-meta strong {
+    color: #0369a1;
+  }
+
+  .section {
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0f172a;
+    border-left: 3.5px solid #0284c7;
+    padding-left: 7px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .section-title span.tag {
+    font-size: 9px;
+    font-weight: 600;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+  }
+
+  p {
+    margin-bottom: 4px;
+    color: #334155;
+  }
+
+  .info-callout {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3.5px solid #0284c7;
+    padding: 6px 9px;
+    border-radius: 4px;
+    margin-bottom: 7px;
+    font-size: 10px;
+  }
+
+  .warning-callout {
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-left: 3.5px solid #f59e0b;
+    padding: 6px 9px;
+    border-radius: 4px;
+    margin-bottom: 7px;
+    font-size: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 6px;
+    font-size: 9.8px;
+  }
+
+  table th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    padding: 3.5px 6px;
+    border: 1px solid #cbd5e1;
+  }
+
+  table td {
+    padding: 3px 6px;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    vertical-align: middle;
+  }
+
+  table tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+
+  .card-header {
+    font-weight: 700;
+    font-size: 11px;
+    color: #0f172a;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 3px;
+  }
+
+  ul, ol {
+    margin-left: 18px;
+    margin-bottom: 7px;
+    color: #334155;
+  }
+
+  li {
+    margin-bottom: 3px;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 8px;
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    color: #94a3b8;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .status-planned { background: #e0f2fe; color: #0369a1; }
+  .status-batch { background: #fef3c7; color: #b45309; }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-title">
+      <h1>Innspark Solutions | Technical Architecture</h1>
+      <p>Delhi Office User Endpoints Network Migration Plan (10.40 Network)</p>
+    </div>
+    <div class="badge-meta">
+      <div><strong>Document ID:</strong> INN-DEL-USER-MIG-2026</div>
+      <div><strong>Date:</strong> 06 November 2026</div>
+      <div><strong>Scope:</strong> User Endpoints, 3 APs & 5 RFID Devices</div>
+      <div><strong>Target Range:</strong> 10.40.168.0/23 (VLAN 168) & 10.40.164.0/23</div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="section">
+    <div class="section-title">
+      1. Migration Objective & User-End Scope
+      <span class="tag">Overview</span>
+    </div>
+    <p>
+      This plan defines the end-to-end migration of all corporate user endpoints (employee desktop workstations, laptops, and shared office printers) from the legacy <code>192.168.28.0/23</code> network to the dedicated <code>10.40.168.0/23</code> corporate user subnet.
+    </p>
+    <div class="info-callout">
+      <strong>Critical Physical Topology Note:</strong> The Delhi office operates <strong>100% over Wireless (Wi-Fi)</strong> with no wired LAN drops to user desks. The 3 Wireless Access Points serve as the primary network medium for all workstations. Therefore, <strong>Phase 0 MUST configure the Access Points</strong> to bridge the corporate Wi-Fi SSID to VLAN 168 (<code>10.40.168.0/23</code>) before any user workstation is migrated to a static IP.
+    </div>
+  </div>
+
+  <!-- TEAM-WISE IP ALLOCATION SCHEMA -->
+  <div class="section">
+    <div class="section-title">
+      2. Departmental Static IP Ranges in NetBox (10.40.168.0/23)
+      <span class="tag">NetBox Schema</span>
+    </div>
+    <p>
+      The <code>10.40.168.0/23</code> subnet provides 510 usable static IPs (Netmask: <code>255.255.254.0</code> | Gateway: <code>10.40.168.1</code>). User endpoints are partitioned into distinct functional blocks:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Department / Team</th>
+          <th>Allocated IP Block</th>
+          <th>IP Pool Size</th>
+          <th>Target Applications & Access Scope</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Business & Administration</strong></td>
+          <td><code>10.40.168.10 - 10.40.168.40</code></td>
+          <td>31 IPs</td>
+          <td>HR, Accounts, Sales, Management. Odoo ERP, HRMS, Outlook, Office Printing, General Internet.</td>
+        </tr>
+        <tr>
+          <td><strong>Offensive Security (OffSec)</strong></td>
+          <td><code>10.40.168.41 - 10.40.168.70</code></td>
+          <td>30 IPs</td>
+          <td>Red Team, Pentest workstations, NetBird/WireGuard VPN endpoints, PortSwigger lab tracker, proxy tools.</td>
+        </tr>
+        <tr>
+          <td><strong>SOC Analysts & Trainees</strong></td>
+          <td><code>10.40.168.71 - 10.40.168.110</code></td>
+          <td>40 IPs</td>
+          <td>Security Operations, SIEM/MDR dashboards, trainee lab pods, internal threat detection tools.</td>
+        </tr>
+        <tr>
+          <td><strong>Developers & Engineering</strong></td>
+          <td><code>10.40.168.111 - 10.40.168.160</code></td>
+          <td>50 IPs</td>
+          <td>Software Engineers. GitLab/GitHub, SSH to development VMs, local container bridges, internal APIs.</td>
+        </tr>
+        <tr>
+          <td><strong>IT & Network Support Team</strong></td>
+          <td><code>10.40.168.161 - 10.40.168.170</code></td>
+          <td>10 IPs</td>
+          <td>IT Engineers (Nishu Saini), network staging laptops, diagnostic test benches, TFTP/management tools.</td>
+        </tr>
+        <tr>
+          <td><strong>Office Printer & Shared Hardware</strong></td>
+          <td><code>10.40.168.200 - 10.40.168.209</code></td>
+          <td>10 IPs</td>
+          <td>Canon Network MFP (10.40.168.205), conference room smart displays, IP phones.</td>
+        </tr>
+        <tr>
+          <td><strong>Wireless Access Points (3 APs)</strong></td>
+          <td><code>10.40.168.210 - 10.40.168.212</code></td>
+          <td>3 IPs</td>
+          <td>3 Grandstream Dual-Band APs across office floors (Ground, First, Basement).</td>
+        </tr>
+        <tr>
+          <td><strong>RFID Door Controllers (5 Devices)</strong></td>
+          <td><code>10.40.164.11 - 10.40.164.15</code></td>
+          <td>5 IPs</td>
+          <td>VLAN 164: Main Entrance, First Floor, Basement, OffSec Room, 0th Floor Conference Room.</td>
+        </tr>
+        <tr>
+          <td><strong>Unallocated Expansion Pool</strong></td>
+          <td><code>10.40.168.221 - 10.40.169.254</code></td>
+          <td>290 IPs</td>
+          <td>Reserved in NetBox for new employee onboarding, contractor devices, and future team growth.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- NETWORK & FIREWALL PREREQUISITES -->
+  <div class="section">
+    <div class="section-title">
+      3. Network & Firewall Prerequisites (Palo Alto)
+      <span class="tag">Zero Disruption</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">A. Dual-Gateway Concurrency</div>
+        <p>Both default gateways (<code>192.168.29.1</code> and <code>10.40.168.1</code>) will remain concurrently online on the Palo Alto firewall throughout rollout. This guarantees that migrated users on 10.40 and unmigrated users on 192.168 can communicate bidirectionally with zero packet loss.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">B. Outbound NAT & VPN Routing</div>
+        <p>Confirm that Palo Alto firewall security policies permit outbound internet NAT for <code>10.40.168.0/23</code> and that IPSec route entries pass traffic seamlessly to Amritapuri datacenter subnets (ERP <code>10.31.5.59</code> and HRMS <code>10.31.6.164</code>).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PHASED IMPLEMENTATION SCHEDULE -->
+  <div class="section">
+    <div class="section-title">
+      4. Phased Departmental Rollout & Downtime Windows
+      <span class="tag">Execution Matrix</span>
+    </div>
+    <p>
+      Migration executes in 4 distinct phases. Each department experiences a scheduled 20 to 30-minute window during which IT reconfigures workstation network settings to static IP.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 15%;">Rollout Phase</th>
+          <th style="width: 25%;">Department Group</th>
+          <th style="width: 20%;">Scheduled Downtime</th>
+          <th style="width: 40%;">Configuration Tasks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Phase 0 (Prerequisite)</strong></td>
+          <td><strong>3 Wireless Access Points (Wi-Fi Layer)</strong></td>
+          <td>25 mins (Pre-Rollout / Off-Peak)</td>
+          <td>
+            1. Assign static IPs <code>10.40.168.210-212</code> to the 3 APs.<br>
+            2. Map/Bridge corporate Wi-Fi SSID to VLAN 168 (<code>10.40.168.0/23</code>).<br>
+            3. Maintain dual-VLAN trunking on switch ports so connected 192 users remain live while 10.40 becomes accessible over Wi-Fi.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Phase 1 (IT Pilot)</strong></td>
+          <td><strong>IT & Network Support Team</strong></td>
+          <td>15 mins</td>
+          <td>
+            1. Assign static Wi-Fi IP in <code>10.40.168.161-170</code> (Nishu Saini & IT bench).<br>
+            2. Validate gateway (<code>10.40.168.1</code>), Internet, ERP (10.31.5.59), and HRMS before starting user batches.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Phase 2</strong></td>
+          <td><strong>Business / HR / Accounts</strong></td>
+          <td>20 - 30 mins</td>
+          <td>
+            1. Connect to corporate Wi-Fi and assign static IP in <code>10.40.168.10-40</code>.<br>
+            2. Mask: <code>255.255.254.0</code>, GW: <code>10.40.168.1</code>.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Phase 3</strong></td>
+          <td><strong>OffSec Team</strong></td>
+          <td>30 mins</td>
+          <td>
+            1. Assign static Wi-Fi IP in <code>10.40.168.41-70</code>.<br>
+            2. Re-bind WireGuard & NetBird peer endpoints.<br>
+            3. Verify proxy routes.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Phase 4</strong></td>
+          <td><strong>SOC Analysts & Trainees</strong></td>
+          <td>30 mins</td>
+          <td>
+            1. Assign static Wi-Fi IP in <code>10.40.168.71-110</code>.<br>
+            2. Update SIEM/MDR collector agent configs.<br>
+            3. Test trainee lab pod access.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Phase 5</strong></td>
+          <td><strong>Developers & Engineering</strong></td>
+          <td>30 - 45 mins</td>
+          <td>
+            1. Assign static Wi-Fi IP in <code>10.40.168.111-160</code>.<br>
+            2. Update SSH config and Git remote bindings.<br>
+            3. Test local dev containers.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Phase 6</strong></td>
+          <td><strong>Canon Office Printer</strong></td>
+          <td>15 mins</td>
+          <td>
+            1. Set Canon Printer to <code>10.40.168.205</code> on Wi-Fi/Network.<br>
+            2. Update printer queue with new IP address.<br>
+            3. Push new printer IP to user workstations.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Phase 7</strong></td>
+          <td><strong>5 RFID Door Access Controllers</strong></td>
+          <td>20 mins (Post-Shift)</td>
+          <td>
+            1. Migrate 5 door controllers to VLAN 164 (<code>10.40.164.11-15</code>).<br>
+            2. Gateway: <code>10.40.164.1</code>, Netmask: <code>255.255.254.0</code>.<br>
+            3. Verify central access event logging and badge reader sync.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WORKSTATION STATIC IP SETUP REFERENCE -->
+  <div class="section">
+    <div class="section-title">
+      5. Workstation Static IP Configuration Guide
+      <span class="tag">End-User Setup</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">Windows 10 / 11 Workstations</div>
+        <p>1. Press <code>Win + R</code>, type <code>ncpa.cpl</code>, press Enter.</p>
+        <p>2. Right-click <strong>Wi-Fi</strong> or <strong>Ethernet</strong> > <strong>Properties</strong>.</p>
+        <p>3. Double-click <strong>Internet Protocol Version 4 (TCP/IPv4)</strong>.</p>
+        <p>4. Select <strong>Use the following IP address</strong>:</p>
+        <ul>
+          <li>IP address: <code>10.40.168.[Assigned_IP]</code></li>
+          <li>Subnet mask: <code>255.255.254.0</code></li>
+          <li>Default gateway: <code>10.40.168.1</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">Ubuntu / Linux Workstations</div>
+        <p>Apply via NetworkManager CLI (Terminal):</p>
+        <code>nmcli con mod "Innspark-Corp" ipv4.addresses 10.40.168.X/23</code><br>
+        <code>nmcli con mod "Innspark-Corp" ipv4.gateway 10.40.168.1</code><br>
+        <code>nmcli con mod "Innspark-Corp" ipv4.method manual</code><br>
+        <code>nmcli con up "Innspark-Corp"</code>
+        <p style="margin-top: 5px;">Or via GNOME Settings &rarr; Network &rarr; IPv4 &rarr; Manual.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTINGENCY & ROLLBACK -->
+  <div class="section">
+    <div class="section-title">
+      6. Rollback Protocol & NetBox Reconciliation
+      <span class="tag">Post-Cutover</span>
+    </div>
+    <div class="warning-callout">
+      <strong>Contingency Rollback Protocol:</strong> In the event of an unforeseen routing anomaly or policy block during any team's migration window, the affected machine will be immediately switched back to DHCP or its previous <code>192.168.28.x</code> static IP within 2 minutes. The legacy gateway will remain live throughout the rollout.
+    </div>
+    <ol>
+      <li><strong>NetBox Record Updates:</strong> Immediately upon verifying each user's endpoint, their NetBox record will be updated with the new <code>10.40.168.x</code> address, verified MAC, and employee name. The old 192.168 entry will be marked as <code>Deprecated</code>.</li>
+      <li><strong>48-Hour Decommissioning Window:</strong> After all teams are migrated, passive network monitoring will verify zero traffic on the legacy 192.168.28.0/23 range before unbinding the old gateway from the Palo Alto firewall.</li>
+    </ol>
+  </div>
+
+  <!-- SIGN OFF BOX -->
+  <div class="section" style="margin-top: 15px;">
+    <table style="border: 1.5px solid #cbd5e1;">
+      <tbody>
+        <tr style="background: #f8fafc;">
+          <td style="width: 50%; padding: 10px;">
+            <strong>Prepared By:</strong><br>
+            Nishu Saini<br>
+            IT & Network Support Engineer<br>
+            Innspark Solutions - Delhi Office<br>
+            Signature: ______________________
+          </td>
+          <td style="width: 50%; padding: 10px;">
+            <strong>Approved By:</strong><br>
+            Vishnu PA<br>
+            Senior Manager - IT & Infrastructure<br>
+            Innspark Solutions<br>
+            Signature: ______________________
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>Innspark Solutions Private Limited | Confidential - Internal Network Operations</div>
+    <div>Document: INN-DEL-USER-MIG-2026 | User Endpoints Migration Plan | Page 2 of 2</div>
+  </div>
+
+</body>
+</html>

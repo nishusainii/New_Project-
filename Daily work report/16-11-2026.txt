@@ -1,0 +1,48 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 16/11/2026
+Login Time: 08:59 AM
+Logout Time: 05:30 PM 
+Lunch Break: 1:00 PM to 01:20 PM
+
+Today's Work Summary
+
+
+1. RFID Physical Access Control System (PACS) Administration (First-Time Execution):
+- Successfully took operational ownership of the RFID Physical Access Control System (PACS) and completed end-to-end cardholder provisioning for the first time.
+- Processed official employee credentials, identification metadata, and room authorization clearance provided by Mr. Sushant Rawat.
+- Enrolled unique RFID Card Serial Number (CSN/UID), mapped role-based access permissions, and configured designated door time schedules.
+- Executed database-to-hardware controller synchronization, pushing updated credential tables directly to edge door controller flash memory.
+- Conducted real-time event log inspection to verify ingress/egress telemetry, transaction timestamps, and confirmed successful access-granted status.
+
+2. GLPI Service Ticket Resolution (Ticket ID: 2026110236):
+- Ms. Meera Ramanan lost her office ID card, so you need to block and deactivate her old RFID card in the system to prevent unauthorized entry.   Then, assign and activate a new temporary RFID card for her in the software and hand it over so she can access the Defence Colony office without interruption.
+
+3. NetBox Infrastructure Portal Staging (AIMS FBd Rack 3):
+- Successfully updated and staged switch configurations in NetBox (10.40.172.109:8000) for Rack ID 3 (AIMS FBd):
+  - U36: ArubaOS-CX JL726B 6200F 48G (Mgmt IP: 10.125.11.229/24)
+  - U35: HPE Instant On 1930 24p (Mgmt IP: 10.40.164.254/23)
+  - U34: HPE Instant On 1930 24p (Mgmt IP: 10.40.164.100/22 - Management VLAN 203)
+- Sanitized device interfaces and comments by removing all MAC addresses per security policy.
+
+4. Network Routing and Secondary ISP Link Coordination:
+- Coordinated with the network team (Vishnu PA) regarding secondary ISP (Airtel) integration, L3 NAT, and Policy-Based Forwarding (PBF) firewall configurations for VM 10.40.108.7.
+- Monitored 1st Floor network migration status and active client connectivity.
+
+5. Jump Server Architecture and Documentation:
+- Authored a comprehensive technical setup guide covering secure SSH bastion configuration, key-based authentication, firewall rule enforcement, and multi-platform client connectivity workflows.
+
+6. Hardware Inward & Receipt (Evolis Card Printer): Received 1 unit Evolis Primacy 2 Duplex Card Printer (Ref: PM2-SE26-I, MRP: Rs. 89,900) at 4:10 PM from Evolis Card Printer India Pvt Ltd (Mumbai)
+
+7.Endpoint Inventory Audit (Laptop Hardware Stock): Completed physical stock reconciliation of laptop hardware at the Delhi Office. Verified 63 total units in stock (39 New and 24 Old Laptop.informed to Sushant Rawat. 
+
+
+
+
+
+
+
+
+
+     

@@ -1,0 +1,48 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 03/11/2026
+Login Time: 09:40 AM
+Logout Time: 6:20 PM 
+Lunch Break: 01:40 PM to 01:55 PM
+
+
+Today's Work Summary
+
+IT Asset Management & Verification
+
+- IT Asset Audit & Reconciliation: Conducted an internal audit cross-referencing physical asset handover forms with the GLPI ITAM & Ticketing platform.
+- User Allocation Verification: Verified and mapped hardware assets (laptops, peripherals, and accessories) against active employee profiles to ensure 100% custody accuracy.
+- Inventory Data Hygiene: Successfully audited and validated assignment records for 40 to 50 assets in GLPI, updating serial numbers, user tags, and allocation statuses.
+- Documentation & Compliance: Sorted and archived physical asset acknowledgement forms to maintain an accurate audit trail for office inventory.
+
+Wireless Network Coordination & Triage:
+
+- Coordinated with Anandhu to troubleshoot ongoing connectivity issues on the INNSPARK STAFF and INNSPARK GUEST wireless SSIDs.
+- Documented client association failures during the connection phase (authentication timeouts, slow 802.1X/WPA handshakes, and DHCP IP lease delays).
+- Investigated post-connection degradation, including captive portal redirect failures, intermittent gateway reachability, and DNS/routing isolation on guest and staff VLANs.
+
+
+Proxmox VM 185 & 186 Live Disk Resize (10.40.172.208, 10.40.172.251 on dlnode2)
+
+- Logged into Proxmox VE cluster (10.40.172.5:8006) on node dlnode2 using root credentials.
+- Audited storage pool zfspool and confirmed 21.9 TB of available free capacity.- 
+- Verified pre-flight operational health and continuous running uptime for VM 185 and VM 186.
+- Expanded virtual disk virtio0 on VM 185 (Innos-v2.2-172.208) from 64 GB to 250 GB live via Proxmox REST API.
+- Expanded virtual disk virtio0 on VM 186 (Innos-v2.2-172.251) from 64 GB to 250 GB live via Proxmox REST API.
+- Preserved 100% continuous VM uptime with zero downtime, zero reboots, and no service interruption.
+- Analyzed in-guest terminal output and identified partition vda2 as the active 64 GB root filesystem.
+- Corrected growpart syntax to target disk vda and partition 2 with proper spacing.
+- Executed live guest filesystem expansion commands (sudo growpart /dev/vda 2 and sudo resize2fs /dev/vda2) to allocate the 250 GB without restarting the VM.
+- Prepared complete PDF execution report documenting the entire disk expansion process for VM 185 and VM 186.
+- Prepared universal step-by-step SOP PDF for future zero-downtime VM disk expansions.
+- Prepared universal SOP PDF for future VM RAM expansions covering static allocation, live memory hotplug, and dynamic ballooning.
+
+- Received and verified 1x 61W USB Type-C Power Adapter and 1x Type-C charging cable delivered by Lappy Maker representative near Defcon office at 3:40 PM; completed physical inspection and confirmed zero damage in healthy working condition.
+
+- Upgraded and verified the Claude Desktop application on user system 192.168.28.105.
+- Validated the Claude Desktop installation, package version, and repository configuration after the upgrade.
+- Performed post-upgrade checks to ensure the application was functioning correctly and running the latest available version.
+
+
+

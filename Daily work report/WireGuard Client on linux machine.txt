@@ -1,0 +1,51 @@
+Install WireGuard client on Ubuntu
+
+The official WireGuard installation method for Ubuntu is through APT.
+
+1. Install WireGuard
+sudo apt update
+sudo apt install wireguard -y
+
+
+Verify the installation:
+
+wg --version
+
+2. Add the client configuration
+
+If your VPN administrator provided a configuration file such as wg0.conf, copy it into /etc/wireguard/:
+
+sudo vim /etc/wireguard/wg0.conf
+
+sudo chown root:root /etc/wireguard/wg0.conf
+
+sudo chmod 600 /etc/wireguard/wg0.conf
+
+
+3. Connect the VPN
+sudo wg-quick up wg0
+
+
+Check the connection:
+
+sudo wg show
+ip address show wg0
+ip route
+
+
+A working tunnel should show a recent handshake and increasing transfer counters in wg show.
+
+4. Disconnect
+
+sudo wg-quick down wg0
+
+5. Start automatically after reboot
+
+sudo systemctl enable --now wg-quick@wg0
+
+
+Verify:
+
+sudo systemctl status wg-quick@wg0
+
+sudo wg show

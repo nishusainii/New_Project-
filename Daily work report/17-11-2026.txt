@@ -1,0 +1,28 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 17/11/2026
+Login Time: 9:56 AM
+Logout Time: 07:00 PM 
+Lunch Break: 1:00 PM to 01:20 PM
+
+ Today's Work Summary
+
+-Hardware Provisioning (Hari Shankar Ji): Allocated and deployed 1x Monitor, AC power cable, and HDMI cable to Mr. Hari Shankar per instructions from Mr. Sushant Rawat.
+
+- Physical LAN Link Extension (2nd Floor - Gurjot): Successfully routed a Cat6 cable run from Floor 0 to the 2nd Floor, crimped RJ45 connectors (T568B), and patched the physical link from the AP/switch to Gurjot's workstation PC as instructed by Mr. Gopi Krishnan Chetta. Verified 1 Gbps link negotiation, DHCP IP lease, and full Internet access. User Gurjot confirmed network connectivity is working smoothly.
+
+Windows VDI Offline Rust Upgrade (192.168.28.202 Ticket id- 2026110262
+
+- Established secure file transfer to the air-gapped Windows VDI using Remmina RDP virtual drive redirection via tsclient.
+- Staged and transferred the standalone offline Rust package (rust-1.100.0-x86_64-pc-windows-msvc.msi, 309 MB) directly to the VDI desktop.
+- Successfully completed the installation of Rust 1.100.0 (MSVC 64-bit, 1.53 GB) on the VDI.
+- Resolved version conflict where the system defaulted to Rust 1.90 by reprioritizing the Windows System Environment PATH so that Rust 1.100 directory sits at the top.
+- Configured machine-wide system availability so both the administrator account (janit_k) and the standard user account (janitk) have full execution access.
+- Handled the stuck uninstaller process and explained why recursive icacls permission commands take long on large directories.
+
+- Verify the Laptop and laptop Adapter of Anusha is in office she taken way as per instrucation HR. 
+
+
+
+

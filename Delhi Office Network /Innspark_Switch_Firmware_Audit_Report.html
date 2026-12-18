@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Innspark Solutions - Switch Inventory & Firmware Audit Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  @page {
+    size: A4 portrait;
+    margin: 9mm 12mm 9mm 12mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+    background-color: #ffffff;
+    line-height: 1.38;
+    font-size: 10.5px;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0369a1;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+
+  .logo-title h1 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.4px;
+    text-transform: uppercase;
+  }
+
+  .logo-title p {
+    font-size: 10.5px;
+    color: #64748b;
+    font-weight: 600;
+    margin-top: 1px;
+  }
+
+  .badge-meta {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 9.5px;
+    text-align: right;
+  }
+
+  .badge-meta strong {
+    color: #0369a1;
+  }
+
+  .section {
+    margin-bottom: 9px;
+  }
+
+  .section-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0f172a;
+    border-left: 3.5px solid #0284c7;
+    padding-left: 7px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .section-title span.tag {
+    font-size: 9px;
+    font-weight: 600;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+  }
+
+  p {
+    margin-bottom: 5px;
+    color: #334155;
+  }
+
+  .info-callout {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3.5px solid #0284c7;
+    padding: 6px 9px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+
+  .warning-callout {
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-left: 3.5px solid #f59e0b;
+    padding: 6px 9px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    font-size: 9.8px;
+  }
+
+  table th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    padding: 4px 6px;
+    border: 1px solid #cbd5e1;
+  }
+
+  table td {
+    padding: 3.5px 6px;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    vertical-align: middle;
+  }
+
+  table tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 7px 9px;
+  }
+
+  .card-header {
+    font-weight: 700;
+    font-size: 10.5px;
+    color: #0f172a;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 2px;
+  }
+
+  ul, ol {
+    margin-left: 17px;
+    margin-bottom: 6px;
+    color: #334155;
+  }
+
+  li {
+    margin-bottom: 2px;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: #94a3b8;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 1.5px 5px;
+    border-radius: 3px;
+    font-size: 8.8px;
+    font-weight: 700;
+  }
+  .status-high { background: #fee2e2; color: #b91c1c; }
+  .status-medium { background: #fef3c7; color: #b45309; }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-title">
+      <h1>Innspark Solutions | Technical Audit</h1>
+      <p>Network Switch Inventory & Firmware Lifecycle Assessment Report</p>
+    </div>
+    <div class="badge-meta">
+      <div><strong>Document ID:</strong> INN-DEL-SW-AUDIT-2026</div>
+      <div><strong>Audit Date:</strong> 07 November 2026</div>
+      <div><strong>Methodology:</strong> Multi-Threaded TCP/HTTP (No Nmap)</div>
+      <div><strong>Auditor:</strong> Nishu Saini (IT & Network Support)</div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="section">
+    <div class="section-title">
+      1. Executive Summary & Audit Methodology
+      <span class="tag">Scope</span>
+    </div>
+    <p>
+      An audit was conducted across the Delhi office networks (<code>192.168.28.0/23</code> and <code>10.40.108.0/22</code>) to identify all active switch appliances, extract hardware serial numbers, and evaluate installed firmware against official HPE Aruba Networking releases.
+    </p>
+    <div class="info-callout">
+      <strong>Zero-Nmap Discovery:</strong> The scan was executed using a multi-threaded Python socket probe testing TCP ports (80, 443, 22, 23, 161) followed by HTTP banner interrogation of the embedded GoAhead web server to safely extract <code>sysDescr</code>, hardware SKUs, and build IDs without generating intrusive port scans.
+    </div>
+  </div>
+
+  <!-- SWITCH INVENTORY & FIRMWARE COMPARISON TABLE -->
+  <div class="section">
+    <div class="section-title">
+      2. Switch Inventory & Firmware Upgrade Matrix
+      <span class="tag">Current State vs Latest</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Switch Role / Name</th>
+          <th>Management IP</th>
+          <th>Hardware Model & SKU</th>
+          <th>Serial Number</th>
+          <th>Current Firmware</th>
+          <th>Latest Firmware</th>
+          <th>Recommendation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>HPE Core Distribution Switch</strong></td>
+          <td><code>192.168.29.5</code></td>
+          <td>Aruba Instant On 1830 48G (JL814A)</td>
+          <td><code>VN20KYF0NR</code></td>
+          <td><code>InstantOn_1830_2.5.0.0 (48)</code></td>
+          <td><code>InstantOn_1830_3.4.0.6</code></td>
+          <td><span class="status-badge status-high">High Priority (Major Jump)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Distribution-Switch1</strong></td>
+          <td><code>10.40.108.11</code></td>
+          <td>HPE Instant On 1930 48p PoE+ (JL686B)</td>
+          <td><code>TW5ALNY01W</code></td>
+          <td><code>InstantOn_1930_3.3.0.0 (9)</code></td>
+          <td><code>InstantOn_1930_3.4.0.6</code></td>
+          <td><span class="status-badge status-medium">Update Available</span></td>
+        </tr>
+        <tr>
+          <td><strong>Distribution-Switch2</strong></td>
+          <td><code>10.40.108.12</code></td>
+          <td>HPE Instant On 1930 48p PoE+ (JL686B)</td>
+          <td><code>TW5ALNY00S</code></td>
+          <td><code>InstantOn_1930_3.3.0.0 (9)</code></td>
+          <td><code>InstantOn_1930_3.4.0.6</code></td>
+          <td><span class="status-badge status-medium">Update Available</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DEEP DIVE DEVICE PROFILES -->
+  <div class="section">
+    <div class="section-title">
+      3. Deep-Dive Switch Hardware & Software Profiles
+      <span class="tag">Device Details</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-header">Switch 1: HPE Core Distribution</div>
+        <p><strong>IP:</strong> <code>192.168.29.5</code> (Ports: 80, 443)</p>
+        <p><strong>Model:</strong> Aruba 1830 48G 4SFP</p>
+        <p><strong>SKU:</strong> <code>JL814A</code> | <strong>MAC:</strong> <code>a4:0e:75:4a:0d:40</code></p>
+        <p><strong>Serial:</strong> <code>VN20KYF0NR</code></p>
+        <p><strong>Current OS:</strong> Linux 4.4.120 | U-Boot 2013.01</p>
+        <p><strong>Firmware:</strong> <code>InstantOn_1830_2.5.0.0 (48)</code></p>
+        <p><strong>Assessment:</strong> Legacy 2.5 branch. Upgrading to 3.4 is strongly recommended to resolve GoAhead web vulnerabilities and improve link stability.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Switch 2: Distribution-Switch1</div>
+        <p><strong>IP:</strong> <code>10.40.108.11</code> (Ports: 80, 443)</p>
+        <p><strong>Model:</strong> HPE Instant On 1930 48p PoE+ 370W</p>
+        <p><strong>SKU:</strong> <code>JL686B</code> (Hardware Rev B)</p>
+        <p><strong>Serial:</strong> <code>TW5ALNY01W</code></p>
+        <p><strong>Role:</strong> Core Distribution Switch 1</p>
+        <p><strong>Firmware:</strong> <code>InstantOn_1930_3.3.0.0 (9)</code></p>
+        <p><strong>Assessment:</strong> Stable on 3.3.0. Version 3.4.0.6 introduces ALG controls, bulk PoE port cycling, and offline local UI resilience.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Switch 3: Distribution-Switch2</div>
+        <p><strong>IP:</strong> <code>10.40.108.12</code> (Ports: 80, 443)</p>
+        <p><strong>Model:</strong> HPE Instant On 1930 48p PoE+ 370W</p>
+        <p><strong>SKU:</strong> <code>JL686B</code> (Hardware Rev B)</p>
+        <p><strong>Serial:</strong> <code>TW5ALNY00S</code></p>
+        <p><strong>Role:</strong> Core Distribution Switch 2</p>
+        <p><strong>Firmware:</strong> <code>InstantOn_1930_3.3.0.0 (9)</code></p>
+        <p><strong>Assessment:</strong> Redundant peer to Switch 1. Upgrades should be performed in sequence to maintain zero downtime on the core cluster.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- KEY ENHANCEMENTS IN VERSION 3.4.0 -->
+  <div class="section">
+    <div class="section-title">
+      4. Key Feature Enhancements & CVE Fixes in Version 3.4.0.6
+      <span class="tag">Release Notes</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">A. Traffic & Security Enhancements</div>
+        <ul>
+          <li><strong>Application Layer Gateway (ALG) Controls:</strong> Granular handling and inspection control parameters for SIP, RTSP, FTP, TFTP, and H.323.</li>
+          <li><strong>Application Classification Engine:</strong> Enhanced traffic categorization accuracy across internal and external streams.</li>
+          <li><strong>Web Server Vulnerability Patches:</strong> Security fixes addressing embedded GoAhead HTTP server and Linux kernel modules.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">B. Hardware & Operational Management</div>
+        <ul>
+          <li><strong>Bulk PoE Power-Cycling:</strong> Direct GUI option to bulk power-cycle PoE clients (Access Points, IP Phones) without rebooting the switch.</li>
+          <li><strong>Offline Local Modifications:</strong> Ability to edit select local management settings even when the switch loses cloud line-of-sight.</li>
+          <li><strong>Hardware Stability:</strong> General maintenance bug fixes inherited from legacy 2.5 and 3.3 branches.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPGRADE PROCEDURE & BEST PRACTICES -->
+  <div class="section">
+    <div class="section-title">
+      5. Step-by-Step Firmware Upgrade Procedure
+      <span class="tag">Best Practices</span>
+    </div>
+    <div class="warning-callout">
+      <strong>Power Precaution:</strong> Never interrupt power or disconnect switch uplinks during the firmware flashing process. Flashing takes approximately 3 to 5 minutes per device. Schedule switch reboots during non-business hours.
+    </div>
+    <ol>
+      <li><strong>Configuration Backup:</strong> Log into switch Web GUI &rarr; Navigate to <strong>Maintenance &rarr; Backup and Update &rarr; Save Configuration to HTTP</strong>. Download the current running config file.</li>
+      <li><strong>Obtain Firmware Packages:</strong> Download official images from the HPE Aruba Instant On portal:
+        <ul>
+          <li>For Aruba 1830 (JL814A): <code>InstantOn_1830_3.4.0.6.zip</code> (Extract <code>.swi</code> image)</li>
+          <li>For HPE 1930 (JL686B): <code>InstantOn_1930_3.4.0.6.zip</code> (Extract <code>.swi</code> image)</li>
+        </ul>
+      </li>
+      <li><strong>Firmware Upload:</strong> Navigate to <strong>Maintenance &rarr; Backup and Update &rarr; Update Code via HTTP</strong> &rarr; Select the extracted <code>.swi</code> image and click <strong>Apply</strong>.</li>
+      <li><strong>Boot Image Activation & Reboot:</strong> Designate the newly written flash partition as the active boot image and execute a system restart during off-hours window.</li>
+      <li><strong>Post-Reboot Verification:</strong> Confirm Web GUI displays <code>InstantOn_1830_3.4.0.6</code> / <code>InstantOn_1930_3.4.0.6</code> and verify port link status.</li>
+    </ol>
+  </div>
+
+
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>Innspark Solutions Private Limited | Confidential - Internal Network Audit</div>
+    <div>Document: INN-DEL-SW-AUDIT-2026 | Switch Inventory & Firmware Report | Page 2 of 2</div>
+  </div>
+
+</body>
+</html>

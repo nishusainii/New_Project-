@@ -1,0 +1,50 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 19/10/2026
+Login Time: 09:07 AM
+Logout Time: 06:00 PM 
+Lunch Break: 01:40 PM to 02:10PM
+
+Today's Work Summary
+
+
+1.OPNsense Architecture Audit, OS Verification & pfSense Comparison
+
+Underlying OS Verification:
+-Assisted with terminal analysis on active OPNsense instance (root@OPNsense).
+-Interpreted uname -a and freebsd-version -ku outputs, confirming underlying system is FreeBSD 14.3-RELEASE-p10 (amd64, SMP).
+-Clarified why Linux-specific /etc/os-release was absent and provided native BSD inspection tools (opnsense-version -a).
+-Web GUI Access & Troubleshooting SOP: Documented interface IP discovery (ifconfig | grep "inet "), default credential authentication (root / opnsense), SSL certificate handling, and lighttpd web server service recovery.
+-OPNsense vs. pfSense Comparative Analysis: Compiled a structured technical comparison covering licensing (pure open-source vs. pfSense -Plus commercialization), modern MVC Python/Phalcon codebases vs. legacy procedural PHP, Zenarmor Layer-7 Next-Gen Firewall (NGFW) integration, and predictable bi-annual rele
+
+2. Palo Alto Firewall Architecture & Initial Setup Training
+
+Interface Deployment Modes:
+- Analyzed the 4 primary data-plane operating modes: TAP Mode (passive SPAN monitoring without packet dropping), Virtual Wire / V-Wire (transparent inline Layer-2 bump-in-the-wire without IP/MAC redesign), Layer 2 (switching/bridging), and Layer 3 (routed mode with IP termination, NAT, and VPNs).
+- Reviewed dedicated hardware clustering ports (HA1 control/heartbeat, HA2 session sync) and out-of-band management (MGT).
+
+Out-of-Band Management & Initial Provisioning:
+- Studied factory-default provisioning: serial console parameters (9600-8-N-1), default management IP (192.168.1.1/24), and default credentials (admin/admin).
+- Reviewed operational mode (>) versus configuration mode (#), Candidate vs. Running configuration states, and two-stage validation via the commit command.
+- Executed CLI management network commands (set deviceconfig system ...) and completed initial Web GUI onboarding with mandatory credential resets.
+
+Security Zone Architecture & Traffic Isolation:
+- Analyzed Palo Alto's zone-based stateful inspection model: default Intra-Zone allow vs. default Inter-Zone deny.
+- Defined perimeter boundaries including Trust (Internal LAN), Untrust (Public WAN/Internet), and DMZ zones.
+
+Interface & Virtual Router (VR) Configuration:
+- Configured Layer 3 data interfaces (ethernet1/1 WAN, ethernet1/2 LAN) and assigned them to their respective security zones.
+- Created and bound an Interface Management Profile (enabling ICMP echo) so network endpoints can ping their gateway interfaces.
+- Configured the default Virtual Router (VR) and created a static default route (0.0.0.0/0 via ethernet1/1 pointing to the next-hop ISP gateway).
+
+Security Policy & Source NAT Implementation:
+- Defined stateful egress security policies (Trust-to-Untrust-Allow) matching source/destination zones, App-ID, and services.
+- Configured Dynamic IP and Port (DIPP / PAT) Source NAT on ethernet1/1 to allow private subnets to share the public egress IP.
+- Validated live traffic flow and verified session states using the Monitor -> Traffic Logs panel.
+
+3. Delhi Office Network Infrastructure Audit & VLAN Remediation Through a technical knowledge-transfer session with Yash, conducted a comprehensive review of the Delhi office network infrastructure. Identified and validated the Aruba switch as the primary Core Switch. Inspected PoE switch performance and audited connected endpoint utilization, documenting the active IP surveillance cameras and wireless Access Points (APs). Furthermore, reviewed the network architecture under Yash's guidance. 
+
+
+
+

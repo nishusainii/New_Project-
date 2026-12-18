@@ -1,0 +1,81 @@
+#,IP Address,Assigned User / Employee Name,MAC Address,Vendor / Manufacturer,Classification,Hostname / DNS Record,Subnet Pool,Role / Notes,Status
+1,192.168.28.25,Bishal Ji(Windows Laptop),08:f9:7e:2a:05:99,Intel / AzureWave / Foxconn,User Laptop / Workstation,-,Client Pool (DHCP),Bishal Ji(Windows Laptop) Workstation,Online / Active
+2,192.168.28.29,Gurjot Singh,64:49:7d:8c:a1:2c,Intel Corporate,User Laptop / Workstation,-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+3,192.168.28.43,Nishu Saini,d4:ab:61:e9:2a:0a,Intel Corporate,User Laptop / Workstation,CISAI-0495,Client Pool (DHCP),Nishu Saini Workstation (CISAI-0495),Online / Active
+4,192.168.28.50,Aakriti Maurya,3c:21:9c:69:8c:3c,Intel / AzureWave / Foxconn,User Laptop / Workstation,-,Client Pool (DHCP),Aakriti Maurya Workstation,Online / Active
+5,192.168.28.58,Gurjot Singh (Java),08:f9:7e:f8:d7:13,Foxconn / Cloud Network Tech,User Laptop (Wi-Fi),-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+6,192.168.28.66,Abhijith NP,8c:f8:c5:66:8d:7f,Intel Corporate,User Laptop / Workstation,-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+7,192.168.28.75,Revathy Ajay,28:6b:35:09:47:c3,Intel Corporate,User Laptop / Workstation,-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+8,192.168.28.77,Gopi Krishnan(Windows),cc:15:31:e5:d6:48,Intel Corporate,User Laptop / Workstation,-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+9,192.168.28.85,Swathy S Nair,d8:b3:2f:bc:ca:0b,Foxconn / Cloud Network Tech,User Laptop (Wi-Fi),-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+10,192.168.28.89,Bhairudan Pareek,3c:ef:a5:05:ab:8d,Intel / AzureWave / Foxconn,User Laptop / Workstation,-,Client Pool (DHCP),Bhairudan Pareek Workstation,Online / Active
+11,192.168.28.91,Rohit Singh,e2:f0:62:b6:7b:79,Intel / AzureWave / Foxconn,User Laptop / Workstation,-,Client Pool (DHCP),Rohit Singh Workstation,Online / Active
+12,192.168.28.98,Vineeth Kumar,68:3e:26:f1:5b:ee,Intel Corporate,User Laptop / Workstation,-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+13,192.168.28.99,Vipin's PC,90:de:80:2d:db:2b,Shenzhen Century Xinyang,User Wi-Fi Adapter,-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+14,192.168.28.104,Karthik Ravada,08:f9:7e:29:fc:99,Foxconn / Cloud Network Tech,User Laptop (Wi-Fi),-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+15,192.168.28.105,Ayushi Wadhwa,08:f9:7e:2a:05:2b,Foxconn / Cloud Network Tech,User Laptop (Wi-Fi),-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+16,192.168.28.155,CanOn Printer,14:d4:24:fc:77:e3,AzureWave Technology Inc.,User Laptop (Wi-Fi),-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+17,192.168.28.161,Jyoti Singh,28:a0:6b:c8:40:fb,Intel / AzureWave / Foxconn,User Laptop / Workstation,-,Client Pool (DHCP),Jyoti Singh Workstation,Online / Active
+18,192.168.28.165,Sumit Mishra,d8:b3:2f:bd:5e:75,Foxconn / Cloud Network Tech,User Laptop (Wi-Fi),-,Client Pool (DHCP),Sumit Mishra Laptop,Online / Active
+19,192.168.28.170,Deepak Gupta,24:eb:16:d7:ec:90,Intel / AzureWave / Foxconn,User Laptop / Workstation,-,Client Pool (DHCP),Deepak Gupta Workstation,Online / Active
+20,192.168.28.173,Deepak L,1a:31:18:5d:64:f2,Intel / AzureWave / Foxconn,User Laptop / Workstation,-,Client Pool (DHCP),Deepak L Workstation,Online / Active
+21,192.168.28.189,Harsh vardhan Verma,3c:ef:a5:05:ab:a5,Intel / AzureWave / Foxconn,User Laptop / Workstation,-,Client Pool (DHCP),Harsh vardhan Verma Workstation,Online / Active
+22,192.168.28.202,Internal Virtual Server (Proxmox VM),bc:24:11:ff:25:ec,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Client Pool (DHCP),Internal Virtual Server / Service,Online / Active
+23,192.168.28.204,anish_K,bc:24:11:41:57:f7,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Client Pool (DHCP),Internal Virtual Server / Service,Online / Active
+24,192.168.28.205,VDI,bc:24:11:52:29:03,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Client Pool (DHCP),Internal Virtual Server / Service,Online / Active
+25,192.168.28.206,VDI,bc:24:11:48:03:22,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Client Pool (DHCP),Internal Virtual Server / Service,Online / Active
+26,192.168.28.207,VDI,bc:24:11:9c:7f:6d,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Client Pool (DHCP),Internal Virtual Server / Service,Online / Active
+27,192.168.28.208,VDI,bc:24:11:e1:cc:d8,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Client Pool (DHCP),Internal Virtual Server / Service,Online / Active
+28,192.168.28.218,Abhijith NP (Windows common laptop IP),4c:d5:77:76:77:7f,Chongqing Fugui / Foxconn,User Laptop / PC,-,Client Pool (DHCP),Connected User Endpoint,Online / Active
+29,192.168.29.1,PA Firewall DFGW (Default Gateway),c8:29:c8:4c:af:11,Palo Alto Networks,Network Gateway Appliance,gateway.defcon.internal,Server / Static Pool,Palo Alto Networks Default Gateway Router,Online / Active
+30,192.168.29.2,Palo Alto Next-Gen Firewall,8c:36:7a:02:56:8d,Palo Alto Networks,Security Firewall Appliance,firewall.defcon.internal,Server / Static Pool,Palo Alto PA-Series Firewall Appliance,Online / Active
+31,192.168.29.5,HPE Core Distribution Switch,a4:0e:75:4a:0d:40,Hewlett Packard Enterprise,Network Switch Appliance,-,Server / Static Pool,HPE Office Core Switch,Online / Active
+32,192.168.29.6,VM 110: wireguard-server,bc:24:11:05:30:34,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,WireGuard VPN Gateway,Online / Active
+33,192.168.29.7,Node: pve-vdi (Proxmox VE),74:56:3c:d6:1b:c5,"GIGA-BYTE TECHNOLOGY CO., LTD.",Physical Server (Cluster Hypervisor),pve-vdi.defcon.internal,Server / Static Pool,PVE-VDI Proxmox Hypervisor Node,Online / Active
+34,192.168.29.10,VM 109: pihole.dlinnspark.local,bc:24:11:84:ab:62,Proxmox Server Solutions GmbH,LXC Container (Proxmox Survivor),pihole.defcon.internal,Server / Static Pool,Pi-hole Ad-blocker & DNS,Online / Active
+35,192.168.29.17,VDI agent-server,bc:24:11:2a:83:19,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+36,192.168.29.18,RFID DEVICES FIRSTFLOOR,de:ad:be:ef:1d:12,Virtual / Lab Interface,Virtual / Lab Interface,-,Server / Static Pool,,Online / Active
+37,192.168.29.22,RFID DEVICES BASEMENT,de:ad:be:ef:1d:16,Virtual / Lab Interface,Virtual / Lab Interface,-,Server / Static Pool,,Online / Active
+38,192.168.29.25,RFID Device OffSec Room,de:ad:be:ef:1d:19,Virtual / Lab Interface,Virtual / Lab Interface,-,Server / Static Pool,,Online / Active
+39,192.168.29.26,RFID Device  Confrence 0th Floor,de:ad:be:ef:1d:1a,Virtual / Lab Interface,Virtual / Lab Interface,-,Server / Static Pool,,Online / Active
+40,192.168.29.37,VM 111: oplc-prod,bc:24:11:29:57:d8,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,OPLC Production Server,Online / Active
+41,192.168.29.56,Sushant(d$@-DR),a8:3c:a5:40:c1:e3,Dell Inc.,User Desktop / Workstation,-,Server / Static Pool,Connected User Endpoint,Online / Active
+42,192.168.29.57,Sushant(M1),c8:4b:d6:f1:6e:e4,Dell Inc.,User Desktop / Workstation,-,Server / Static Pool,Connected User Endpoint,Online / Active
+43,192.168.29.66,VM 105: defcon-p2p-endpoint-a1,bc:24:11:0b:be:89,Proxmox Server Solutions GmbH,LXC Container (Proxmox Survivor),-,Server / Static Pool,DEFCON P2P Endpoint A1,Online / Active
+44,192.168.29.67,Anirudh TP (Netbird Peer),bc:24:11:ef:e3:3f,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+45,192.168.29.77,Vishnu PA(Temp. Use),bc:24:11:ba:a2:88,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+46,192.168.29.98,VM 107: scavenger-defcon,bc:24:11:2d:e0:6f,Proxmox Server Solutions GmbH,LXC Container (Proxmox Survivor),-,Server / Static Pool,Scavenger DEFCON Node,Online / Active
+47,192.168.29.102,Node: survivor (Proxmox VE),10:ff:e0:a4:e4:ba,"GIGA-BYTE TECHNOLOGY CO., LTD.",Physical Server (Cluster Hypervisor),survivor.defcon.internal,Server / Static Pool,Survivor Primary Proxmox Node,Online / Active
+48,192.168.29.103,Anirudh TP (yotta-jumpserver),c0:74:ad:c2:f3:a0,"Grandstream Networks, Inc.",VoIP Telephony / Wireless AP,-,Server / Static Pool,,Online / Active
+49,192.168.29.104,Grandstream VoIP Phone / AP,ec:74:d7:03:1c:74,"Grandstream Networks, Inc.",Telephony / Wireless AP,-,Server / Static Pool,Grandstream Networks Hardware,Online / Active
+50,192.168.29.105,Grandstream VoIP Phone / AP,c0:74:ad:bc:92:40,"Grandstream Networks, Inc.",Telephony / Wireless AP,-,Server / Static Pool,Grandstream Networks Hardware,Online / Active
+51,192.168.29.111,Node: pve-node3 (Gigabyte),d8:5e:d3:69:3d:02,"GIGA-BYTE TECHNOLOGY CO., LTD.",Physical Server (Cluster Hypervisor),-,Server / Static Pool,Proxmox Cluster Compute Node,Online / Active
+52,192.168.29.115,VM 121: win11-pro-agent,bc:24:11:69:33:de,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,Windows 11 Pro Agent,Online / Active
+53,192.168.29.116,VM 122: vms-v2,bc:24:11:d2:0e:a0,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,Video Management Server v2,Online / Active
+54,192.168.29.117,VM 123: ztna-peer,bc:24:11:4a:bf:40,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,ZTNA Peer Node,Online / Active
+55,192.168.29.118,VM 124: dhoodhan-dev,bc:24:11:94:08:c6,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,Dhoodhan Development Server,Online / Active
+56,192.168.29.124,Vipin Venu(VDI - Gucamole),bc:24:11:b4:41:22,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+57,192.168.29.129,Node: pve-node4 (Gigabyte),d8:5e:d3:a6:c8:90,"GIGA-BYTE TECHNOLOGY CO., LTD.",Physical Server (Cluster Hypervisor),-,Server / Static Pool,Proxmox Cluster Compute Node,Online / Active
+58,192.168.29.135,Sanjay Natekar,4c:5f:70:ac:48:a6,Intel Corporate,User Laptop / Workstation,-,Server / Static Pool,Connected User Endpoint,Online / Active
+59,192.168.29.137,VM 114: protean-remote-vpn,bc:24:11:2a:f7:ba,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,Protean Remote VPN,Online / Active
+60,192.168.29.140,VDI Backup server,bc:24:11:54:f1:c3,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+61,192.168.29.142,VM 113: yotta-jumpserver,bc:24:11:65:b9:41,Proxmox Server Solutions GmbH,LXC Container (Proxmox Survivor),-,Server / Static Pool,Yotta Jump Server,Online / Active
+62,192.168.29.143,VDI Spring Server,bc:24:11:99:a1:fa,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+63,192.168.29.147,VM 126: ubuntu24-dns (Knot DNS),bc:24:11:85:ab:4d,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),dns.defcon.internal,Server / Static Pool,Ubuntu 24.04 Knot DNS Server Master,Online / Active
+64,192.168.29.149,VM 115: nic-remote-vpn,bc:24:11:dd:1b:aa,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,NIC Remote VPN,Online / Active
+65,192.168.29.153,Vipin's Development VM,bc:24:11:c1:6b:a1,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+66,192.168.29.154,Vipin's windows VM,bc:24:11:5e:ea:2a,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+67,192.168.29.157,Internal Virtual Server (Proxmox VM),bc:24:11:20:23:bf,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+68,192.168.29.160,Node: pve-node5 (Gigabyte),d8:5e:d3:69:3d:01,"GIGA-BYTE TECHNOLOGY CO., LTD.",Physical Server (Cluster Hypervisor),-,Server / Static Pool,Proxmox Cluster Compute Node,Online / Active
+69,192.168.29.169,VM 117: ntp-server,bc:24:11:8c:ac:74,Proxmox Server Solutions GmbH,LXC Container (Proxmox Survivor),-,Server / Static Pool,NTP Time Server,Online / Active
+70,192.168.29.176,VM 116: radius-server,bc:24:11:00:07:ce,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,RADIUS Authentication Server,Online / Active
+71,192.168.29.178,VM 104: amritapuri-jumpserver,bc:24:11:46:2f:7f,Proxmox Server Solutions GmbH,LXC Container (Proxmox Survivor),-,Server / Static Pool,Amritapuri Jump Server,Online / Active
+72,192.168.29.192,VM 103: mod-jumpserver,bc:24:11:e1:f2:17,Proxmox Server Solutions GmbH,LXC Container (Proxmox Survivor),-,Server / Static Pool,MOD Jump Server,Online / Active
+73,192.168.29.194,Vipin's Testing,bc:24:11:8a:6f:6a,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+74,192.168.29.197,Shivam Namdev,8c:f8:c5:68:9c:3c,Intel / AzureWave / Foxconn,User Laptop / Workstation,-,Server / Static Pool,Shivam Namdev Workstation,Online / Active
+75,192.168.29.211,VM 100: remote-support-01,bc:24:11:d6:91:11,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,Remote Support 01,Online / Active
+76,192.168.29.212,VM 101: remote-support-02,bc:24:11:f2:9a:13,Proxmox Server Solutions GmbH,Virtual Machine (Proxmox Survivor),-,Server / Static Pool,Remote Support 02,Online / Active
+77,192.168.29.223,Internal Virtual Server (Proxmox VM),bc:24:11:ce:6c:30,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+78,192.168.29.226,Vipin's Audit VM,bc:24:11:9e:63:df,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+79,192.168.29.229,Vipin VDI-Git,bc:24:11:93:e8:f3,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active
+80,192.168.29.240,Internal Virtual Server (Proxmox VM),bc:24:11:92:d5:34,Proxmox Server Solutions GmbH,Virtual Machine / LXC Container,-,Server / Static Pool,Internal Virtual Server / Service,Online / Active

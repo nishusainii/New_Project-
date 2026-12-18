@@ -1,0 +1,18 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini  
+Date: 30/11/2026  
+Login Time: 9:11 AM
+Logout Time: : PM
+Lunch Break:1:25 PM To 1:45 PM
+
+Today's Work Summary
+
+1. Critical Memory & Swap Exhaustion Investigation (dlnode1):
+
+- Audited memory utilization across the cluster (pvesh get /cluster/resources --type node), free -h, qm list, and live KVM process RSS usage:
+- dlnode1: 95.3% RAM used (960.1 GiB / 1,007.4 GiB, 47.3 GiB free) with Swap 100% full (8.0 GiB / 8.0 GiB, 192 KiB free).
+- Identified ~2.38 TiB (~2,433 GiB) of allocated RAM across 29 running VMs on dlnode1, with the top 6 VMs (102, 105, 127, 183, 121, 149) actively consuming ~855 GiB RSS and VMs 175–178 + 119 holding ~1.05 TiB allocated.
+- Informed to Vishnu Pa Chetta and Gopi Chetta detailing node capacity and recommended VM rebalancing.
+
+2. 

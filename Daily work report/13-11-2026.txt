@@ -1,0 +1,41 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 13/11/2026
+Login Time: 09:45 AM
+Logout Time: 06:40 PM 
+Lunch Break: 12:45 PM to 01:00 PM
+
+Today's Work Summary
+
+1. DNS Server Management (192.168.29.147 - Knot DNS)
+
+- Server Audit: Logged into the DNS server via SSH, identified running services (Knot DNS on port 5353 and Knot Resolver on port 53), and inspected zone files in /var/lib/knot/zones/.
+- Configured itsupport.cisai.in:
+- Added itsupport IN A 10.31.5.171 to /var/lib/knot/zones/cisai.in.zone.
+- Updated SOA serial to 2026111301 and reloaded the zone.
+- Verified live DNS resolution (dig returned 10.31.5.171).
+Cleaned defcon.internal.zone:
+- Removed the temporary itsupport record from defcon.internal.zone.
+- Analyzed risks and, per request, removed application records (hrms, hr, erp, docs, vms-dl) so only core network infrastructure records remain.
+- Bumped SOA serial to 2026111303, reloaded the zone, and verified that .cisai.in applications resolve properly while .defcon.internal application records return NXDOMAIN.
+
+2. GLPI Asset Inventory Updates (Kolkata Inward Shipment):
+
+- Cataloged newly received hardware items transferred from the Kolkata location.
+- Verified physical assets against records and updated their status to "In Stock" in the GLPI inventory platform.
+
+3. Attended to a 3rd-floor support request on behalf of Mr. Satyanand Mishra regarding a Microsoft Office file upload failure in OneDrive. Troubleshot the sync client, resolved the upload cache stall, and confirmed successful cloud file synchronization.
+
+4. Enterprise Storage & Hardware Architecture Documentation:
+
+- Researched current enterprise RAID/HBA controllers (Broadcom MegaRAID 95xx/96xx, Dell PERC 11/12, HPE SR/MR, Lenovo, Microchip Adaptec).
+- Documented vendor CLI syntaxes for JBOD/pass-through configuration (storcli64, perccli64, ssacli, arcconf).
+
+
+5.SIEM Agent Installation
+- Laptop SIEM Agent Installation: Completed deployment and configuration of the SIEM agent on employee laptop.
+- Standard Operating Procedure (SOP): Authored a comprehensive technical SOP covering step-by-step deployment, onboarding, and troubleshooting for both Linux (Ubuntu/Debian).
+- Log Forwarding Configuration: Configured event and telemetry log forwarding directed to the OPLC Production Server (192.168.29.37) over standard Port 514/UDP.
+
+

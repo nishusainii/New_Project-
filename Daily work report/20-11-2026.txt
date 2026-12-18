@@ -1,0 +1,35 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 20/11/2026
+Login Time: 9:16AM
+Logout Time: 06:10 PM 
+Lunch Break: 12:40 PM to 01:00 PM
+
+ Today's Work Summary
+
+New Joinee IT Onboarding:
+-Successfully completed IT onboarding formalities for the new employee.
+-Allocated and provisioned IT assets including a new laptop, power adapter, and access card.
+
+Network & Wi-Fi Testing:
+- Coordinated with Anandhu to perform SSID testing for the Innspark-Staff Wi-Fi network for the IT Department, as instructed by Mr. Gopi Krishnan.
+- Prepared and allocated a LAN-enabled laptop for Wi-Fi access testing.
+- Configured remote access (RDP) and shared necessary credentials with the requester.
+- Supported network connectivity validation and testing readiness for the new Wi-Fi setup.
+- Resolved and closed Support Ticket #2026110334.
+
+Asset Tracking & Ticketing (GLPI):
+- Updated asset and hardware details for newlyand old assigned equipment in GLPI.
+- Resolved and closed Support Ticket #2026110322.
+
+Helpdesk & User Support:
+- Resolved a charging failure on a Dell laptop for Anang Chauhan (Amrita University) by providing and physically handing over a replacement USB-C charger.
+- Updated asset allocation and item records in the GLPI system.
+Verified resolution and closed Support Ticket #2026110337.
+
+Asset Documentation & HR Handover:
+- Cleared pending backlog of IT Asset Issue forms for previously allocated hardware.
+- Collected employee signatures on the asset handover forms and submitted all signed documents to the HR department for official records.
+
+- Discussed with HR regarding the preparation and dispatch of 10 laptops to the Faridabad facility for new trainees.

@@ -1,0 +1,48 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 31/10/2026
+Login Time: 09:15 AM
+Logout Time: 6:48 PM 
+Lunch Break: 01:35 PM to 01:55 PM
+
+Today Work Summary
+
+Knot DNS Server & Network Integration Update
+
+- Resolved Internal Domain Resolution Conflicts: Identified and eliminated operating system Multicast DNS (mDNS) collisions on Ubuntu/Linux clients by deprecating .local and migrating all internal infrastructure records to the standard .internal domain (defcon.internal).
+- Configured & Validated Enterprise Application Records:
+  - Configured forward authoritative resolution for internal enterprise portals: erp.cisai.in (10.31.5.59), hrms.cisai.in (10.31.6.164), docs.cisai.in (10.31.6.107), and vms-dl.caai.in / vms-dl.cisai.in (192.168.29.161).
+  - Created and mapped corresponding reverse DNS PTR records under 29.168.192.in-addr.arpa.
+- Hardened Recursive Resolver & Security Baseline: Removed obsolete zone files, configured trust_anchors.set_insecure for private internal zones in Knot Resolver (kresd), strengthened server access credentials with updated administrator authentication, and verified complete end-to-end DNS queries with zero timeouts.
+- Documented Architecture & SOP: Prepared comprehensive technical Standard Operating Procedures (SOPs) and client setup guides with complete query flow architecture diagrams, organized into the dedicated documentation repository.
+
+- Coordinated Central Network Change with Vishnu Pa: Submitted the central routing and request to Vishnu Pa on the core Palo Alto gateway (192.168.29.1 / 192.168.29.2):
+  - Static Route Requirement: Add destination subnet 10.31.4.0/22 (Mask: 255.255.252.0) via next-hop 192.168.29.178 (LAN/Trust) so that all  Wi-Fi users (192.168.28.0/23) can seamlessly reach ERP, HRMS, and Docs without requiring manual local routes on individual laptops.
+ - Set the primary DNS server pushed via  to the local Knot DNS resolver (192.168.29.147) for automatic internal name resolution office-wide.
+ Wait for Reply From Vishnu PA 
+
+
+ Proxmox Node dlnode6 Forensic Crash & Recovery Report
+
+- Target Node: dlnode6 (10.40.172.10, Node ID: 2) in cluster scaleinn-fbd.
+- Incident 1 (Oct 30 Early Morning Outage): dlnode6 suffered an ungraceful crash on October 30 at 01:07:34 AM IST after running for 3 hours and 40 minutes.
+- Midday Power-On (Oct 30): Verified from live Corosync cluster journals that dlnode6 was restarted on October 30 at 12:40:12 PM IST and operated for 8 hours and 48 minutes.
+- Incident 2 (Oct 30 Night Outage): Suffered another abrupt halt on October 30 at 21:28:53 IST (9:28 PM), dropping off the network with ARP entering an INCOMPLETE state.
+- Forensic Root Cause Identified: Both outages were triggered by an intense Layer-2 VXLAN broadcast storm from duplicate MAC ce:4f:62:a4:be:42, which caused pvestatd status update latency to spike to 19–27 seconds and starved kernel resources until a hardware watchdog lockup occurred.
+- Recovery & Exact Boot-Up Timestamp: dlnode6 was successfully powered back on today, October 31, 2026 at exactly 15:15:01 IST (3:15:01 PM), as verified by system boot telemetry (`uptime -s` and `who -b`).
+- Current Operational Uptime: Running continuously and stably for over 1 hour and 50 minutes without interruption.
+- Network & Reachability Status: Fully online with 0% ICMP packet loss (8.2 ms latency) and active Proxmox Web GUI/API daemon services on port 8006.
+- Live Post-Boot Storm Health Check:
+  - Rogue MAC ce:4f:62:a4:be:42 is completely absent from all VXLAN bridges.
+  - Zero dropped frame warnings or net_ratelimit suppression events recorded in the kernel.
+  - Interface migration frequency has returned to normal idle patterns, confirming the broadcast storm has ceased and the node is fully 
+  stable.
+
+
+
+  
+
+
+
+

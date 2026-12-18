@@ -1,0 +1,65 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 07/11/2026
+Login Time: 09:30 AM
+Logout Time: 4:40 PM 
+Lunch Break: 01:40 PM to 02:00 PM
+
+Today's Work Summary
+
+1. Non-Intrusive Network Switch Discovery & Audit :
+- Conducted an automated, non-intrusive network audit across the Delhi office subnets (192.168.28.0/23 and 10.40.108.0/22) without using the Nmap binary.
+- Utilized custom multi-threaded Python TCP socket and HTTP banner inspection against the embedded GoAhead web servers to safely identify network infrastructure.
+- Discovered 3 active physical enterprise switches running live on the network:
+  - Switch 1 (Office Core): HPE Core Distribution Switch on 192.168.29.5 (Aruba Instant On 1830 48G, SKU: JL814A, Serial: VN20KYF0NR, MAC: a4:0e:75:4a:0d:40).
+  - Switch 2 (Server Room): Distribution-Switch1 on 10.40.108.11 (HPE Instant On 1930 48p PoE+ 370W, SKU: JL686B, Serial: TW5ALNY01W).
+  - Switch 3 (Server Room): Distribution-Switch2 on 10.40.108.12 (HPE Instant On 1930 48p PoE+ 370W, SKU: JL686B, Serial: TW5ALNY00S).
+  
+
+2. Switch Firmware Lifecycle Assessment & Upgrade Analysis:
+- Evaluated installed switch firmware versions against the latest HPE Aruba Networking production releases:
+  - Aruba 1830 Core Switch (192.168.29.5): Currently running legacy InstantOn_1830_2.5.0.0 (Build 48, Linux 4.4.120). Upgrade recommended to InstantOn_1830_3.4.0.6.
+  - HPE 1930 Distribution Switches (10.40.108.11 & .12): Currently running InstantOn_1930_3.3.0.0 (Build 9). Upgrade available to InstantOn_1930_3.4.0.6.
+- Analyzed key technical enhancements in firmware version 3.4.0.6:
+  - Granular Application Layer Gateway (ALG) controls for SIP, RTSP, FTP, TFTP, and H.323.
+  - Bulk PoE client power-cycling options for Access Points and IP phones without requiring full switch reboots.
+  - Security and CVE patches resolving vulnerabilities in the embedded GoAhead web server and Linux kernel modules.
+  - Enhanced application traffic classification and improved local offline Web GUI resilience.
+
+3. Official Documentation & Audit Deliverables:
+- Created the master CSV inventory spreadsheet: Innspark_Switch_Inventory_Firmware_Audit_Report.csv.
+- Authored the technical audit documentation: Innspark_Switch_Firmware_Audit_Report.md.
+- Compiled an executive 2-page PDF document: Innspark_Switch_Firmware_Audit_Report.pdf (formatted without browser header/footer URLs and clean technical sections).
+- Synchronized all audit deliverables across the active project folders (Knots DNS Server and Delhi Office Network).
+
+4. Firmware Procurement, Extraction & Integrity Verification:
+- Procured official software archives directly from the HPE Networking Support Portal:
+  - InstantOn_1830_3.4.0.6.zip (36 MB)
+  - InstantOn_1930_3.4.0.6.zip (36 MB)
+- Tested archive integrity with zero decompression errors.
+- Extracted ready-to-flash software image files:
+  - InstantOn_1830_3.4.0.6.swi (37.3 MB | SHA-256: 206e0a0a5f5bc3992b4da7dedda115f8a706c42dc7a0ed2068fb11e40d726e58).
+  - InstantOn_1930_3.4.0.6.swi (37.9 MB | SHA-256: a25315c91d3ddfc5932b2daa7ed5608286078679034e587c3e57931c8c1264bc).
+- Staged all firmware images in local project directories ready for scheduled maintenance flashing via switch Web GUI.
+
+5. Cross-Branch Coordination (Faridabad Location):
+- Coordinated communication on behalf of Akshay Subi to request switch inventory, firmware versions, and upgrade readiness from Abhishek D for the Faridabad (AIMS FBD) site switches .
+
+
+6. Apple Hardware & Activation Lock Diagnostics (MacBook Air):
+
+-Investigated setup and sign-in failure on a company MacBook Air (Serial: GQ21M9TH43, Model: MDHE4HN/A, Firmware: 20457.41.3) throwing "Verification Failed: An unknown error occurred".
+-Diagnosed the root cause: The corporate administrator Apple ID (itadmin@innspark.in) has been locked and disabled on Apple's servers ("This account is locked and cannot be used" on iforgot.apple.com).
+Formulated an escalation action plan
+
+
+
+
+
+
+
+
+
+
+

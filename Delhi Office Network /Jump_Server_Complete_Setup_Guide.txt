@@ -1,0 +1,411 @@
+================================================================================
+INNSPARK SOLUTIONS - DELHI OFFICE NETWORK
+ENTERPRISE JUMP SERVER (BASTION HOST) - COMPLETE END-TO-END IMPLEMENTATION GUIDE
+================================================================================
+Document Version  : 1.0
+Target Platform   : Ubuntu 22.04 / 24.04 LTS (Proxmox VE VM)
+Network Subnets   : Office Clients (192.168.28.0/23) | Server VLAN (192.168.29.0/24)
+Jump Server IP    : 192.168.29.180 (Static Example)
+Firewall Gateway  : 192.168.29.2 (Palo Alto PA-440)
+================================================================================
+
+TABLE OF CONTENTS:
+--------------------------------------------------------------------------------
+1. NETWORK ARCHITECTURE & DESIGN
+2. SERVER-SIDE SETUP (STEP-BY-STEP COMMANDS)
+   2.1 Static IP & DNS Configuration (Netplan)
+   2.2 System Update & Security Tools Installation
+   2.3 Dedicated User Creation & SSH Directory
+   2.4 Google Authenticator (MFA / 2FA) Setup
+   2.5 OpenSSH Daemon Hardening & PAM Integration
+   2.6 Local Firewall (UFW) & Brute-Force Defense (Fail2ban)
+   2.7 Centralized Audit Trail & OPLC Log Forwarding (514/UDP)
+   2.8 Generating Outbound Jump Keys on the Server
+3. TARGET SERVER CONFIGURATION (PROXMOX & INTERNAL VMS)
+   3.1 Authorizing Jump Server Key on Target Machines
+   3.2 Locking Down SSH to Allow Only Jump Server IP
+4. CLIENT-SIDE SETUP (ENGINEER LAPTOPS)
+   4.1 Linux / macOS Client Configuration (SSH Keys & ProxyJump)
+   4.2 Windows Client Configuration (PowerShell & SSH Config)
+   4.3 File Transfers Through Jump Server (SCP & RSYNC)
+5. PALO ALTO FIREWALL PERIMETER ENFORCEMENT
+6. VERIFICATION, AUDITING & TROUBLESHOOTING RUNBOOK
+================================================================================
+
+
+================================================================================
+1. NETWORK ARCHITECTURE & DESIGN
+================================================================================
+Without Jump Server (INSECURE):
+  Engineer Laptop (192.168.28.x) ──> Directly connects to Production Nodes & Proxmox
+
+With Hardened Jump Server (SECURE / PRODUCTION):
+  Engineer Laptop (192.168.28.x)
+        │
+        ▼ (SSH Key + 2FA Google Authenticator)
+  [ 🔒 JUMP SERVER: 192.168.29.180 ]
+        │
+        ▼ (Internal Dedicated SSH Key)
+  [ Restricted Targets: Proxmox (192.168.29.102), VDI (192.168.29.7), DBs, VMs ]
+
+* Firewall Rule: Blocks direct port 22/3389 from 192.168.28.0/23 to 192.168.29.0/24,
+  EXCEPT from Jump Server IP (192.168.29.180).
+
+
+================================================================================
+2. SERVER-SIDE SETUP (EXECUTE ON JUMP SERVER VM)
+================================================================================
+
+--------------------------------------------------------------------------------
+2.1 Static IP & DNS Configuration (Netplan)
+--------------------------------------------------------------------------------
+Open Netplan configuration:
+$ sudo nano /etc/netplan/01-netcfg.yaml
+
+Paste configuration (adjust interface name if not eth0/ens18):
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens18:
+      dhcp4: no
+      addresses:
+        - 192.168.29.180/23
+      routes:
+        - to: default
+          via: 192.168.29.2
+      nameservers:
+        addresses:
+          - 192.168.29.10
+          - 192.168.29.147
+          - 1.1.1.1
+
+Apply netplan:
+$ sudo chmod 600 /etc/netplan/01-netcfg.yaml
+$ sudo netplan apply
+$ ip addr show ens18
+
+--------------------------------------------------------------------------------
+2.2 System Update & Security Tools Installation
+--------------------------------------------------------------------------------
+$ sudo apt update && sudo apt upgrade -y
+$ sudo apt install -y ufw fail2ban libpam-google-authenticator auditd rsyslog curl git htop
+
+--------------------------------------------------------------------------------
+2.3 Dedicated User Creation & SSH Directory
+--------------------------------------------------------------------------------
+Create administrator/engineer user (e.g., jumpadmin):
+$ sudo adduser --gecos "" jumpadmin
+$ sudo usermod -aG sudo jumpadmin
+
+Setup SSH directory for the user:
+$ sudo -u jumpadmin mkdir -p /home/jumpadmin/.ssh
+$ sudo -u jumpadmin chmod 700 /home/jumpadmin/.ssh
+$ sudo -u jumpadmin touch /home/jumpadmin/.ssh/authorized_keys
+$ sudo -u jumpadmin chmod 600 /home/jumpadmin/.ssh/authorized_keys
+
+--------------------------------------------------------------------------------
+2.4 Google Authenticator (MFA / 2FA) Setup
+--------------------------------------------------------------------------------
+Switch to the user account:
+$ sudo -u jumpadmin -i
+
+Run setup:
+$ google-authenticator
+
+Answer the interactive prompts:
+  - Do you want authentication tokens to be time-based? -> y
+  - [SCAN THE QR CODE DISPLAYED ON SCREEN USING GOOGLE/MICROSOFT AUTHENTICATOR APP]
+  - [SAVE EMERGENCY RECOVERY SCRATCH CODES IN A SECURE VAULT]
+  - Do you want me to update your "~/.google_authenticator" file? -> y
+  - Do you want to disallow multiple uses of the same authentication token? -> y
+  - Increase time skew window from 1.5 to 4 minutes? -> n
+  - Enable rate-limiting (3 logins per 30 seconds)? -> y
+
+Exit back to root/sudo user:
+$ exit
+
+--------------------------------------------------------------------------------
+2.5 OpenSSH Daemon Hardening & PAM Integration
+--------------------------------------------------------------------------------
+Step A: Configure PAM
+$ sudo nano /etc/pam.d/sshd
+
+1. Add this line at the top or immediately after '@include common-auth':
+auth required pam_google_authenticator.so nullok
+
+2. If you want SSH KEY + 2FA ONLY (no password prompt):
+Comment out standard common-auth:
+# @include common-auth
+
+Step B: Configure sshd_config
+$ sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+$ sudo nano /etc/ssh/sshd_config
+
+Set or update the following parameters:
+--------------------------------------------------------------------------------
+Port 22
+Protocol 2
+PermitRootLogin no
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+PasswordAuthentication no
+PermitEmptyPasswords no
+KbdInteractiveAuthentication yes
+UsePAM yes
+AuthenticationMethods publickey,keyboard-interactive
+ClientAliveInterval 300
+ClientAliveCountMax 2
+MaxAuthTries 3
+X11Forwarding no
+AllowAgentForwarding yes
+AllowTcpForwarding yes
+Banner /etc/issue.net
+--------------------------------------------------------------------------------
+
+Create security login banner:
+$ sudo bash -c 'cat << "EOF" > /etc/issue.net
+*****************************************************************************
+* WARNING: INNSPARK AUTHORIZED ACCESS ONLY. ALL SESSIONS ARE AUDITED & LOGGED.
+* UNLAWFUL ACCESS WILL BE PROSECUTED UNDER APPLICABLE CYBERSECURITY LAWS.   *
+*****************************************************************************
+EOF'
+
+Test SSH configuration syntax:
+$ sudo sshd -t
+
+Restart SSH daemon:
+$ sudo systemctl restart ssh || sudo systemctl restart sshd
+
+--------------------------------------------------------------------------------
+2.6 Local Firewall (UFW) & Brute-Force Defense (Fail2ban)
+--------------------------------------------------------------------------------
+Configure UFW:
+$ sudo ufw default deny incoming
+$ sudo ufw default allow outgoing
+$ sudo ufw allow from 192.168.28.0/23 to any port 22 proto tcp comment 'SSH from Office Subnet'
+$ sudo ufw allow from 192.168.29.0/24 to any port 22 proto tcp comment 'SSH from Server Subnet'
+$ sudo ufw enable
+$ sudo ufw status verbose
+
+Configure Fail2ban for SSH jail:
+$ sudo bash -c 'cat << "EOF" > /etc/fail2ban/jail.local
+[sshd]
+enabled = true
+port = 22
+filter = sshd
+logpath = /var/log/auth.log
+maxretry = 3
+findtime = 600
+bantime = 3600
+ignoreip = 127.0.0.1/8 192.168.29.2
+EOF'
+
+$ sudo systemctl enable --now fail2ban
+$ sudo fail2ban-client status sshd
+
+--------------------------------------------------------------------------------
+2.7 Centralized Audit Trail & OPLC Log Forwarding (514/UDP)
+--------------------------------------------------------------------------------
+Audit user command execution using bash history and auditd:
+$ sudo bash -c 'cat << "EOF" >> /etc/bash.bashrc
+# Global immutable audit logging for all interactive sessions
+export PROMPT_COMMAND="logger -p local6.info -t bash_audit \"\$(whoami) [\$\$]: \$(history 1 | sed -e \"s/^[ ]*[0-9]*[ ]*//\")\""
+EOF'
+
+Configure Rsyslog forwarding to OPLC Server:
+$ sudo bash -c 'cat << "EOF" > /etc/rsyslog.d/99-oplc-forward.conf
+# Forward auth and user audit commands to OPLC Server via UDP 514
+auth,authpriv.* @192.168.29.37:514
+local6.*        @192.168.29.37:514
+EOF'
+
+$ sudo systemctl restart rsyslog
+
+--------------------------------------------------------------------------------
+2.8 Generating Outbound Jump Keys on the Server
+--------------------------------------------------------------------------------
+Generate dedicated Ed25519 keypair on the Jump Server for connecting to internal hosts:
+$ sudo -u jumpadmin ssh-keygen -t ed25519 -C "jumpserver-outbound@innspark.local" -f /home/jumpadmin/.ssh/id_ed25519 -N ""
+
+Display public key (to be placed on Proxmox & internal servers):
+$ sudo cat /home/jumpadmin/.ssh/id_ed25519.pub
+(Copy this key for Step 3).
+
+
+================================================================================
+3. TARGET SERVER CONFIGURATION (PROXMOX, VMS & SERVERS)
+================================================================================
+
+--------------------------------------------------------------------------------
+3.1 Authorizing Jump Server Key on Target Machines
+--------------------------------------------------------------------------------
+Execute on the Target Server (e.g., Proxmox node 192.168.29.102):
+$ mkdir -p ~/.ssh && chmod 700 ~/.ssh
+$ echo "<PASTE_JUMP_SERVER_ID_ED25519_PUB_KEY_HERE>" >> ~/.ssh/authorized_keys
+$ chmod 600 ~/.ssh/authorized_keys
+
+--------------------------------------------------------------------------------
+3.2 Locking Down SSH to Allow Only Jump Server IP
+--------------------------------------------------------------------------------
+On Target Server, restrict SSH to accept connections ONLY from the Jump Server:
+Using UFW (if Ubuntu/Debian target):
+$ sudo ufw default deny incoming
+$ sudo ufw allow from 192.168.29.180 to any port 22 proto tcp comment 'Allow Jump Server Only'
+$ sudo ufw reload
+
+Or via /etc/hosts.allow and /etc/hosts.deny:
+In /etc/hosts.deny:
+sshd: ALL
+
+In /etc/hosts.allow:
+sshd: 192.168.29.180
+
+
+================================================================================
+4. CLIENT-SIDE SETUP (ON ENGINEER'S WORKSTATION / LAPTOP)
+================================================================================
+
+--------------------------------------------------------------------------------
+4.1 Linux & macOS Workstation Setup
+--------------------------------------------------------------------------------
+Step 1: Generate Client SSH Key (if not already generated)
+$ ssh-keygen -t ed25519 -C "nishusaini@laptop" -f ~/.ssh/id_ed25519
+
+Step 2: Copy Client Public Key to Jump Server
+$ ssh-copy-id -i ~/.ssh/id_ed25519.pub jumpadmin@192.168.29.180
+(Or manually paste ~/.ssh/id_ed25519.pub into /home/jumpadmin/.ssh/authorized_keys on the Jump Server).
+
+Step 3: Configure ~/.ssh/config for Seamless ProxyJump
+Edit or create ~/.ssh/config:
+$ nano ~/.ssh/config
+
+Paste the following block:
+--------------------------------------------------------------------------------
+# Primary Jump Server Definition
+Host del-jump
+    HostName 192.168.29.180
+    User jumpadmin
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+    ForwardAgent yes
+
+# Target 1: Proxmox Primary Node (Survivor)
+Host pve-survivor
+    HostName 192.168.29.102
+    User root
+    ProxyJump del-jump
+    IdentityFile ~/.ssh/id_ed25519
+
+# Target 2: Proxmox VDI Node
+Host pve-vdi
+    HostName 192.168.29.7
+    User root
+    ProxyJump del-jump
+    IdentityFile ~/.ssh/id_ed25519
+
+# Wildcard for any internal server in 192.168.29.x
+Host 192.168.29.*
+    ProxyJump del-jump
+    User ubuntu
+    IdentityFile ~/.ssh/id_ed25519
+--------------------------------------------------------------------------------
+
+Step 4: Test Connection
+$ ssh pve-survivor
+(Enter TOTP code when prompted for Verification Code. Connection will directly land on Proxmox!)
+
+--------------------------------------------------------------------------------
+4.2 Windows Workstation Setup (PowerShell / Windows Terminal)
+--------------------------------------------------------------------------------
+Step 1: Generate Key in PowerShell (as standard user):
+PS> ssh-keygen -t ed25519 -f $HOME\.ssh\id_ed25519
+
+Step 2: Create Windows SSH Config:
+PS> notepad $HOME\.ssh\config
+
+Paste:
+Host del-jump
+    HostName 192.168.29.180
+    User jumpadmin
+    IdentityFile ~/.ssh/id_ed25519
+
+Host pve-survivor
+    HostName 192.168.29.102
+    User root
+    ProxyJump del-jump
+    IdentityFile ~/.ssh/id_ed25519
+
+Step 3: Connect directly from PowerShell:
+PS> ssh pve-survivor
+
+--------------------------------------------------------------------------------
+4.3 File Transfers Through Jump Server (SCP & RSYNC)
+--------------------------------------------------------------------------------
+Copy file from local laptop to target internal server through Jump Server:
+
+Using SCP with -J flag:
+$ scp -o "ProxyJump=jumpadmin@192.168.29.180" ./update.tar.gz root@192.168.29.102:/tmp/
+
+Using Config shortcut:
+$ scp ./update.tar.gz pve-survivor:/tmp/
+
+Using Rsync:
+$ rsync -avz -e "ssh -J jumpadmin@192.168.29.180" ./backup_dir/ root@192.168.29.102:/backup/
+
+
+================================================================================
+5. PALO ALTO PA-440 FIREWALL ENFORCEMENT RULES
+================================================================================
+Log into Palo Alto Web GUI (https://192.168.29.2):
+
+Rule 1: Allow Jump Server Management Access
+  - Name: Allow-JumpServer-To-ServerFarm
+  - Source Zone: Trust-LAN (or VLAN 160)
+  - Source Address: 192.168.29.180 (Jump Server IP)
+  - Destination Zone: Server-Zone (VLAN 160)
+  - Destination Address: 192.168.29.0/24 (or specific server IPs)
+  - Application: ssh, rdp, ssl
+  - Action: Allow
+  - Log: Log at Session End
+
+Rule 2: Block Direct Client SSH/RDP to Servers
+  - Name: Deny-Office-Direct-SSH-To-Servers
+  - Source Zone: Trust-LAN (VLAN 161/162 Tech & Non-Tech)
+  - Source Address: 192.168.28.0/23
+  - Destination Zone: Server-Zone
+  - Destination Address: 192.168.29.0/24
+  - Application: ssh, rdp
+  - Action: Deny / Reset-Server
+  - Log: Log at Session Start (for security monitoring)
+
+
+================================================================================
+6. VERIFICATION, AUDITING & TROUBLESHOOTING RUNBOOK
+================================================================================
+
+Check Active Logins on Jump Server:
+$ who
+$ w
+$ last -n 15
+
+Check Live Audit Log Output on Jump Server:
+$ sudo tail -f /var/log/auth.log
+
+Test Log Streaming to OPLC:
+$ logger -d -n 192.168.29.37 -P 514 "TEST_JUMP_AUDIT: Jump Server operational check"
+
+Check Fail2ban Banned IPs:
+$ sudo fail2ban-client status sshd
+
+Unban an IP accidentally locked out:
+$ sudo fail2ban-client set sshd unbanip 192.168.28.XX
+
+If 2FA Clock Drift occurs:
+Sync time using NTP/Chrony:
+$ sudo systemctl restart systemd-timesyncd
+$ timedatectl status
+================================================================================
+END OF DOCUMENT - INNSPARK SOLUTIONS PRIVATE LIMITED
+================================================================================
+

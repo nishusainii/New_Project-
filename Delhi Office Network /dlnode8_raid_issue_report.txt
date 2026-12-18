@@ -1,0 +1,103 @@
+
+------------------------------------------------------------------------
+1. SERVER & CONTROLLER SPECIFICATIONS
+------------------------------------------------------------------------
+- Server Model        : Giga Computing R283-Z90-AAD3-000
+- Motherboard         : MZ93-FS0-000 (Serial: HN6001912A0001)
+- BIOS / BMC Firmware : BIOS R16_F37 / BMC 13.04.15
+- Original RAID Card  : Adaptec SmartRAID 3254-16i /e (PCI 9005:028f, FW 03.01.23.072, S/N: 4C10F300144)
+- Replacement Card    : Adaptec SmartRAID 3254-16i /e (PCI 9005:028f, FW 03.01.23.072, S/N: 4C10F30013F)
+- Linux Driver        : Microchip smartpqi (v2.1.26-030)
+- OS Boot Drive (sda) : 447.1 GiB LOGICAL VOLUME (RAID-1), 2x 480 GB Micron_5400_MTFDDAK480TGA SSDs
+                        (Serials: 2316409FA7B0 & 23073EECC209, SMART: PASSED, on rear CBP2022 backplane)
+- Missing Data Drives : 10x 16 TB Seagate ST16000NM002G SAS drives (formerly AIO+ passthrough / zfsraid2)
+- Front Backplane     : Gigabyte CBP20C5 (Part No: 9CBP20C5NR-00)
+- Rear Backplane      : Gigabyte CBP2022 (Part No: 9CBP2022NR-00)
+
+------------------------------------------------------------------------
+2. PROBLEM SUMMARY
+------------------------------------------------------------------------
+On dlnode8, only the 447.1 GiB OS RAID-1 Logical Volume (sda) is visible in Proxmox and on the RAID controller. None of the 10 front 16 TB Seagate SAS drives appear in lsblk or in direct controller scans (smartctl -d cciss,3..20 /dev/sg2 returns "No such device or address").
+
+Note on BMC Redfish Behavior:
+The Giga Computing BMC Redfish endpoint (/redfish/v1/Systems/Self/Storage/1) reports 0 controllers and 0 drives for third-party Adaptec add-in cards (even the working sda OS volume does not appear in Redfish Storage). Physical drive presence events (HDD2-HDD13) in the BMC SEL only indicate mechanical tray insertion on the backplane, not SAS data link or drive health.
+
+------------------------------------------------------------------------
+3. HISTORICAL LOG FINDINGS (ROOT CAUSE TIMELINE)
+------------------------------------------------------------------------
+- Oct 15 to Nov 19 (Boots -8 to -5):
+  All 10x 16 TB Seagate ST16000NM002G SAS drives (16:0:0:0 to 16:0:9:0) and the sda OS RAID-1 mirror were detected and operating normally on the original Adaptec 3254-16i /e card.
+- Nov 19 at 23:22:01 IST (Boot -5 kernel logs):aq
+  All 10 Seagate SAS drives dropped simultaneously with:
+    - "Power-on or device reset occurred"
+    - "Sense Key : Hardware Error / Logical unit failure"
+    - "Result: hostbyte=DID_NO_CONNECT" / "DID_TIME_OUT"
+    - "zio pool=zfsraid2 ... error=5"
+- Nov 23 (Boot -4) through Dec 07 (Current):
+  All 10 front Seagate drives remained completely undetected across every subsequent boot.
+
+------------------------------------------------------------------------
+4. TROUBLESHOOTING & ISOLATION STEPS PERFORMED (07/12/2026)
+------------------------------------------------------------------------
+1. PCIe Slot Relocation:
+   Moved the original RAID card (4C10F300144) between SLOT10 (bus c3:00.0) and SLOT6 (bus 43:00.0). Both slots showed the identical result: sda detected, 0 front drives detected. PCIe slot ruled out.
+2. RAID Card Replacement:
+   Installed a brand-new replacement Adaptec SmartRAID 3254-16i /e (4C10F30013F). The new card also detected both rear 480 GB Micron SSDs (sda) and booted Proxmox, while detecting 0 front drives. Faulty RAID card ruled out.
+3. RAID Controller Port / Cable Swap:
+   Swapped the two SlimSAS x8 cables between the two ports on the 3254-16i /e controller. Proxmox still booted sda normally, confirming both x8 ports on the controller are functional. Controller port failure ruled out.
+4. Front Chassis Power Inspection:
+   Physical inspection confirmed solid green power LEDs on the front drive bays, showing power is reaching the front chassis/backplane.
+5. Boot Recovery (ZFS Panic Fix):
+   Cleared a boot hang caused by "PANIC at zfeature.c:293:feature_get_enabled_txg()" using GRUB (init=/bin/bash) by masking zfs-import-cache.service and zfs-import-scan.service so Proxmox boots cleanly.
+
+------------------------------------------------------------------------
+5. ONSITE VERIFICATION & CABLE ISOLATION TEST (14/12/2026)
+------------------------------------------------------------------------
+1. Front SlimSAS Cable Replacement:
+   Replaced the front SlimSAS 8i (SFF-8654 x8) to Dual SlimSAS 4i (SFF-8654 x4)
+   cable connecting the Adaptec 3254-16i /e controller to the front backplane
+   (CBP20C5). Still 0 front drives were detected in lsblk / smartpqi.
+2. Reduced-Drive Test (OS Disk + 3 Front Drives):
+   Tested with only 3 front storage drives installed alongside the rear OS drive.
+   Redfish PCIeDevices showed only the Adaptec PCI bridge (00_C1_00) while the
+   controller endpoint (00_C3_00) failed to enumerate; Proxmox OS (sda) did
+   not boot while CBP20C5 remained attached.
+3. Front Bay LED Visual Inspection:
+   All 10 populated front drive bays showed solid green power LEDs with zero
+   amber fault LEDs and no SAS activity blinking.
+4. Front Backplane Disconnection Test (Final Isolation):
+   Unplugged the front backplane (CBP20C5) SlimSAS connection while leaving
+   only the rear OS backplane (CBP2022) connected. dlnode8 (10.40.172.14)
+   booted cleanly into Proxmox on sda (447.1G LOGICAL VOLUME, S/N: 4C10F30013F),
+   confirming the RAID controller and SlimSAS cables are working normally.
+5. Power Supply Note (BMC Redfish):
+   During Redfish inspection (10.40.178.14), PS1_Status reported OK while
+   PS2_Status reported Critical.
+
+------------------------------------------------------------------------
+6. FINAL ROOT CAUSE CONCLUSION
+------------------------------------------------------------------------
+All other components are now 100% ruled out:
+- Original RAID Card (4C10F300144) & Replacement Card (4C10F30013F): Working
+- PCIe Slots (SLOT10 & SLOT6) & Both x8 Controller Ports: Working
+- Front SlimSAS 8i-to-2x4i Data Cable (original & new): Working
+- Rear Backplane (CBP2022) & OS RAID-1 SSDs (sda): Working
+
+Confirmed Faulty Component:
+- Front Backplane Board: Gigabyte CBP20C5 (Part No: 9CBP20C5NR-00)
+  Connecting CBP20C5 yields 0 front drive detection and can hang 00_C3_00
+  controller initialization; disconnecting CBP20C5 immediately restores clean
+  OS boot on sda.
+
+------------------------------------------------------------------------
+7. RECOMMENDED NEXT ACTIONS
+------------------------------------------------------------------------
+1. Procure / RMA Replacement Hardware:
+   - Gigabyte Front Backplane Board: CBP20C5 (Part No: 9CBP20C5NR-00)
+     for Giga Computing R283-Z90-AAD3-000.
+2. Check Redundant Power (PS2):
+   - Verify AC power cord / PDU feed and PSU seating for PS2 (Critical in BMC).
+3. Post-Replacement Verification:
+   - Install new CBP20C5, reconnect the front SlimSAS cable, verify all 10x 16 TB
+     Seagate SAS drives appear in lsblk, and run `zpool import zfsraid2`.
+========================================================================

@@ -1,0 +1,34 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini
+Date: 25/11/2026
+Login Time: 9:41 AM
+Logout Time: 06:40 PM 
+Lunch Break: 12:50 PM to 01:10 PM
+
+ Today's Work Summary]
+
+1. ZFS POOL INCIDENT — survivor (vmstore):
+- Diagnosed DEGRADED pool: sdb (22TB WD HC570) faulted with 52 read errors
+- Root cause confirmed via journalctl: media defect region at ~6.3 TiB on sdb, hit during Nov 8 scrub; 364K repaired from raidz1 parity, no data loss
+- Ran zpool clear — pool back ONLINE, full resilver in progress
+- Long SMART self-test started (completes Fri 27 Nov 08:02); RMA of sdb recommended (in warranty)
+
+2. STORAGE INVESTIGATION — dlnode8 (Faridabad cluster):
+- Investigated missing secondary data drives: not visible in Proxmox GUI/lsblk/fdisk/smartctl; OS_POOL fails to import ("no such pool available")
+- Root cause: Adaptec SmartRAID 3254-16i controller in strict RAID mode hides raw drives (dlnode7/9 use Broadcom MegaRAID 9560-16i JBOD — healthy)
+- Only 447GB RAID-1 boot volume exposed; data drives in "Unconfigured" state
+- Resolution plan: enable HBA/Raw pass-through in Adaptec controller utility + reboot (maintenance window required)
+- Fallback: check SlimSAS cables from slot c3:00.0 to 12-bay backplane
+- Share the Details To Gopi Krishnan Chetta. 
+
+3. WIFI COORDINATION:
+- Coordinated with Anandhu and Vishnu PA Chetta regarding SSID "Innspark-Staff" — updated on current issue faced and resolved.
+
+4. Update the Singal app on user laptop (192.168.x.162.
+
+5. EVOILS PRINTER:
+- Shared update with Akshay Subi: ticket no. 623325 raised with Evoils customer care for printer installation/software support; technician call handled by Sushant — follow-up details shared with him.
+
+GLPI ASSET UPDATE:
+- Updated GLPI asset records for old laptops — added missing warranty details and laptop information not previously updated in GLPI

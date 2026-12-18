@@ -1,0 +1,66 @@
+Name: Nishu Saini
+Date: 06/10/2026
+Login Time: 09:38 AM
+Logout Time: 07:30 PM
+
+Today's Work Summary
+
+9:40 AM to 1:05 PM
+
+CiSAI Central TV Console – Production Deployment Status
+
+- CiSAI Central TV Console has been deployed and is currently in the production environment.
+- Completed the deployment and configuration of the Central TV Streaming application.
+- Configured and verified the MediaMTX WebRTC streaming service on the Raspberry Pi server.
+- Investigated the black screen issue observed on the TV during live screen broadcasting.
+- Identified a WebRTC network/candidate configuration issue where the server was advertising the incorrect laptop IP address.
+- Updated the MediaMTX configuration to advertise the correct Raspberry Pi server IP (10.31.0.208).
+- Enabled WebRTC UDP/TCP connectivity for improved streaming reliability.
+- Restarted and verified the MediaMTX service after configuration changes.
+- Checked MediaMTX logs, WebRTC/WHIP connectivity, server configuration, and network communication during troubleshooting.
+- Verified the application-side Presenter and TV Player configuration to ensure both connect to the same streaming server.
+- The application is currently deployed and ready for production use.
+- Current pending activity: TV connectivity is waiting for the Wi-Fi/server network response.
+- The remaining issue is related to Wi-Fi connectivity between the TV and the server/network.
+- TV validation will be completed once the Wi-Fi connection is available.
+- Final end-to-end live streaming validation on the physical TV is currently pending.
+
+1:10 PM TO 1:50 PM 
+
+- Lunch Break
+
+1:50 PM TO 2:20 PM 
+
+-Squid Proxy: Header configuration and validation completed; via off is working with the expected Squid warning, while existing ACL and logging functionality remains unaffected.
+
+2:20 PM to 4:30 PM
+
+- Coordinated with the Kolkata IT vendor to troubleshoot the camera issue and discussed the matter with them.
+- Coordinated with the Mumbai office IT team member to understand the exact issue and current situation, and provided an update to Mr. OM Nagare over the call.
+
+4:30 PM 7:30 PM 
+
+Mapped full network topology on all 3 nodes (nic0/vmbr0 mgmt 10.31.6.x, nic1/pub_br0, nic2 down, nic3/cluster 192.168.10.x)
+- Confirmed cluster quorate (3 nodes, corosync knet, secure auth on)
+- Ran inter-node connectivity matrix:
+  - 10.31.6.x (nic0): ping/SSH/ARP all FAIL between nodes
+  - 192.168.10.x (nic3): ping OK between all nodes
+- Checked corosync link health: LINK ID 0 (10.31.6.x) DISCONNECTED on both peers; LINK ID 1 (192.168.10.x) connected — cluster running on single link
+- Captured packets on both source and destination nic0 during ping — proved ARP requests go out and arrive, but NO ARP reply ever comes back (both directions)
+- Ruled out host-side causes: firewalls all ACCEPT, no nft/ebtables rules, no bridge VLAN filtering, no STP/MAC pinning issues, NICs link up 1Gb full duplex
+- Verified external hosts reach nodes fine (control test passed) — only node-to-node L2 broken
+- Found via LLDP: all three nodes' nic0 connect to same Aruba Instant On 1930 switch (TW51KPH00V, 10.31.4.103, port 46)
+- Conclusion: switch-side L2 isolation/port config on the Aruba 1930 blocking node-to-node ARP — not a Proxmox issue.
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,23 @@
+Namah Shivaya Team,
+
+Name: Nishu Saini  
+Date: 27/11/2026  
+Login Time: 9:18 AM
+Logout Time: 6:00 PM
+Lunch Break:1:25 PM To 1:45 PM
+
+Today’s Work Summary
+
+1. RFID Access Revocation Request — requested by Girish (authorized requester) for Mr. Guru Sharan, dated 27-Nov-2026, revoke RFID access for Mr. Guru Sharan on the Basement and First Floor only.
+
+2.SSID "Innspark-Staff" Connectivity Coordination with Anandhu
+- Coordinated with Anandhu regarding the Innspark-Staff SSID connectivity.
+- Informed him about the issues and challenges we are facing while connecting to the Innspark-Staff SSID.
+- Wireless Network Migration Planning: Scheduled full user endpoint migration to the Innspark-Staff Wi-Fi SSID for Monday (30-Nov-2026), including pre-cutover validation of VLAN routing, DHCP capacity, and firewall access policies.
+
+3. Laptop Hardware Diagnosis, Fan Cleaning, and Packing — Gurjot (Security Researcher)
+- Performed hardware-level diagnosis of the laptop assigned to Gurjot (Security Researcher), covering thermal subsystem health, cooling fan operation, and chassis integrity.
+- Opened the chassis and cleaned the cooling fan assembly: removed accumulated dust/debris from the fan blades, heatsink fins, and exhaust vent grilles to restore proper airflow and mitigate the risk of thermal throttling.
+- Verified fan operation post-cleaning — confirmed free rotation, smooth bearing movement, and no abnormal noise or vibration.
+- Reassembled the unit, ensured all connectors and chassis latches were properly seated, and packed the laptop securely for handover. 
+
