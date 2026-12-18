@@ -33,6 +33,13 @@ wireguard VPN Server/data/
 *.db
 *.sqlite3
 
+# Secrets & credentials
+*.key
+*.p12
+*.pfx
+*.jks
+admin_creds.json
+
 # Python & Node caches
 __pycache__/
 *.pyc
